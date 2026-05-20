@@ -74,17 +74,13 @@ Spatial Computing(iOS) 기술로 공간 상의 흩어진 자음, 모음을 모�
 ┗ 📂Resources
 ```
 
-
 ## 🧑‍💻 팀 소개
 
-| 이름 | 닉네임 | 역할 | GitHub |
-|------|------|------|--------|
-| 김가은 |가니(Ganni)| iOS Developer | [@9aeunnn](https://github.com/9aeunnn) |
-| 김현서 |묭(Myong)| iOS Developer | [@rlagustj07](https://github.com/rlagustj07) |
-| 박호연 |리오르(Riolu)| iOS Developer | [@HoYeonPark1221](https://github.com/HoYeonPark1221) |
-| 윤문정 |솜(Som)| Designer | [@yuuuuuu32](https://github.com/yuuuuuu32) |
-| 이은지 |로시(Rossi)| iOS Developer | [@oeunji](https://github.com/oeunji) |
-| 정홍섭 |테오(Theo)| iOS Developer | [@junghongseop](https://github.com/junghongseop) |
+| <img src="https://avatars.githubusercontent.com/u/162032369?v=4" width="100"> | <img src="https://avatars.githubusercontent.com/u/166011549?v=4" width="100"> | <img src="https://avatars.githubusercontent.com/u/189097885?v=4" width="100"> | <img src="https://avatars.githubusercontent.com/u/207114587?v=4" width="100"> | <img src="https://avatars.githubusercontent.com/u/139556438?v=4" width="100"> | <img src="https://avatars.githubusercontent.com/u/126876363?v=4" width="100"> |
+| :--: | :--: | :--: | :--: | :--: | :--: |
+| [김가은](https://github.com/9aeunnn) | [김현서](https://github.com/rlagustj07) | [박호연](https://github.com/HoYeonPark1221) | [윤문정](https://github.com/yuuuuuu32) | [이은지](https://github.com/oeunji) | [정홍섭](https://github.com/junghongseop) |
+| 가니(Ganni) | 묭(Myong) | 리오르(Riolu) | 솜(Som) | 로시(Rossi) | 테오(Theo) |
+| iOS Developer | iOS Developer | iOS Developer | Designer | iOS Developer | iOS Developer |
 
 ## ✅ 테스트 방법
 
