@@ -6,17 +6,18 @@
 	objectVersion = 77;
 	objects = {
 
+/* Begin PBXBuildFile section */
+		ECFBAE652FBDC74E0091154C /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = ECFBAE622FBDC74E0091154C /* Assets.xcassets */; };
+		ECFBAE662FBDC74E0091154C /* ThekApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = ECFBAE5D2FBDC74E0091154C /* ThekApp.swift */; };
+		ECFBAE672FBDC74E0091154C /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = ECFBAE602FBDC74E0091154C /* ContentView.swift */; };
+/* End PBXBuildFile section */
+
 /* Begin PBXFileReference section */
 		ECA8D6012FBC2F080037BA1B /* Thek.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Thek.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		ECFBAE5D2FBDC74E0091154C /* ThekApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ThekApp.swift; sourceTree = "<group>"; };
+		ECFBAE602FBDC74E0091154C /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
+		ECFBAE622FBDC74E0091154C /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 /* End PBXFileReference section */
-
-/* Begin PBXFileSystemSynchronizedRootGroup section */
-		ECA8D6032FBC2F080037BA1B /* Thek */ = {
-			isa = PBXFileSystemSynchronizedRootGroup;
-			path = Thek;
-			sourceTree = "<group>";
-		};
-/* End PBXFileSystemSynchronizedRootGroup section */
 
 /* Begin PBXFrameworksBuildPhase section */
 		ECA8D5FE2FBC2F080037BA1B /* Frameworks */ = {
@@ -32,7 +33,7 @@
 		ECA8D5F82FBC2F080037BA1B = {
 			isa = PBXGroup;
 			children = (
-				ECA8D6032FBC2F080037BA1B /* Thek */,
+				ECFBAE642FBDC74E0091154C /* Thek */,
 				ECA8D6022FBC2F080037BA1B /* Products */,
 			);
 			sourceTree = "<group>";
@@ -43,6 +44,64 @@
 				ECA8D6012FBC2F080037BA1B /* Thek.app */,
 			);
 			name = Products;
+			sourceTree = "<group>";
+		};
+		ECFBAE5E2FBDC74E0091154C /* Application */ = {
+			isa = PBXGroup;
+			children = (
+				ECFBAE5D2FBDC74E0091154C /* ThekApp.swift */,
+			);
+			path = Application;
+			sourceTree = "<group>";
+		};
+		ECFBAE5F2FBDC74E0091154C /* Core */ = {
+			isa = PBXGroup;
+			children = (
+				ECFBAE6A2FBDC7670091154C /* Extensions */,
+				ECFBAE682FBDC7560091154C /* Components */,
+			);
+			path = Core;
+			sourceTree = "<group>";
+		};
+		ECFBAE612FBDC74E0091154C /* Feature */ = {
+			isa = PBXGroup;
+			children = (
+				ECFBAE602FBDC74E0091154C /* ContentView.swift */,
+			);
+			path = Feature;
+			sourceTree = "<group>";
+		};
+		ECFBAE632FBDC74E0091154C /* Resources */ = {
+			isa = PBXGroup;
+			children = (
+				ECFBAE622FBDC74E0091154C /* Assets.xcassets */,
+			);
+			path = Resources;
+			sourceTree = "<group>";
+		};
+		ECFBAE642FBDC74E0091154C /* Thek */ = {
+			isa = PBXGroup;
+			children = (
+				ECFBAE5E2FBDC74E0091154C /* Application */,
+				ECFBAE612FBDC74E0091154C /* Feature */,
+				ECFBAE5F2FBDC74E0091154C /* Core */,
+				ECFBAE632FBDC74E0091154C /* Resources */,
+			);
+			path = Thek;
+			sourceTree = "<group>";
+		};
+		ECFBAE682FBDC7560091154C /* Components */ = {
+			isa = PBXGroup;
+			children = (
+			);
+			path = Components;
+			sourceTree = "<group>";
+		};
+		ECFBAE6A2FBDC7670091154C /* Extensions */ = {
+			isa = PBXGroup;
+			children = (
+			);
+			path = Extensions;
 			sourceTree = "<group>";
 		};
 /* End PBXGroup section */
@@ -59,9 +118,6 @@
 			buildRules = (
 			);
 			dependencies = (
-			);
-			fileSystemSynchronizedGroups = (
-				ECA8D6032FBC2F080037BA1B /* Thek */,
 			);
 			name = Thek;
 			packageProductDependencies = (
@@ -109,6 +165,7 @@
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				ECFBAE652FBDC74E0091154C /* Assets.xcassets in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -119,6 +176,8 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				ECFBAE662FBDC74E0091154C /* ThekApp.swift in Sources */,
+				ECFBAE672FBDC74E0091154C /* ContentView.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
