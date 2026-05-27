@@ -40,6 +40,7 @@ final class MultipeerConnectivityManager: NSObject, ObservableObject {
     
     deinit {
         stopAdvertising()
+        stopBrowsing()
     }
     
     func startAdvertising() {
@@ -54,6 +55,14 @@ final class MultipeerConnectivityManager: NSObject, ObservableObject {
     
     func stopAdvertising() {
         advertiser?.stopAdvertisingPeer()
+    }
+    
+    func startBrowsing() {
+        browser?.startBrowsingForPeers()
+    }
+    
+    func stopBrowsing() {
+        browser?.stopBrowsingForPeers()
     }
 }
 
