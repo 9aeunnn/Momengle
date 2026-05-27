@@ -10,7 +10,7 @@ import Foundation
 import MultipeerConnectivity
 
 final class MultipeerConnectivityManager: NSObject, ObservableObject {
-    
+
     @Published var foundPeers: [MCPeerID] = []
     @Published var connectedPeers: [MCPeerID] = []
     
@@ -18,7 +18,7 @@ final class MultipeerConnectivityManager: NSObject, ObservableObject {
     
     private var session: MCSession
     private var advertiser: MCNearbyServiceAdvertiser?
-//    private var browser: MCNearbyServiceBrowser?
+    private var browser: MCNearbyServiceBrowser?
     
     private(set) var myPeerID: MCPeerID
     
@@ -35,6 +35,7 @@ final class MultipeerConnectivityManager: NSObject, ObservableObject {
         
         self.session.delegate = self
         self.advertiser?.delegate = self
+        self.browser?.delegate = self
     }
 }
 
@@ -100,5 +101,21 @@ extension MultipeerConnectivityManager: MCNearbyServiceAdvertiserDelegate {
         didReceiveInvitationFromPeer peerID: MCPeerID,
         withContext context: Data?,
         invitationHandler: @escaping (Bool, MCSession?) -> Void
+    ) { }
+}
+
+// MARK: - MCNearbyServiceBrowserDelegate
+
+extension MultipeerConnectivityManager: MCNearbyServiceBrowserDelegate {
+    
+    func browser(
+        _ browser: MCNearbyServiceBrowser,
+        foundPeer peerID: MCPeerID,
+        withDiscoveryInfo info: [String : String]?
+    ) { }
+    
+    func browser(
+        _ browser: MCNearbyServiceBrowser,
+        lostPeer peerID: MCPeerID
     ) { }
 }
