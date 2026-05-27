@@ -17,6 +17,8 @@ final class MultipeerConnectivityManager: NSObject, ObservableObject {
     private let serviceID = "teck-game"
     
     private var session: MCSession
+    private var advertiser: MCNearbyServiceAdvertiser?
+//    private var browser: MCNearbyServiceBrowser?
     
     private(set) var myPeerID: MCPeerID
     
@@ -32,12 +34,14 @@ final class MultipeerConnectivityManager: NSObject, ObservableObject {
         super.init()
         
         self.session.delegate = self
+        self.advertiser?.delegate = self
     }
 }
 
 // MARK: - MCSessionDelegate
 
 extension MultipeerConnectivityManager: MCSessionDelegate {
+    
     func session(
         _ session: MCSession,
         peer peerID: MCPeerID,
@@ -84,5 +88,17 @@ extension MultipeerConnectivityManager: MCSessionDelegate {
         fromPeer peerID: MCPeerID,
         at localURL: URL?,
         withError error: (any Error)?
+    ) { }
+}
+
+// MARK: - MCNearbyServiceAdvertiserDelegate
+
+extension MultipeerConnectivityManager: MCNearbyServiceAdvertiserDelegate {
+    
+    func advertiser(
+        _ advertiser: MCNearbyServiceAdvertiser,
+        didReceiveInvitationFromPeer peerID: MCPeerID,
+        withContext context: Data?,
+        invitationHandler: @escaping (Bool, MCSession?) -> Void
     ) { }
 }
