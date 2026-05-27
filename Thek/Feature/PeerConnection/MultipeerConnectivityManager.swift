@@ -16,7 +16,7 @@ final class MultipeerConnectivityManager: NSObject, ObservableObject {
     
     private let serviceID = "teck-game"
     
-    private var session: MCSession
+    private var session: MCSession?
     private var advertiser: MCNearbyServiceAdvertiser?
     private var browser: MCNearbyServiceBrowser?
     
@@ -31,9 +31,20 @@ final class MultipeerConnectivityManager: NSObject, ObservableObject {
             encryptionPreference: .required
         )
         
+        self.advertiser = MCNearbyServiceAdvertiser(
+            peer: myPeerID,
+            discoveryInfo: nil,
+            serviceType: serviceID
+        )
+        
+        self.browser = MCNearbyServiceBrowser(
+            peer: myPeerID,
+            serviceType: serviceID
+        )
+        
         super.init()
         
-        self.session.delegate = self
+        self.session?.delegate = self
         self.advertiser?.delegate = self
         self.browser?.delegate = self
     }
@@ -41,6 +52,7 @@ final class MultipeerConnectivityManager: NSObject, ObservableObject {
     deinit {
         stopAdvertising()
         stopBrowsing()
+        session?.disconnect()
     }
     
     func startAdvertising() {
@@ -55,6 +67,7 @@ final class MultipeerConnectivityManager: NSObject, ObservableObject {
     
     func stopAdvertising() {
         advertiser?.stopAdvertisingPeer()
+        advertiser = nil
     }
     
     func startBrowsing() {
@@ -63,6 +76,7 @@ final class MultipeerConnectivityManager: NSObject, ObservableObject {
     
     func stopBrowsing() {
         browser?.stopBrowsingForPeers()
+        browser = nil
     }
 }
 
