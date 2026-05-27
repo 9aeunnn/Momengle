@@ -7,12 +7,18 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		8E80F1222FC6BC64002F4F65 /* Font.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8E80F1212FC6BC64002F4F65 /* Font.swift */; };
+		8E80F1252FC6BC76002F4F65 /* DungGeunMo.otf in Resources */ = {isa = PBXBuildFile; fileRef = 8E80F1232FC6BC76002F4F65 /* DungGeunMo.otf */; };
+		8E80F1272FC6BCF4002F4F65 /* Info.plist in Resources */ = {isa = PBXBuildFile; fileRef = 8E80F1262FC6BCF4002F4F65 /* Info.plist */; };
 		ECFBAE652FBDC74E0091154C /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = ECFBAE622FBDC74E0091154C /* Assets.xcassets */; };
 		ECFBAE662FBDC74E0091154C /* ThekApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = ECFBAE5D2FBDC74E0091154C /* ThekApp.swift */; };
 		ECFBAE672FBDC74E0091154C /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = ECFBAE602FBDC74E0091154C /* ContentView.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
+		8E80F1212FC6BC64002F4F65 /* Font.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Font.swift; sourceTree = "<group>"; };
+		8E80F1232FC6BC76002F4F65 /* DungGeunMo.otf */ = {isa = PBXFileReference; lastKnownFileType = file; path = DungGeunMo.otf; sourceTree = "<group>"; };
+		8E80F1262FC6BCF4002F4F65 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
 		ECA8D6012FBC2F080037BA1B /* Thek.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Thek.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		ECFBAE5D2FBDC74E0091154C /* ThekApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ThekApp.swift; sourceTree = "<group>"; };
 		ECFBAE602FBDC74E0091154C /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
@@ -30,6 +36,14 @@
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
+		8E80F1242FC6BC76002F4F65 /* Fonts */ = {
+			isa = PBXGroup;
+			children = (
+				8E80F1232FC6BC76002F4F65 /* DungGeunMo.otf */,
+			);
+			path = Fonts;
+			sourceTree = "<group>";
+		};
 		ECA8D5F82FBC2F080037BA1B = {
 			isa = PBXGroup;
 			children = (
@@ -75,6 +89,7 @@
 			isa = PBXGroup;
 			children = (
 				ECFBAE622FBDC74E0091154C /* Assets.xcassets */,
+				8E80F1242FC6BC76002F4F65 /* Fonts */,
 			);
 			path = Resources;
 			sourceTree = "<group>";
@@ -86,6 +101,7 @@
 				ECFBAE612FBDC74E0091154C /* Feature */,
 				ECFBAE5F2FBDC74E0091154C /* Core */,
 				ECFBAE632FBDC74E0091154C /* Resources */,
+				8E80F1262FC6BCF4002F4F65 /* Info.plist */,
 			);
 			path = Thek;
 			sourceTree = "<group>";
@@ -100,6 +116,7 @@
 		ECFBAE6A2FBDC7670091154C /* Extensions */ = {
 			isa = PBXGroup;
 			children = (
+				8E80F1212FC6BC64002F4F65 /* Font.swift */,
 			);
 			path = Extensions;
 			sourceTree = "<group>";
@@ -165,7 +182,9 @@
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				8E80F1252FC6BC76002F4F65 /* DungGeunMo.otf in Resources */,
 				ECFBAE652FBDC74E0091154C /* Assets.xcassets in Resources */,
+				8E80F1272FC6BCF4002F4F65 /* Info.plist in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -178,6 +197,7 @@
 			files = (
 				ECFBAE662FBDC74E0091154C /* ThekApp.swift in Sources */,
 				ECFBAE672FBDC74E0091154C /* ContentView.swift in Sources */,
+				8E80F1222FC6BC64002F4F65 /* Font.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -312,7 +332,7 @@
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
-				DEVELOPMENT_TEAM = AT9KX3ZBW6;
+				DEVELOPMENT_TEAM = HJGS4LQ7XH;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
@@ -344,7 +364,7 @@
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
-				DEVELOPMENT_TEAM = AT9KX3ZBW6;
+				DEVELOPMENT_TEAM = HJGS4LQ7XH;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
