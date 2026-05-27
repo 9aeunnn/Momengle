@@ -37,6 +37,24 @@ final class MultipeerConnectivityManager: NSObject, ObservableObject {
         self.advertiser?.delegate = self
         self.browser?.delegate = self
     }
+    
+    deinit {
+        stopAdvertising()
+    }
+    
+    func startAdvertising() {
+        advertiser = MCNearbyServiceAdvertiser(
+            peer: myPeerID,
+            discoveryInfo: nil,
+            serviceType: serviceID
+        )
+        
+        advertiser?.startAdvertisingPeer()
+    }
+    
+    func stopAdvertising() {
+        advertiser?.stopAdvertisingPeer()
+    }
 }
 
 // MARK: - MCSessionDelegate
