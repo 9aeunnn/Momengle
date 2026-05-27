@@ -7,12 +7,16 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		EC8BF97C2FC677BA00346926 /* PeerConnectionView.swift in Sources */ = {isa = PBXBuildFile; fileRef = EC8BF97B2FC677BA00346926 /* PeerConnectionView.swift */; };
+		EC8BF97E2FC677C700346926 /* MultipeerConnectivityManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = EC8BF97D2FC677C700346926 /* MultipeerConnectivityManager.swift */; };
 		ECFBAE652FBDC74E0091154C /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = ECFBAE622FBDC74E0091154C /* Assets.xcassets */; };
 		ECFBAE662FBDC74E0091154C /* ThekApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = ECFBAE5D2FBDC74E0091154C /* ThekApp.swift */; };
 		ECFBAE672FBDC74E0091154C /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = ECFBAE602FBDC74E0091154C /* ContentView.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
+		EC8BF97B2FC677BA00346926 /* PeerConnectionView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PeerConnectionView.swift; sourceTree = "<group>"; };
+		EC8BF97D2FC677C700346926 /* MultipeerConnectivityManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MultipeerConnectivityManager.swift; sourceTree = "<group>"; };
 		ECA8D6012FBC2F080037BA1B /* Thek.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Thek.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		ECFBAE5D2FBDC74E0091154C /* ThekApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ThekApp.swift; sourceTree = "<group>"; };
 		ECFBAE602FBDC74E0091154C /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
@@ -30,6 +34,15 @@
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
+		EC8BF97A2FC6771000346926 /* PeerConnection */ = {
+			isa = PBXGroup;
+			children = (
+				EC8BF97B2FC677BA00346926 /* PeerConnectionView.swift */,
+				EC8BF97D2FC677C700346926 /* MultipeerConnectivityManager.swift */,
+			);
+			path = PeerConnection;
+			sourceTree = "<group>";
+		};
 		ECA8D5F82FBC2F080037BA1B = {
 			isa = PBXGroup;
 			children = (
@@ -66,6 +79,7 @@
 		ECFBAE612FBDC74E0091154C /* Feature */ = {
 			isa = PBXGroup;
 			children = (
+				EC8BF97A2FC6771000346926 /* PeerConnection */,
 				ECFBAE602FBDC74E0091154C /* ContentView.swift */,
 			);
 			path = Feature;
@@ -177,6 +191,8 @@
 			buildActionMask = 2147483647;
 			files = (
 				ECFBAE662FBDC74E0091154C /* ThekApp.swift in Sources */,
+				EC8BF97C2FC677BA00346926 /* PeerConnectionView.swift in Sources */,
+				EC8BF97E2FC677C700346926 /* MultipeerConnectivityManager.swift in Sources */,
 				ECFBAE672FBDC74E0091154C /* ContentView.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
