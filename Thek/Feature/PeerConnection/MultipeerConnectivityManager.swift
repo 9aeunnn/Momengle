@@ -16,11 +16,73 @@ final class MultipeerConnectivityManager: NSObject, ObservableObject {
     
     private let serviceID = "teck-game"
     
+    private var session: MCSession
+    
     private(set) var myPeerID: MCPeerID
     
     override init() {
         myPeerID = MCPeerID(displayName: UIDevice.current.name)
         
+        self.session = MCSession(
+            peer: myPeerID,
+            securityIdentity: nil,
+            encryptionPreference: .required
+        )
+        
         super.init()
+        
+        self.session.delegate = self
     }
+}
+
+// MARK: - MCSessionDelegate
+
+extension MultipeerConnectivityManager: MCSessionDelegate {
+    func session(
+        _ session: MCSession,
+        peer peerID: MCPeerID,
+        didChange state: MCSessionState
+    ) {
+        switch state {
+        case .connecting:
+            break
+            
+        case .connected:
+            break
+            
+        case .notConnected:
+            break
+            
+        @unknown default:
+            break
+        }
+    }
+    
+    func session(
+        _ session: MCSession,
+        didReceive data: Data,
+        fromPeer peerID: MCPeerID
+    ) { }
+    
+    func session(
+        _ session: MCSession,
+        didReceive stream: InputStream,
+        withName streamName: String,
+        fromPeer peerID: MCPeerID
+    ) { }
+    
+    func session(
+        _ session: MCSession,
+        didStartReceivingResourceWithName resourceName: String,
+        fromPeer peerID: MCPeerID,
+        with progress: Progress
+    ) { }
+    
+    func session(
+        _ session: MCSession,
+        didFinishReceivingResourceWithName resourceName: String,
+        fromPeer peerID: MCPeerID,
+        at localURL: URL?,
+        withError error: (any Error)?
+    ) { }
 }
