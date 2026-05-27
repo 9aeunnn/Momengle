@@ -75,18 +75,28 @@ extension MultipeerConnectivityManager: MCSessionDelegate {
         peer peerID: MCPeerID,
         didChange state: MCSessionState
     ) {
-        switch state {
-        case .connecting:
-            break
-            
-        case .connected:
-            break
-            
-        case .notConnected:
-            break
-            
-        @unknown default:
-            break
+        DispatchQueue.main.async {
+            switch state {
+            case .connecting:
+                Log.debug("\(peerID.displayName) 연결 중...")
+                break
+                
+            case .connected:
+                if !self.connectedPeers.contains(peerID) {
+                    self.connectedPeers.append(peerID)
+                }
+                self.foundPeers.removeAll { $0 == peerID }
+                
+                Log.debug("\(peerID.displayName) 연결 성공!")
+                
+            case .notConnected:
+                self.connectedPeers.removeAll { $0 == peerID }
+                
+                Log.debug("\(peerID.displayName) 연결 해제")
+                
+            @unknown default:
+                break
+            }
         }
     }
     
