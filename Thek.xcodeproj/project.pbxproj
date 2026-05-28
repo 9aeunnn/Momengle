@@ -55,15 +55,31 @@
 			path = WaitingInvitation;
 			sourceTree = "<group>";
 		};
+		EC6A9B192FC8324E00DBE8B5 /* PeerList */ = {
+			isa = PBXGroup;
+			children = (
+				EC6A9B152FC82DA300DBE8B5 /* PeerListView.swift */,
+				EC6A9B172FC82E9900DBE8B5 /* PeerRowView.swift */,
+			);
+			path = PeerList;
+			sourceTree = "<group>";
+		};
+		EC6A9B1A2FC8325900DBE8B5 /* Components */ = {
+			isa = PBXGroup;
+			children = (
+				EC6A9B112FC7EE4500DBE8B5 /* PeerInfoCardView.swift */,
+				EC6A9B192FC8324E00DBE8B5 /* PeerList */,
+			);
+			path = Components;
+			sourceTree = "<group>";
+		};
 		EC8BF97A2FC6771000346926 /* PeerInvitation */ = {
 			isa = PBXGroup;
 			children = (
 				EC8BF97B2FC677BA00346926 /* PeerInvitationView.swift */,
 				EC8BF97D2FC677C700346926 /* MultipeerConnectivityManager.swift */,
 				EC6A9B0C2FC7E00800DBE8B5 /* TempMainView.swift */,
-				EC6A9B112FC7EE4500DBE8B5 /* PeerInfoCardView.swift */,
-				EC6A9B152FC82DA300DBE8B5 /* PeerListView.swift */,
-				EC6A9B172FC82E9900DBE8B5 /* PeerRowView.swift */,
+				EC6A9B1A2FC8325900DBE8B5 /* Components */,
 			);
 			path = PeerInvitation;
 			sourceTree = "<group>";
