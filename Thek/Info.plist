@@ -4,6 +4,9 @@
 <dict>
 	<key>NSLocalNetworkUsageDescription</key>
 	<string>주변 기기와 게임 초대를 주고받기 위해 로컬 네트워크를 사용합니다.</string>
+	<key>UIAppFonts</key>
+	<array>
+		<string>DungGeunMo.otf</string>
 	<key>NSBonjourServices</key>
 	<array>
 		<string>_teck-game._tcp</string>
