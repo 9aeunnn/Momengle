@@ -11,22 +11,19 @@ struct ActionButton: View {
     let title: String
     let backgroundColor: Color
     let borderColor: Color
-    let action: () -> Void
     
     var body: some View {
-        Button(action: {}) {
-            Text(title)
-                .padding(.vertical, 17)
-                .font(.dunggeunmo(size: 24))
-                .foregroundStyle(.black)
-                .frame(maxWidth: .infinity)
-                .background(backgroundColor)
-                .cornerRadius(10)
-                .overlay {
-                    RoundedRectangle(cornerRadius: 10)
-                        .stroke(borderColor, lineWidth: 2)
-                }
-        }
+        Text(title)
+            .padding(.vertical, 17)
+            .font(.dunggeunmo(size: 24))
+            .foregroundStyle(.black)
+            .frame(maxWidth: .infinity)
+            .background(backgroundColor)
+            .cornerRadius(10)
+            .overlay {
+                RoundedRectangle(cornerRadius: 10)
+                    .stroke(borderColor, lineWidth: 2)
+            }
     }
 }
 
@@ -34,7 +31,6 @@ struct ActionButton: View {
     ActionButton(
         title: "방장 참여",
         backgroundColor: .btnGreen,
-        borderColor: .btnLightGreen,
-        action: {}
+        borderColor: .btnLightGreen
     )
 }
