@@ -76,11 +76,18 @@
 			path = Components;
 			sourceTree = "<group>";
 		};
+		EC6A9B1D2FC8529200DBE8B5 /* Manager */ = {
+			isa = PBXGroup;
+			children = (
+				EC8BF97D2FC677C700346926 /* MultipeerConnectivityManager.swift */,
+			);
+			path = Manager;
+			sourceTree = "<group>";
+		};
 		EC8BF97A2FC6771000346926 /* PeerInvitation */ = {
 			isa = PBXGroup;
 			children = (
 				EC8BF97B2FC677BA00346926 /* PeerInvitationView.swift */,
-				EC8BF97D2FC677C700346926 /* MultipeerConnectivityManager.swift */,
 				EC6A9B0C2FC7E00800DBE8B5 /* TempMainView.swift */,
 				EC6A9B1A2FC8325900DBE8B5 /* Components */,
 			);
@@ -122,6 +129,7 @@
 		ECFBAE5F2FBDC74E0091154C /* Core */ = {
 			isa = PBXGroup;
 			children = (
+				EC6A9B1D2FC8529200DBE8B5 /* Manager */,
 				EC8BF9802FC6873500346926 /* Utilities */,
 				ECFBAE6A2FBDC7670091154C /* Extensions */,
 				ECFBAE682FBDC7560091154C /* Components */,

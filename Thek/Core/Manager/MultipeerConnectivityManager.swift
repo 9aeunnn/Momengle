@@ -8,7 +8,6 @@
 import Combine
 import Foundation
 import MultipeerConnectivity
-import UIKit
 
 final class MultipeerConnectivityManager: NSObject, ObservableObject {
 
