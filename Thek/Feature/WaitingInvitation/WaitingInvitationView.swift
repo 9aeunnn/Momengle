@@ -8,9 +8,21 @@
 import SwiftUI
 
 struct WaitingInvitationView: View {
+    @Environment(\.dismiss) var dismiss
+    
     var body: some View {
-        Text(/*@START_MENU_TOKEN@*/"Hello, World!"/*@END_MENU_TOKEN@*/)
-            .font(.largeTitle)
+        
+        VStack(spacing: 0) {
+            Text("게임방을 찾고 있습니다")
+                .font(.largeTitle)
+            
+            Spacer()
+            
+            Button("취소하기") {
+                dismiss()
+            }
+        }
+
     }
 }
 
