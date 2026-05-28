@@ -39,15 +39,27 @@ struct WaitingInvitationView: View {
                 }
             }
             .padding(.horizontal, 24)
-            
+            .padding(.bottom, 48)
 
-//            Image(.radar)
+            Image(.radar)
+                .resizable()
+                .scaledToFit()
+                .frame(height: 380)
+                .clipShape(RoundedRectangle(cornerRadius: 16))
 
             Spacer()
-
-            Button("취소하기") {
+            
+            Button {
                 dismiss()
+            } label: {
+                ActionButton(
+                    title: "취소하기",
+                    backgroundColor: .btnStyblue01,
+                    borderColor: .white
+                )
             }
+            .padding(.horizontal, 42)
+            .padding(.bottom, 56)
         }
         .onAppear {
             waitingInvitationViewModel.startAdvertising()
