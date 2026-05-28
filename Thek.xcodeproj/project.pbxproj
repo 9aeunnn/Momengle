@@ -12,6 +12,7 @@
 		EC6A9B122FC7EE4500DBE8B5 /* PeerInfoCardView.swift in Sources */ = {isa = PBXBuildFile; fileRef = EC6A9B112FC7EE4500DBE8B5 /* PeerInfoCardView.swift */; };
 		EC6A9B162FC82DA300DBE8B5 /* PeerListView.swift in Sources */ = {isa = PBXBuildFile; fileRef = EC6A9B152FC82DA300DBE8B5 /* PeerListView.swift */; };
 		EC6A9B182FC82E9900DBE8B5 /* PeerRowView.swift in Sources */ = {isa = PBXBuildFile; fileRef = EC6A9B172FC82E9900DBE8B5 /* PeerRowView.swift */; };
+		EC6A9B1C2FC83A0F00DBE8B5 /* WaitingInvitationViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = EC6A9B1B2FC83A0F00DBE8B5 /* WaitingInvitationViewModel.swift */; };
 		EC8BF97C2FC677BA00346926 /* PeerInvitationView.swift in Sources */ = {isa = PBXBuildFile; fileRef = EC8BF97B2FC677BA00346926 /* PeerInvitationView.swift */; };
 		EC8BF97E2FC677C700346926 /* MultipeerConnectivityManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = EC8BF97D2FC677C700346926 /* MultipeerConnectivityManager.swift */; };
 		EC8BF9822FC6874300346926 /* Logger.swift in Sources */ = {isa = PBXBuildFile; fileRef = EC8BF9812FC6874300346926 /* Logger.swift */; };
@@ -26,6 +27,7 @@
 		EC6A9B112FC7EE4500DBE8B5 /* PeerInfoCardView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PeerInfoCardView.swift; sourceTree = "<group>"; };
 		EC6A9B152FC82DA300DBE8B5 /* PeerListView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PeerListView.swift; sourceTree = "<group>"; };
 		EC6A9B172FC82E9900DBE8B5 /* PeerRowView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PeerRowView.swift; sourceTree = "<group>"; };
+		EC6A9B1B2FC83A0F00DBE8B5 /* WaitingInvitationViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WaitingInvitationViewModel.swift; sourceTree = "<group>"; };
 		EC8BF97B2FC677BA00346926 /* PeerInvitationView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PeerInvitationView.swift; sourceTree = "<group>"; };
 		EC8BF97D2FC677C700346926 /* MultipeerConnectivityManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MultipeerConnectivityManager.swift; sourceTree = "<group>"; };
 		EC8BF97F2FC67BFC00346926 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
@@ -51,6 +53,7 @@
 			isa = PBXGroup;
 			children = (
 				EC6A9B0E2FC7E1E700DBE8B5 /* WaitingInvitationView.swift */,
+				EC6A9B1B2FC83A0F00DBE8B5 /* WaitingInvitationViewModel.swift */,
 			);
 			path = WaitingInvitation;
 			sourceTree = "<group>";
@@ -250,6 +253,7 @@
 				ECFBAE662FBDC74E0091154C /* ThekApp.swift in Sources */,
 				EC8BF97C2FC677BA00346926 /* PeerInvitationView.swift in Sources */,
 				EC6A9B182FC82E9900DBE8B5 /* PeerRowView.swift in Sources */,
+				EC6A9B1C2FC83A0F00DBE8B5 /* WaitingInvitationViewModel.swift in Sources */,
 				EC8BF97E2FC677C700346926 /* MultipeerConnectivityManager.swift in Sources */,
 				ECFBAE672FBDC74E0091154C /* ContentView.swift in Sources */,
 			);
