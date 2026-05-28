@@ -9,7 +9,6 @@
 /* Begin PBXBuildFile section */
 		8E80F1222FC6BC64002F4F65 /* Font.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8E80F1212FC6BC64002F4F65 /* Font.swift */; };
 		8E80F1252FC6BC76002F4F65 /* DungGeunMo.otf in Resources */ = {isa = PBXBuildFile; fileRef = 8E80F1232FC6BC76002F4F65 /* DungGeunMo.otf */; };
-		8E80F1272FC6BCF4002F4F65 /* Info.plist in Resources */ = {isa = PBXBuildFile; fileRef = 8E80F1262FC6BCF4002F4F65 /* Info.plist */; };
 		ECFBAE652FBDC74E0091154C /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = ECFBAE622FBDC74E0091154C /* Assets.xcassets */; };
 		ECFBAE662FBDC74E0091154C /* ThekApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = ECFBAE5D2FBDC74E0091154C /* ThekApp.swift */; };
 		ECFBAE672FBDC74E0091154C /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = ECFBAE602FBDC74E0091154C /* ContentView.swift */; };
@@ -24,6 +23,24 @@
 		ECFBAE602FBDC74E0091154C /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
 		ECFBAE622FBDC74E0091154C /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 /* End PBXFileReference section */
+
+/* Begin PBXFileSystemSynchronizedRootGroup section */
+		8E13674B2FC6CFD4009548A2 /* Main */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = Main;
+			sourceTree = "<group>";
+		};
+		8E13674E2FC7C42F009548A2 /* RoomPlan */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = RoomPlan;
+			sourceTree = "<group>";
+		};
+		8E1367522FC7E9F2009548A2 /* Components */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = Components;
+			sourceTree = "<group>";
+		};
+/* End PBXFileSystemSynchronizedRootGroup section */
 
 /* Begin PBXFrameworksBuildPhase section */
 		ECA8D5FE2FBC2F080037BA1B /* Frameworks */ = {
@@ -71,8 +88,8 @@
 		ECFBAE5F2FBDC74E0091154C /* Core */ = {
 			isa = PBXGroup;
 			children = (
+				8E1367522FC7E9F2009548A2 /* Components */,
 				ECFBAE6A2FBDC7670091154C /* Extensions */,
-				ECFBAE682FBDC7560091154C /* Components */,
 			);
 			path = Core;
 			sourceTree = "<group>";
@@ -80,6 +97,8 @@
 		ECFBAE612FBDC74E0091154C /* Feature */ = {
 			isa = PBXGroup;
 			children = (
+				8E13674E2FC7C42F009548A2 /* RoomPlan */,
+				8E13674B2FC6CFD4009548A2 /* Main */,
 				ECFBAE602FBDC74E0091154C /* ContentView.swift */,
 			);
 			path = Feature;
@@ -106,13 +125,6 @@
 			path = Thek;
 			sourceTree = "<group>";
 		};
-		ECFBAE682FBDC7560091154C /* Components */ = {
-			isa = PBXGroup;
-			children = (
-			);
-			path = Components;
-			sourceTree = "<group>";
-		};
 		ECFBAE6A2FBDC7670091154C /* Extensions */ = {
 			isa = PBXGroup;
 			children = (
@@ -135,6 +147,11 @@
 			buildRules = (
 			);
 			dependencies = (
+			);
+			fileSystemSynchronizedGroups = (
+				8E13674B2FC6CFD4009548A2 /* Main */,
+				8E13674E2FC7C42F009548A2 /* RoomPlan */,
+				8E1367522FC7E9F2009548A2 /* Components */,
 			);
 			name = Thek;
 			packageProductDependencies = (
@@ -184,7 +201,6 @@
 			files = (
 				8E80F1252FC6BC76002F4F65 /* DungGeunMo.otf in Resources */,
 				ECFBAE652FBDC74E0091154C /* Assets.xcassets in Resources */,
-				8E80F1272FC6BCF4002F4F65 /* Info.plist in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -335,6 +351,7 @@
 				DEVELOPMENT_TEAM = HJGS4LQ7XH;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = Thek/Info.plist;
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
@@ -367,6 +384,7 @@
 				DEVELOPMENT_TEAM = HJGS4LQ7XH;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = Thek/Info.plist;
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
