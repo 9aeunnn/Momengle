@@ -9,6 +9,7 @@
 /* Begin PBXBuildFile section */
 		EC6A9B0D2FC7E00800DBE8B5 /* TempMainView.swift in Sources */ = {isa = PBXBuildFile; fileRef = EC6A9B0C2FC7E00800DBE8B5 /* TempMainView.swift */; };
 		EC6A9B0F2FC7E1E700DBE8B5 /* WaitingInvitationView.swift in Sources */ = {isa = PBXBuildFile; fileRef = EC6A9B0E2FC7E1E700DBE8B5 /* WaitingInvitationView.swift */; };
+		EC6A9B122FC7EE4500DBE8B5 /* PeerInfoCardView.swift in Sources */ = {isa = PBXBuildFile; fileRef = EC6A9B112FC7EE4500DBE8B5 /* PeerInfoCardView.swift */; };
 		EC8BF97C2FC677BA00346926 /* PeerInvitationView.swift in Sources */ = {isa = PBXBuildFile; fileRef = EC8BF97B2FC677BA00346926 /* PeerInvitationView.swift */; };
 		EC8BF97E2FC677C700346926 /* MultipeerConnectivityManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = EC8BF97D2FC677C700346926 /* MultipeerConnectivityManager.swift */; };
 		EC8BF9822FC6874300346926 /* Logger.swift in Sources */ = {isa = PBXBuildFile; fileRef = EC8BF9812FC6874300346926 /* Logger.swift */; };
@@ -20,6 +21,7 @@
 /* Begin PBXFileReference section */
 		EC6A9B0C2FC7E00800DBE8B5 /* TempMainView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TempMainView.swift; sourceTree = "<group>"; };
 		EC6A9B0E2FC7E1E700DBE8B5 /* WaitingInvitationView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WaitingInvitationView.swift; sourceTree = "<group>"; };
+		EC6A9B112FC7EE4500DBE8B5 /* PeerInfoCardView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PeerInfoCardView.swift; sourceTree = "<group>"; };
 		EC8BF97B2FC677BA00346926 /* PeerInvitationView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PeerInvitationView.swift; sourceTree = "<group>"; };
 		EC8BF97D2FC677C700346926 /* MultipeerConnectivityManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MultipeerConnectivityManager.swift; sourceTree = "<group>"; };
 		EC8BF97F2FC67BFC00346926 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
@@ -55,6 +57,7 @@
 				EC8BF97B2FC677BA00346926 /* PeerInvitationView.swift */,
 				EC8BF97D2FC677C700346926 /* MultipeerConnectivityManager.swift */,
 				EC6A9B0C2FC7E00800DBE8B5 /* TempMainView.swift */,
+				EC6A9B112FC7EE4500DBE8B5 /* PeerInfoCardView.swift */,
 			);
 			path = PeerInvitation;
 			sourceTree = "<group>";
@@ -217,6 +220,7 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				EC6A9B122FC7EE4500DBE8B5 /* PeerInfoCardView.swift in Sources */,
 				EC8BF9822FC6874300346926 /* Logger.swift in Sources */,
 				EC6A9B0F2FC7E1E700DBE8B5 /* WaitingInvitationView.swift in Sources */,
 				EC6A9B0D2FC7E00800DBE8B5 /* TempMainView.swift in Sources */,
