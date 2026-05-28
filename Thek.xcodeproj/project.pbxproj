@@ -9,6 +9,9 @@
 /* Begin PBXBuildFile section */
 		8E80F1222FC6BC64002F4F65 /* Font.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8E80F1212FC6BC64002F4F65 /* Font.swift */; };
 		8E80F1252FC6BC76002F4F65 /* DungGeunMo.otf in Resources */ = {isa = PBXBuildFile; fileRef = 8E80F1232FC6BC76002F4F65 /* DungGeunMo.otf */; };
+		EC8BF97C2FC677BA00346926 /* PeerConnectionView.swift in Sources */ = {isa = PBXBuildFile; fileRef = EC8BF97B2FC677BA00346926 /* PeerConnectionView.swift */; };
+		EC8BF97E2FC677C700346926 /* MultipeerConnectivityManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = EC8BF97D2FC677C700346926 /* MultipeerConnectivityManager.swift */; };
+		EC8BF9822FC6874300346926 /* Logger.swift in Sources */ = {isa = PBXBuildFile; fileRef = EC8BF9812FC6874300346926 /* Logger.swift */; };
 		ECFBAE652FBDC74E0091154C /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = ECFBAE622FBDC74E0091154C /* Assets.xcassets */; };
 		ECFBAE662FBDC74E0091154C /* ThekApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = ECFBAE5D2FBDC74E0091154C /* ThekApp.swift */; };
 		ECFBAE672FBDC74E0091154C /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = ECFBAE602FBDC74E0091154C /* ContentView.swift */; };
@@ -18,6 +21,10 @@
 		8E80F1212FC6BC64002F4F65 /* Font.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Font.swift; sourceTree = "<group>"; };
 		8E80F1232FC6BC76002F4F65 /* DungGeunMo.otf */ = {isa = PBXFileReference; lastKnownFileType = file; path = DungGeunMo.otf; sourceTree = "<group>"; };
 		8E80F1262FC6BCF4002F4F65 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		EC8BF97B2FC677BA00346926 /* PeerConnectionView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PeerConnectionView.swift; sourceTree = "<group>"; };
+		EC8BF97D2FC677C700346926 /* MultipeerConnectivityManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MultipeerConnectivityManager.swift; sourceTree = "<group>"; };
+		EC8BF97F2FC67BFC00346926 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
+		EC8BF9812FC6874300346926 /* Logger.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Logger.swift; sourceTree = "<group>"; };
 		ECA8D6012FBC2F080037BA1B /* Thek.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Thek.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		ECFBAE5D2FBDC74E0091154C /* ThekApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ThekApp.swift; sourceTree = "<group>"; };
 		ECFBAE602FBDC74E0091154C /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
@@ -59,6 +66,21 @@
 				8E80F1232FC6BC76002F4F65 /* DungGeunMo.otf */,
 			);
 			path = Fonts;
+		EC8BF97A2FC6771000346926 /* PeerConnection */ = {
+			isa = PBXGroup;
+			children = (
+				EC8BF97B2FC677BA00346926 /* PeerConnectionView.swift */,
+				EC8BF97D2FC677C700346926 /* MultipeerConnectivityManager.swift */,
+			);
+			path = PeerConnection;
+			sourceTree = "<group>";
+		};
+		EC8BF9802FC6873500346926 /* Utilities */ = {
+			isa = PBXGroup;
+			children = (
+				EC8BF9812FC6874300346926 /* Logger.swift */,
+			);
+			path = Utilities;
 			sourceTree = "<group>";
 		};
 		ECA8D5F82FBC2F080037BA1B = {
@@ -89,6 +111,7 @@
 			isa = PBXGroup;
 			children = (
 				8E1367522FC7E9F2009548A2 /* Components */,
+				EC8BF9802FC6873500346926 /* Utilities */,
 				ECFBAE6A2FBDC7670091154C /* Extensions */,
 			);
 			path = Core;
@@ -99,6 +122,7 @@
 			children = (
 				8E13674E2FC7C42F009548A2 /* RoomPlan */,
 				8E13674B2FC6CFD4009548A2 /* Main */,
+				EC8BF97A2FC6771000346926 /* PeerConnection */,
 				ECFBAE602FBDC74E0091154C /* ContentView.swift */,
 			);
 			path = Feature;
@@ -116,6 +140,7 @@
 		ECFBAE642FBDC74E0091154C /* Thek */ = {
 			isa = PBXGroup;
 			children = (
+				EC8BF97F2FC67BFC00346926 /* Info.plist */,
 				ECFBAE5E2FBDC74E0091154C /* Application */,
 				ECFBAE612FBDC74E0091154C /* Feature */,
 				ECFBAE5F2FBDC74E0091154C /* Core */,
@@ -211,7 +236,10 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				EC8BF9822FC6874300346926 /* Logger.swift in Sources */,
 				ECFBAE662FBDC74E0091154C /* ThekApp.swift in Sources */,
+				EC8BF97C2FC677BA00346926 /* PeerConnectionView.swift in Sources */,
+				EC8BF97E2FC677C700346926 /* MultipeerConnectivityManager.swift in Sources */,
 				ECFBAE672FBDC74E0091154C /* ContentView.swift in Sources */,
 				8E80F1222FC6BC64002F4F65 /* Font.swift in Sources */,
 			);
@@ -352,11 +380,13 @@
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = Thek/Info.plist;
+				INFOPLIST_KEY_NSLocalNetworkUsageDescription = "주변 플레이어와 게임 방을 만들고 초대하려면 로컬 네트워크 접근 권한이 필요합니다.";
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
 				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
 				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
@@ -385,11 +415,13 @@
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = Thek/Info.plist;
+				INFOPLIST_KEY_NSLocalNetworkUsageDescription = "주변 플레이어와 게임 방을 만들고 초대하려면 로컬 네트워크 접근 권한이 필요합니다.";
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
 				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
 				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",

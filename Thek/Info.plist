@@ -5,6 +5,9 @@
 	<key>UIAppFonts</key>
 	<array>
 		<string>DungGeunMo.otf</string>
+	<key>NSBonjourServices</key>
+	<array>
+		<string>_teck-game.udp</string>
 	</array>
 </dict>
 </plist>
