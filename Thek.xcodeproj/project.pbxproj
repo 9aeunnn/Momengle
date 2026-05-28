@@ -41,15 +41,22 @@
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
-		EC8BF97A2FC6771000346926 /* PeerConnection */ = {
+		EC6A9B102FC7E28D00DBE8B5 /* WaitingInvitation */ = {
+			isa = PBXGroup;
+			children = (
+				EC6A9B0E2FC7E1E700DBE8B5 /* WaitingInvitationView.swift */,
+			);
+			path = WaitingInvitation;
+			sourceTree = "<group>";
+		};
+		EC8BF97A2FC6771000346926 /* PeerInvitation */ = {
 			isa = PBXGroup;
 			children = (
 				EC8BF97B2FC677BA00346926 /* PeerInvitationView.swift */,
 				EC8BF97D2FC677C700346926 /* MultipeerConnectivityManager.swift */,
 				EC6A9B0C2FC7E00800DBE8B5 /* TempMainView.swift */,
-				EC6A9B0E2FC7E1E700DBE8B5 /* WaitingInvitationView.swift */,
 			);
-			path = PeerConnection;
+			path = PeerInvitation;
 			sourceTree = "<group>";
 		};
 		EC8BF9802FC6873500346926 /* Utilities */ = {
@@ -97,7 +104,8 @@
 		ECFBAE612FBDC74E0091154C /* Feature */ = {
 			isa = PBXGroup;
 			children = (
-				EC8BF97A2FC6771000346926 /* PeerConnection */,
+				EC6A9B102FC7E28D00DBE8B5 /* WaitingInvitation */,
+				EC8BF97A2FC6771000346926 /* PeerInvitation */,
 				ECFBAE602FBDC74E0091154C /* ContentView.swift */,
 			);
 			path = Feature;
