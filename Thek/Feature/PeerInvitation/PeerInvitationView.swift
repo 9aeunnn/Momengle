@@ -6,8 +6,11 @@
 //
 
 import SwiftUI
+import MultipeerConnectivity
 
 struct PeerInvitationView: View {
+    @State private var selectedPeer: MCPeerID?
+    @StateObject private var multipeerConnectivityManager = MultipeerConnectivityManager()
 
     private let columns = [
         GridItem(.flexible()),
@@ -40,11 +43,23 @@ struct PeerInvitationView: View {
             }
             .padding(.bottom, 52)
             
-            PeerListView(peers: ["test_01", "test_01", "test_01"])
+            PeerListView(
+                peers: multipeerConnectivityManager.foundPeers,
+                onInvite: { peer in
+                    Log.debug("\(peer.displayName) 초대")
+                    multipeerConnectivityManager.invite(peer)
+                }
+            )
             
             Button("준비하기") {
                 
             }
+        }
+        .onAppear {
+            multipeerConnectivityManager.startBrowsing()
+        }
+        .onDisappear {
+            multipeerConnectivityManager.stopBrowsing()
         }
     }
 }

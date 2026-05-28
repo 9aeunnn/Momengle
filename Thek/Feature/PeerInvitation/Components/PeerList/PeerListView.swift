@@ -6,18 +6,22 @@
 //
 
 import SwiftUI
+import MultipeerConnectivity
 
 struct PeerListView: View {
-    let peers: [String]
+    let peers: [MCPeerID]
+    let onInvite: (MCPeerID) -> Void
 
     var body: some View {
         ZStack(alignment: .top) {
             VStack(spacing: 0) {
-                ForEach(peers.indices, id: \.self) { index in
-                    PeerRowView(name: peers[index])
-                        .padding(.vertical, 4)
+                ForEach(peers, id: \.self) { peer in
+                    PeerRowView(name: peer.displayName) {
+                        onInvite(peer)
+                    }
+                    .padding(.vertical, 4)
 
-                    if index != peers.indices.last {
+                    if peer != peers.last {
                         Divider()
                             .overlay(
                                 Rectangle()
@@ -44,18 +48,11 @@ struct PeerListView: View {
                     Capsule()
                         .fill(.blue)
                         .overlay(
-                            Capsule()
-                                .stroke(.white, lineWidth: 2)
+                            Capsule().stroke(.white, lineWidth: 2)
                         )
                         .shadow(color: .gray.opacity(0.4), radius: 0, y: 4)
                 )
                 .offset(y: -18)
         }
     }
-}
-
-#Preview {
-    PeerListView(
-        peers: ["test_01", "test_01", "test_01"]
-    )
 }

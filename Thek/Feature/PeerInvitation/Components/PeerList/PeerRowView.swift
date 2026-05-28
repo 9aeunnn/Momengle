@@ -9,6 +9,7 @@ import SwiftUI
 
 struct PeerRowView: View {
     let name: String
+    let onInvite: () -> Void
 
     var body: some View {
         HStack(spacing: 0) {
@@ -24,7 +25,7 @@ struct PeerRowView: View {
             Spacer()
 
             Button("초대하기") {
-                Log.debug("\(name) 초대")
+                onInvite()
             }
             .font(.system(size: 18, weight: .bold))
             .foregroundStyle(.black)
@@ -35,8 +36,4 @@ struct PeerRowView: View {
         .padding(.horizontal, 16)
         .frame(height: 58)
     }
-}
-
-#Preview {
-    PeerRowView(name: "이은지의 iPhone")
 }
