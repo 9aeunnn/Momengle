@@ -14,8 +14,34 @@ struct WaitingInvitationView: View {
 
     var body: some View {
         VStack(spacing: 0) {
-            Text("게임방을 찾고 있습니다")
-                .font(.largeTitle)
+            ZStack(alignment: .center) {
+                RoundedRectangle(cornerRadius: 16)
+                    .fill(.btnStyblue01)
+                    .frame(height: 96)
+                    .shadow(
+                        color: .black.opacity(0.4),
+                        radius: 12,
+                        x: 0,
+                        y: 4
+                    )
+                    .overlay(
+                        RoundedRectangle(cornerRadius: 16)
+                            .stroke(.white, lineWidth: 1)
+                    )
+                
+                HStack {
+                    Image(.gameSearchIcon)
+                        .frame(width: 76, height: 76)
+                        .padding(.trailing, 28)
+                    
+                    Text("게임방을 찾고 있습니다")
+                        .font(.dunggeunmo(size: 28))
+                }
+            }
+            .padding(.horizontal, 24)
+            
+
+//            Image(.radar)
 
             Spacer()
 
@@ -30,4 +56,8 @@ struct WaitingInvitationView: View {
             waitingInvitationViewModel.stopAdvertising()
         }
     }
+}
+
+#Preview {
+    WaitingInvitationView()
 }
