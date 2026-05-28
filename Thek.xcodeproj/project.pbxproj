@@ -9,7 +9,6 @@
 /* Begin PBXBuildFile section */
 		8E80F1222FC6BC64002F4F65 /* Font.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8E80F1212FC6BC64002F4F65 /* Font.swift */; };
 		8E80F1252FC6BC76002F4F65 /* DungGeunMo.otf in Resources */ = {isa = PBXBuildFile; fileRef = 8E80F1232FC6BC76002F4F65 /* DungGeunMo.otf */; };
-		EC6A9B0D2FC7E00800DBE8B5 /* TempMainView.swift in Sources */ = {isa = PBXBuildFile; fileRef = EC6A9B0C2FC7E00800DBE8B5 /* TempMainView.swift */; };
 		EC6A9B0F2FC7E1E700DBE8B5 /* WaitingInvitationView.swift in Sources */ = {isa = PBXBuildFile; fileRef = EC6A9B0E2FC7E1E700DBE8B5 /* WaitingInvitationView.swift */; };
 		EC6A9B122FC7EE4500DBE8B5 /* PeerInfoCardView.swift in Sources */ = {isa = PBXBuildFile; fileRef = EC6A9B112FC7EE4500DBE8B5 /* PeerInfoCardView.swift */; };
 		EC6A9B162FC82DA300DBE8B5 /* PeerListView.swift in Sources */ = {isa = PBXBuildFile; fileRef = EC6A9B152FC82DA300DBE8B5 /* PeerListView.swift */; };
@@ -31,7 +30,6 @@
 		8E80F1212FC6BC64002F4F65 /* Font.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Font.swift; sourceTree = "<group>"; };
 		8E80F1232FC6BC76002F4F65 /* DungGeunMo.otf */ = {isa = PBXFileReference; lastKnownFileType = file; path = DungGeunMo.otf; sourceTree = "<group>"; };
 		8E80F1262FC6BCF4002F4F65 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
-		EC6A9B0C2FC7E00800DBE8B5 /* TempMainView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TempMainView.swift; sourceTree = "<group>"; };
 		EC6A9B0E2FC7E1E700DBE8B5 /* WaitingInvitationView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WaitingInvitationView.swift; sourceTree = "<group>"; };
 		EC6A9B112FC7EE4500DBE8B5 /* PeerInfoCardView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PeerInfoCardView.swift; sourceTree = "<group>"; };
 		EC6A9B152FC82DA300DBE8B5 /* PeerListView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PeerListView.swift; sourceTree = "<group>"; };
@@ -132,7 +130,6 @@
 			isa = PBXGroup;
 			children = (
 				EC8BF97B2FC677BA00346926 /* PeerInvitationView.swift */,
-				EC6A9B0C2FC7E00800DBE8B5 /* TempMainView.swift */,
 				EC6A9B1E2FC852E100DBE8B5 /* PeerInvitationViewModel.swift */,
 				EC6A9B1A2FC8325900DBE8B5 /* Components */,
 			);
@@ -301,7 +298,6 @@
 				EC8BF9822FC6874300346926 /* Logger.swift in Sources */,
 				EC6A9B0F2FC7E1E700DBE8B5 /* WaitingInvitationView.swift in Sources */,
 				EC6A9B162FC82DA300DBE8B5 /* PeerListView.swift in Sources */,
-				EC6A9B0D2FC7E00800DBE8B5 /* TempMainView.swift in Sources */,
 				ECFBAE662FBDC74E0091154C /* ThekApp.swift in Sources */,
 				EC6A9B3A2FC8772100DBE8B5 /* ActionButton.swift in Sources */,
 				EC8BF97C2FC677BA00346926 /* PeerInvitationView.swift in Sources */,
