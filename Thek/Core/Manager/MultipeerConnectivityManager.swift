@@ -70,6 +70,10 @@ final class MultipeerConnectivityManager: NSObject, ObservableObject {
     func stopBrowsing() {
         browser.stopBrowsingForPeers()
     }
+
+    func invite(_ peerID: MCPeerID) {
+        browser.invitePeer(peerID, to: session, withContext: nil, timeout: 10)
+    }
 }
 
 // MARK: - MCSessionDelegate
@@ -144,7 +148,17 @@ extension MultipeerConnectivityManager: MCNearbyServiceAdvertiserDelegate {
         didReceiveInvitationFromPeer peerID: MCPeerID,
         withContext context: Data?,
         invitationHandler: @escaping (Bool, MCSession?) -> Void
-    ) { }
+    ) {
+        Log.debug("\(peerID.displayName) 초대 수신")
+        invitationHandler(true, session)
+    }
+
+    func advertiser(
+        _ advertiser: MCNearbyServiceAdvertiser,
+        didNotStartAdvertisingPeer error: any Error
+    ) {
+        Log.debug("광고 시작 실패: \(error.localizedDescription)")
+    }
 }
 
 // MARK: - MCNearbyServiceBrowserDelegate
@@ -155,10 +169,30 @@ extension MultipeerConnectivityManager: MCNearbyServiceBrowserDelegate {
         _ browser: MCNearbyServiceBrowser,
         foundPeer peerID: MCPeerID,
         withDiscoveryInfo info: [String : String]?
-    ) { }
+    ) {
+        DispatchQueue.main.async {
+            guard peerID != self.myPeerID else { return }
+            guard !self.foundPeers.contains(peerID) else { return }
+
+            self.foundPeers.append(peerID)
+            Log.debug("\(peerID.displayName) 발견")
+        }
+    }
     
     func browser(
         _ browser: MCNearbyServiceBrowser,
         lostPeer peerID: MCPeerID
-    ) { }
+    ) {
+        DispatchQueue.main.async {
+            self.foundPeers.removeAll { $0 == peerID }
+            Log.debug("\(peerID.displayName) 사라짐")
+        }
+    }
+
+    func browser(
+        _ browser: MCNearbyServiceBrowser,
+        didNotStartBrowsingForPeers error: any Error
+    ) {
+        Log.debug("브라우징 시작 실패: \(error.localizedDescription)")
+    }
 }
