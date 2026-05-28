@@ -8,54 +8,54 @@
 import SwiftUI
 
 struct PeerListView: View {
-    
-    let imageName: String
-    let name: String
-    
+    let peers: [String]
+
     var body: some View {
         ZStack(alignment: .top) {
-            VStack(alignment: .center, spacing: 0) {
-                Image(imageName)
-                    .resizable()
-                    .scaledToFit()
-                    .frame(width: 80, height: 80)
-                    .overlay(
-                        Circle()
-                            .stroke(Color.green, lineWidth: 5)
-                    )
-                    .padding(.bottom, 22)
+            VStack(spacing: 0) {
+                ForEach(peers.indices, id: \.self) { index in
+                    PeerRowView(name: peers[index])
+                        .padding(.vertical, 4)
 
-                Text(name)
-                    .font(.system(size: 14, weight: .bold))
-                    .foregroundStyle(Color.black.opacity(0.85))
+                    if index != peers.indices.last {
+                        Divider()
+                            .overlay(
+                                Rectangle()
+                                    .stroke(style: StrokeStyle(lineWidth: 1, dash: [3]))
+                                    .foregroundStyle(.blue.opacity(0.6))
+                            )
+                            .padding(.horizontal, 18)
+                    }
+                }
             }
-            .frame(width: 146, height: 175)
-            .background(
-                RoundedRectangle(cornerRadius: 28)
-                    .fill(Color.green.opacity(0.25))
-            )
+            .padding(.vertical, 20)
+            .frame(width: 332)
+            .background(.white)
             .overlay(
-                RoundedRectangle(cornerRadius: 28)
-                    .stroke(Color.green.opacity(0.25), lineWidth: 2)
+                RoundedRectangle(cornerRadius: 6)
+                    .stroke(.blue, lineWidth: 1.5)
             )
-            
-            ZStack {
-                Capsule()
-                    .frame(width: 136, height: 36)
-                    .foregroundStyle(Color.orange)
-                    .overlay(
-                        Capsule()
-                            .stroke(Color.red)
-                    )
-                
-                Text("친구 초대")
-                    .font(.system(size: 18, weight: .regular))
-            }
-            .offset(y: -13)
+
+            Text("친구 초대")
+                .font(.system(size: 18, weight: .bold))
+                .foregroundStyle(.white)
+                .frame(width: 138, height: 36)
+                .background(
+                    Capsule()
+                        .fill(.blue)
+                        .overlay(
+                            Capsule()
+                                .stroke(.white, lineWidth: 2)
+                        )
+                        .shadow(color: .gray.opacity(0.4), radius: 0, y: 4)
+                )
+                .offset(y: -18)
         }
     }
 }
 
 #Preview {
-    PeerListView(imageName: "system", name: "이은지의 iPhone")
+    PeerListView(
+        peers: ["test_01", "test_01", "test_01"]
+    )
 }

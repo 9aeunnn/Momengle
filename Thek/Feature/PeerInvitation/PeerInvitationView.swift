@@ -8,8 +8,36 @@
 import SwiftUI
 
 struct PeerInvitationView: View {
+
+    private let columns = [
+        GridItem(.flexible()),
+        GridItem(.flexible())
+    ]
+
     var body: some View {
-        Text(/*@START_MENU_TOKEN@*/"Hello, World!"/*@END_MENU_TOKEN@*/)
+        LazyVGrid(columns: columns, spacing: 40) {
+
+            PeerInfoCardView(
+                imageName: "system",
+                name: "Player 1"
+            )
+
+            PeerInfoCardView(
+                imageName: "system",
+                name: "Player 2"
+            )
+
+            PeerInfoCardView(
+                imageName: "system",
+                name: "Player 3"
+            )
+
+            PeerInfoCardView(
+                imageName: "system",
+                name: "Player 4"
+            )
+        }
+        .padding()
     }
 }
 
