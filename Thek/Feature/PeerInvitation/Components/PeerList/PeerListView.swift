@@ -15,34 +15,39 @@ struct PeerListView: View {
     var body: some View {
         ZStack(alignment: .top) {
             ScrollView {
-                VStack(spacing: 0) {
-                    ForEach(peers, id: \.self) { peer in
-                        PeerRowView(name: peer.displayName) {
-                            onInvite(peer)
-                        }
-                        .padding(.horizontal, 21)
-                        .padding(.vertical, 6)
+                if peers.isEmpty {
+                    Text("주변 친구를 찾고 있어요..")
+                        .font(.dunggeunmo(size: 18))
+                        .foregroundStyle(.gray)
+                        .frame(maxWidth: .infinity)
+                        .frame(height: 180)
+                } else {
+                    VStack(spacing: 0) {
+                        ForEach(peers, id: \.self) { peer in
+                            PeerRowView(name: peer.displayName) {
+                                onInvite(peer)
+                            }
+                            .padding(.top, 20)
+                            .padding(.horizontal, 21)
 
-                        if peer != peers.last {
-                            Divider()
-                                .overlay(
-                                    Rectangle()
-                                        .stroke(style: StrokeStyle(lineWidth: 1, dash: [3]))
-                                        .foregroundStyle(.blue03)
-                                )
-                                .padding(.horizontal, 8)
+                            if peer != peers.last {
+                                Divider()
+                                    .overlay(
+                                        Rectangle()
+                                            .stroke(style: StrokeStyle(lineWidth: 1, dash: [3]))
+                                            .foregroundStyle(.blue03)
+                                    )
+                                    .padding(.horizontal, 8)
+                            }
                         }
                     }
                 }
-                .padding(.top, 24)
-                .padding(.bottom, 8)
             }
-            .frame(height: 185)
+            .frame(maxWidth: .infinity, maxHeight: .infinity)
             .background(.white)
-            .overlay(
-                RoundedRectangle(cornerRadius: 6)
-                    .stroke(.blue03, lineWidth: 1)
-            )
+            
+            RoundedRectangle(cornerRadius: 6)
+                .stroke(.blue03, lineWidth: 1)
 
             Text("친구 초대")
                 .font(.dunggeunmo(size: 18))
@@ -59,6 +64,7 @@ struct PeerListView: View {
                 )
                 .offset(y: -18)
         }
+        .frame(height: 180)
     }
 }
 

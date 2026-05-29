@@ -29,7 +29,7 @@ struct PeerInvitationView: View {
                 }
                 .padding(.horizontal, 20)
                 .padding(.top, 54)
-                .padding(.bottom, 52)
+                .padding(.bottom, 24)
                 
                 PeerListView(
                     peers: peerInvitationViewModel.foundPeers,

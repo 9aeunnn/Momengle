@@ -67,7 +67,3 @@ extension PeerCardState {
         self == .host
     }
 }
-
-#Preview {
-    MainView()
-}

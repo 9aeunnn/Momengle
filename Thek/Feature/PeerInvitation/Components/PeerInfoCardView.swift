@@ -72,9 +72,3 @@ struct PeerInfoCardView: View {
         }
     }
 }
-
-#Preview {
-    PeerInfoCardView(
-        name: "이은지의 iPhone", state: .empty
-    )
-}
