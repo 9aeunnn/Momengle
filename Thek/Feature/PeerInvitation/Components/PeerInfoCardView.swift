@@ -8,13 +8,12 @@
 import SwiftUI
 
 struct PeerInfoCardView: View {
-    let imageName: String
     let name: String
 
     var body: some View {
         ZStack(alignment: .top) {
             VStack(alignment: .center, spacing: 0) {
-                Image(imageName)
+                Image(.gameCharacter)
                     .resizable()
                     .scaledToFit()
                     .frame(width: 80, height: 80)
@@ -59,7 +58,6 @@ struct PeerInfoCardView: View {
 
 #Preview {
     PeerInfoCardView(
-        imageName: "system",
         name: "이은지의 iPhone"
     )
 }

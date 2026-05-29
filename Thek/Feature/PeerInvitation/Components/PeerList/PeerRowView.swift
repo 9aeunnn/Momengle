@@ -13,11 +13,6 @@ struct PeerRowView: View {
 
     var body: some View {
         HStack(spacing: 0) {
-            Circle()
-                .stroke(.blue03, lineWidth: 2)
-                .frame(width: 40, height: 40)
-                .padding(.trailing, 16)
-
             Text(name)
                 .font(.dunggeunmo(size: 18))
                 .foregroundStyle(.black)

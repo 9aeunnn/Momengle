@@ -24,22 +24,18 @@ struct PeerInvitationView: View {
                 LazyVGrid(columns: columns, spacing: 20) {
 
                     PeerInfoCardView(
-                        imageName: "system",
                         name: "Player 1"
                     )
 
                     PeerInfoCardView(
-                        imageName: "system",
                         name: "Player 2"
                     )
 
                     PeerInfoCardView(
-                        imageName: "system",
                         name: "Player 3"
                     )
 
                     PeerInfoCardView(
-                        imageName: "system",
                         name: "Player 4"
                     )
                 }
