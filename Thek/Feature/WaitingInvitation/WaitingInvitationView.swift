@@ -42,7 +42,6 @@ struct WaitingInvitationView: View {
                             .font(.dunggeunmo(size: 28))
                     }
                 }
-                .padding(.top, 62)
                 .padding(.horizontal, 24)
                 .padding(.bottom, 48)
 
@@ -72,6 +71,7 @@ struct WaitingInvitationView: View {
                 .padding(.bottom, 56)
             }
         }
+        .peerInvitationRequestAlert(viewModel: waitingInvitationViewModel)
         .onAppear {
             waitingInvitationViewModel.startAdvertising()
         }
