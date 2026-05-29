@@ -20,35 +20,37 @@ struct PeerInfoCardView: View {
                     .frame(width: 80, height: 80)
                     .overlay(
                         Circle()
-                            .stroke(Color.green, lineWidth: 5)
+                            .stroke(.yellow02, lineWidth: 5)
                     )
                     .padding(.bottom, 22)
 
                 Text(name)
-                    .font(.system(size: 14, weight: .bold))
-                    .foregroundStyle(Color.black.opacity(0.85))
+                    .font(.system(size: 14, weight: .bold)) // FIXME: pretendard 폰트 추가
+                    .foregroundStyle(.black)
             }
             .frame(width: 146, height: 175)
             .background(
                 RoundedRectangle(cornerRadius: 28)
-                    .fill(Color.green.opacity(0.25))
+                    .fill(.yellow01)
             )
             .overlay(
                 RoundedRectangle(cornerRadius: 28)
-                    .stroke(Color.green.opacity(0.25), lineWidth: 2)
+                    .stroke(.yellow02, lineWidth: 2)
             )
             
             ZStack {
                 Capsule()
                     .frame(width: 70, height: 26)
-                    .foregroundStyle(Color.orange)
+                    .shadow(color: .gray.opacity(0.4), radius: 0, y: 3)
+                    .foregroundStyle(.yellow04)
                     .overlay(
                         Capsule()
-                            .stroke(Color.red)
+                            .stroke(.yellow05, lineWidth: 2)
                     )
-                
+
                 Text("방장")
-                    .font(.system(size: 18, weight: .regular))
+                    .font(.dunggeunmo(size: 18))
+                    .foregroundStyle(.white)
             }
             .offset(y: -13)
         }
@@ -56,5 +58,8 @@ struct PeerInfoCardView: View {
 }
 
 #Preview {
-    PeerInfoCardView(imageName: "system", name: "이은지의 iPhone")
+    PeerInfoCardView(
+        imageName: "system",
+        name: "이은지의 iPhone"
+    )
 }

@@ -43,6 +43,7 @@ struct PeerInvitationView: View {
                         name: "Player 4"
                     )
                 }
+                .padding(.top, 54)
                 .padding(.bottom, 52)
                 
                 PeerListView(
