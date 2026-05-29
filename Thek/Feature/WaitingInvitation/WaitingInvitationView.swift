@@ -14,7 +14,7 @@ struct WaitingInvitationView: View {
 
     var body: some View {
         ZStack {
-            Color.back
+            Color.backGround
                 .ignoresSafeArea()
             
             VStack(spacing: 0) {
