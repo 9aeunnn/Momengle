@@ -16,13 +16,9 @@ struct PeerInvitationRequestAlert: ViewModifier {
                 "iPhone 17 Pro님이 게임방으로 초대했습니다.",
                 isPresented: Binding(
                     get: {
-                        waitingInvitationViewModel.incomingInvitationPeer != nil
+                        waitingInvitationViewModel.isShowingInvitationAlert
                     },
-                    set: { isPresented in
-                        if !isPresented {
-                            waitingInvitationViewModel.rejectInvitation()
-                        }
-                    }
+                    set: { _ in }
                 )
             ) {
                 Button("수락") {

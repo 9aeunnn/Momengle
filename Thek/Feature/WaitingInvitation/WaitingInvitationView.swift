@@ -9,7 +9,7 @@ import SwiftUI
 
 struct WaitingInvitationView: View {
     @Environment(\.dismiss) private var dismiss
-
+    
     @StateObject private var waitingInvitationViewModel = WaitingInvitationViewModel()
 
     var body: some View {
@@ -53,6 +53,11 @@ struct WaitingInvitationView: View {
             }
         }
         .peerInvitationRequestAlert(viewModel: waitingInvitationViewModel)
+        .navigationDestination(
+            isPresented: $waitingInvitationViewModel.shouldNavigateToGameRoom
+        ) {
+            PeerInvitationView()
+        }
         .onAppear {
             waitingInvitationViewModel.startAdvertising()
         }

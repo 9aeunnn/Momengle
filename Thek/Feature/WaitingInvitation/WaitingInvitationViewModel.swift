@@ -2,17 +2,22 @@
 //  WaitingInvitationViewModel.swift
 //  Thek
 //
-//  Created by 이은지 on 5/28/26.
+//  Created by 이은지 on 5/29/26.
 //
 
 import Combine
 import MultipeerConnectivity
 
 final class WaitingInvitationViewModel: ObservableObject {
+    @Published var incomingInvitationPeer: MCPeerID?
+    @Published var shouldNavigateToGameRoom = false
+    
     private let multipeerManager = MultipeerConnectivityManager()
     private var cancellables = Set<AnyCancellable>()
-
-    @Published var incomingInvitationPeer: MCPeerID?
+    
+    var isShowingInvitationAlert: Bool {
+        incomingInvitationPeer != nil
+    }
 
     init() {
         multipeerManager.$incomingInvitationPeer
@@ -30,6 +35,10 @@ final class WaitingInvitationViewModel: ObservableObject {
 
     func acceptInvitation() {
         multipeerManager.respondToInvitation(accept: true)
+
+        DispatchQueue.main.async {
+            self.shouldNavigateToGameRoom = true
+        }
     }
 
     func rejectInvitation() {
