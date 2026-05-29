@@ -22,22 +22,10 @@ struct PeerInvitationView: View {
             
             VStack(spacing: 0) {
                 LazyVGrid(columns: columns, spacing: 20) {
-
-                    PeerInfoCardView(
-                        name: "Player 1"
-                    )
-
-                    PeerInfoCardView(
-                        name: "Player 2"
-                    )
-
-                    PeerInfoCardView(
-                        name: "Player 3"
-                    )
-
-                    PeerInfoCardView(
-                        name: "Player 4"
-                    )
+                    PeerInfoCardView(name: "Player 1", state: .host)
+                    PeerInfoCardView(name: "Player 2", state: .ready)
+                    PeerInfoCardView(name: "Player 3", state: .waiting)
+                    PeerInfoCardView(name: "", state: .empty)
                 }
                 .padding(.horizontal, 20)
                 .padding(.top, 54)
