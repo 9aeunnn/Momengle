@@ -43,32 +43,13 @@ struct WaitingInvitationView: View {
                     }
                 }
                 .padding(.horizontal, 24)
-                .padding(.bottom, 48)
+                .padding(.bottom, 54)
 
                 Image(.radar)
                     .resizable()
                     .scaledToFit()
                     .frame(height: 380)
-                
-                Spacer()
-                
-                Button {
-                    dismiss()
-                } label: {
-                    ActionButton(
-                        title: "취소하기",
-                        backgroundColor: .btnStyblue01,
-                        borderColor: .white
-                    )
-                    .shadow(
-                        color: .black.opacity(0.4),
-                        radius: 12,
-                        x: 0,
-                        y: 4
-                    )
-                }
-                .padding(.horizontal, 42)
-                .padding(.bottom, 56)
+                    .padding(.bottom, 42)
             }
         }
         .peerInvitationRequestAlert(viewModel: waitingInvitationViewModel)
