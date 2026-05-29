@@ -10,6 +10,7 @@ import MultipeerConnectivity
 
 struct PeerListView: View {
     let peers: [MCPeerID]
+    let invitedPeers: Set<MCPeerID>
     let onInvite: (MCPeerID) -> Void
 
     var body: some View {
@@ -24,7 +25,10 @@ struct PeerListView: View {
                 } else {
                     VStack(spacing: 0) {
                         ForEach(peers, id: \.self) { peer in
-                            PeerRowView(name: peer.displayName) {
+                            PeerRowView(
+                                name: peer.displayName,
+                                isInvited: invitedPeers.contains(peer)
+                            ) {
                                 onInvite(peer)
                             }
                             .padding(.top, 20)
@@ -77,7 +81,8 @@ struct PeerListView: View {
             MCPeerID(displayName: "홍섭의 iPad"),
             MCPeerID(displayName: "홍섭의 iPad"),
             MCPeerID(displayName: "Rossi MacBook")
-        ]
+        ],
+        invitedPeers: []
     ) { peer in
         print("\(peer.displayName) 초대")
     }

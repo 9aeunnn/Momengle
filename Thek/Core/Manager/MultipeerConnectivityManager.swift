@@ -14,6 +14,7 @@ final class MultipeerConnectivityManager: NSObject, ObservableObject {
     @Published var foundPeers: [MCPeerID] = []
     @Published var connectedPeers: [MCPeerID] = []
     @Published var incomingInvitationPeer: MCPeerID?
+    @Published var notConnectedPeer: MCPeerID?
     
     private let serviceID = "teck-game"
     
@@ -121,6 +122,7 @@ extension MultipeerConnectivityManager: MCSessionDelegate {
                 
             case .notConnected:
                 self.connectedPeers.removeAll { $0 == peerID }
+                self.notConnectedPeer = peerID
                 
                 Log.debug("\(peerID.displayName) 연결 해제")
                 

@@ -33,6 +33,7 @@ struct PeerInvitationView: View {
                 
                 PeerListView(
                     peers: peerInvitationViewModel.foundPeers,
+                    invitedPeers: peerInvitationViewModel.invitedPeers,
                     onInvite: { peer in
                         peerInvitationViewModel.invitePeer(peer)
                     }

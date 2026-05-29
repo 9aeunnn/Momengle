@@ -9,6 +9,7 @@ import SwiftUI
 
 struct PeerRowView: View {
     let name: String
+    let isInvited: Bool
     let onInvite: () -> Void
 
     var body: some View {
@@ -22,10 +23,11 @@ struct PeerRowView: View {
             Button("초대하기") {
                 onInvite()
             }
+            .disabled(isInvited)
             .font(.dunggeunmo(size: 18))
             .foregroundStyle(.black)
             .frame(width: 98, height: 32)
-            .background(.yellow03)
+            .background(isInvited ? .gray : .yellow03)
             .clipShape(RoundedRectangle(cornerRadius: 6))
         }
         .frame(height: 58)
@@ -34,7 +36,8 @@ struct PeerRowView: View {
 
 #Preview {
     PeerRowView(
-        name: "이은지의 iPhone"
+        name: "이은지의 iPhone",
+        isInvited: false
     ) {
         print("초대하기")
     }
