@@ -21,7 +21,7 @@ struct PeerInvitationView: View {
                 .ignoresSafeArea()
             
             VStack(spacing: 0) {
-                LazyVGrid(columns: columns, spacing: 40) {
+                LazyVGrid(columns: columns, spacing: 20) {
 
                     PeerInfoCardView(
                         imageName: "system",
@@ -43,6 +43,7 @@ struct PeerInvitationView: View {
                         name: "Player 4"
                     )
                 }
+                .padding(.horizontal, 20)
                 .padding(.top, 54)
                 .padding(.bottom, 52)
                 
@@ -52,6 +53,7 @@ struct PeerInvitationView: View {
                         peerInvitationViewModel.invitePeer(peer)
                     }
                 )
+                .padding(.horizontal, 34)
                 
                 Spacer()
                 
@@ -75,5 +77,5 @@ struct PeerInvitationView: View {
 }
 
 #Preview {
-    PeerInvitationView()
+    MainView()
 }
