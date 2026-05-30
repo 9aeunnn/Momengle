@@ -24,20 +24,31 @@ struct MainView: View {
                     Spacer()
                     
                     VStack(spacing: 51) {
-                        // MARK: RoomPlan 지원 디바이스인지에 따른 버튼 disabled 여부 추가 필요
-                        ActionButton(
-                            title: "방장 참여",
-                            backgroundColor: .btnGreen,
-                            borderColor: .btnLightGreen,
-                            action: {}
-                        )
-                        
-                        ActionButton(
-                            title: "팀원 참여",
-                            backgroundColor: .btnSkyblue,
-                            borderColor: .btnLightSkyblue,
-                            action: {}
-                        )
+
+                        NavigationLink {
+                            // FIXME: RoomPlan 지원 디바이스인지에 따른 버튼 disabled 여부 추가 필요
+                            // FIXME: RoomPlan으로 이동해야함!
+                            PeerInvitationView()
+                        } label: {
+                            ActionButton(
+                                title: "방장 참여",
+                                backgroundColor: .btnGreen,
+                                borderColor: .btnLightGreen,
+                                action: {}
+                
+                            )
+                        }
+
+                        NavigationLink {
+                            WaitingInvitationView()
+                        } label: {
+                            ActionButton(
+                                title: "팀원 참여",
+                                backgroundColor: .btnSkyblue,
+                                borderColor: .btnLightSkyblue,
+                                action: {}
+                            )
+                        }
                     }
                     .padding(.horizontal, 42)
                 }

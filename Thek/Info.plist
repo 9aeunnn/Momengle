@@ -2,16 +2,14 @@
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0">
 <dict>
-	<key>NSLocalNetworkUsageDescription</key>
-	<string>주변 기기와 게임 초대를 주고받기 위해 로컬 네트워크를 사용합니다.</string>
-	<key>UIAppFonts</key>
-	<array>
-		<string>DungGeunMo.otf</string>
-	</array>
 	<key>NSBonjourServices</key>
 	<array>
 		<string>_teck-game._tcp</string>
 		<string>_teck-game._udp</string>
+	</array>
+	<key>UIAppFonts</key>
+	<array>
+		<string>DungGeunMo.otf</string>
 	</array>
 </dict>
 </plist>

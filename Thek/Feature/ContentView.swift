@@ -7,15 +7,39 @@
 
 import SwiftUI
 
+import SwiftUI
+import RealityKit
+import ARKit
+
+
+
+// MARK: - ARView Wrapper
+struct ARViewRepresentable: UIViewRepresentable {
+    @ObservedObject var manager: ARManager
+    
+    func makeUIView(context: Context) -> ARView { 
+        manager.arView 
+    }
+    func updateUIView(_ uiView: ARView, context: Context) {}
+}
+
+// MARK: - Main View
 struct ContentView: View {
+    @StateObject private var manager = ARManager()
+    @State private var isStarted = false
+
     var body: some View {
-        VStack {
-            Image(systemName: "globe")
-                .imageScale(.large)
-                .foregroundStyle(.tint)
-            Text("Hello, world!")
+        ZStack(alignment: .topLeading) {
+            ARViewRepresentable(manager: manager)
+                .edgesIgnoringSafeArea(.all)
+            
+            
+            TopButton()
+            
+            if !isStarted {
+                StartView(isStarted: $isStarted)
+            }
         }
-        .padding()
     }
 }
 
