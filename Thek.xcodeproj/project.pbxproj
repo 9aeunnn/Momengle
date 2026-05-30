@@ -10,7 +10,6 @@
 		8E80F1222FC6BC64002F4F65 /* Font.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8E80F1212FC6BC64002F4F65 /* Font.swift */; };
 		8E80F1252FC6BC76002F4F65 /* DungGeunMo.otf in Resources */ = {isa = PBXBuildFile; fileRef = 8E80F1232FC6BC76002F4F65 /* DungGeunMo.otf */; };
 		EC3892D22FC9B58C00BEA589 /* ARManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = EC3892D12FC9B58C00BEA589 /* ARManager.swift */; };
-		EC3892D62FC9B6A700BEA589 /* SceneDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = EC3892D52FC9B6A700BEA589 /* SceneDelegate.swift */; };
 		EC6A9B0D2FC7E00800DBE8B5 /* TempMainView.swift in Sources */ = {isa = PBXBuildFile; fileRef = EC6A9B0C2FC7E00800DBE8B5 /* TempMainView.swift */; };
 		EC6A9B0F2FC7E1E700DBE8B5 /* WaitingInvitationView.swift in Sources */ = {isa = PBXBuildFile; fileRef = EC6A9B0E2FC7E1E700DBE8B5 /* WaitingInvitationView.swift */; };
 		EC6A9B122FC7EE4500DBE8B5 /* PeerInfoCardView.swift in Sources */ = {isa = PBXBuildFile; fileRef = EC6A9B112FC7EE4500DBE8B5 /* PeerInfoCardView.swift */; };
@@ -23,7 +22,7 @@
 		EC8BF9822FC6874300346926 /* Logger.swift in Sources */ = {isa = PBXBuildFile; fileRef = EC8BF9812FC6874300346926 /* Logger.swift */; };
 		ECFBAE652FBDC74E0091154C /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = ECFBAE622FBDC74E0091154C /* Assets.xcassets */; };
 		ECFBAE662FBDC74E0091154C /* ThekApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = ECFBAE5D2FBDC74E0091154C /* ThekApp.swift */; };
-		ECFBAE672FBDC74E0091154C /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = ECFBAE602FBDC74E0091154C /* ContentView.swift */; };
+		ECFBAE672FBDC74E0091154C /* MainARView.swift in Sources */ = {isa = PBXBuildFile; fileRef = ECFBAE602FBDC74E0091154C /* MainARView.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -31,7 +30,6 @@
 		8E80F1232FC6BC76002F4F65 /* DungGeunMo.otf */ = {isa = PBXFileReference; lastKnownFileType = file; path = DungGeunMo.otf; sourceTree = "<group>"; };
 		8E80F1262FC6BCF4002F4F65 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
 		EC3892D12FC9B58C00BEA589 /* ARManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ARManager.swift; sourceTree = "<group>"; };
-		EC3892D52FC9B6A700BEA589 /* SceneDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SceneDelegate.swift; sourceTree = "<group>"; };
 		EC6A9B0C2FC7E00800DBE8B5 /* TempMainView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TempMainView.swift; sourceTree = "<group>"; };
 		EC6A9B0E2FC7E1E700DBE8B5 /* WaitingInvitationView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WaitingInvitationView.swift; sourceTree = "<group>"; };
 		EC6A9B112FC7EE4500DBE8B5 /* PeerInfoCardView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PeerInfoCardView.swift; sourceTree = "<group>"; };
@@ -44,7 +42,7 @@
 		EC8BF9812FC6874300346926 /* Logger.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Logger.swift; sourceTree = "<group>"; };
 		ECA8D6012FBC2F080037BA1B /* Thek.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Thek.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		ECFBAE5D2FBDC74E0091154C /* ThekApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ThekApp.swift; sourceTree = "<group>"; };
-		ECFBAE602FBDC74E0091154C /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
+		ECFBAE602FBDC74E0091154C /* MainARView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MainARView.swift; sourceTree = "<group>"; };
 		ECFBAE622FBDC74E0091154C /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
@@ -125,7 +123,6 @@
 		EC6A9B1D2FC8529200DBE8B5 /* Manager */ = {
 			isa = PBXGroup;
 			children = (
-				EC3892D52FC9B6A700BEA589 /* SceneDelegate.swift */,
 				EC3892D12FC9B58C00BEA589 /* ARManager.swift */,
 				EC8BF97D2FC677C700346926 /* MultipeerConnectivityManager.swift */,
 			);
@@ -195,7 +192,7 @@
 				EC8BF97A2FC6771000346926 /* PeerInvitation */,
 				8E13674E2FC7C42F009548A2 /* RoomPlan */,
 				8E13674B2FC6CFD4009548A2 /* Main */,
-				ECFBAE602FBDC74E0091154C /* ContentView.swift */,
+				ECFBAE602FBDC74E0091154C /* MainARView.swift */,
 			);
 			path = Feature;
 			sourceTree = "<group>";
@@ -315,14 +312,13 @@
 				EC3892D22FC9B58C00BEA589 /* ARManager.swift in Sources */,
 				EC6A9B162FC82DA300DBE8B5 /* PeerListView.swift in Sources */,
 				EC6A9B0D2FC7E00800DBE8B5 /* TempMainView.swift in Sources */,
-				EC3892D62FC9B6A700BEA589 /* SceneDelegate.swift in Sources */,
 				ECFBAE662FBDC74E0091154C /* ThekApp.swift in Sources */,
 				EC8BF97C2FC677BA00346926 /* PeerInvitationView.swift in Sources */,
 				EC6A9B182FC82E9900DBE8B5 /* PeerRowView.swift in Sources */,
 				EC6A9B1C2FC83A0F00DBE8B5 /* WaitingInvitationViewModel.swift in Sources */,
 				EC6A9B1F2FC852E100DBE8B5 /* PeerInvitationViewModel.swift in Sources */,
 				EC8BF97E2FC677C700346926 /* MultipeerConnectivityManager.swift in Sources */,
-				ECFBAE672FBDC74E0091154C /* ContentView.swift in Sources */,
+				ECFBAE672FBDC74E0091154C /* MainARView.swift in Sources */,
 				8E80F1222FC6BC64002F4F65 /* Font.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -462,7 +458,7 @@
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = Thek/Info.plist;
-				INFOPLIST_KEY_NSCameraUsageDescription = "";
+				INFOPLIST_KEY_NSCameraUsageDescription = "3D 오브젝트를 배치하기 위해 카메라 접근이 필요합니다.";
 				INFOPLIST_KEY_NSLocalNetworkUsageDescription = "주변 기기와 게임 초대를 주고받기 위해 로컬 네트워크를 사용합니다.";
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
@@ -498,7 +494,7 @@
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = Thek/Info.plist;
-				INFOPLIST_KEY_NSCameraUsageDescription = "";
+				INFOPLIST_KEY_NSCameraUsageDescription = "3D 오브젝트를 배치하기 위해 카메라 접근이 필요합니다.";
 				INFOPLIST_KEY_NSLocalNetworkUsageDescription = "주변 기기와 게임 초대를 주고받기 위해 로컬 네트워크를 사용합니다.";
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;

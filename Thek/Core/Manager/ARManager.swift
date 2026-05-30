@@ -6,7 +6,6 @@
 //
 
 import Foundation
-import SwiftUI
 import RealityKit
 import ARKit
 import Combine
@@ -23,10 +22,6 @@ final class ARManager: NSObject, ObservableObject {
         return v
     }()
 
-//    private var anchor: AnchorEntity = {
-//        AnchorEntity(.plane(.horizontal, classification: .any,
-//                            minimumBounds: SIMD2<Float>(0.2, 0.2)))
-//    }()
     private var anchor: AnchorEntity = AnchorEntity(world: .zero)
 
     override init() {

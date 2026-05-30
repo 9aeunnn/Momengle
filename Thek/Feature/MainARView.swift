@@ -6,12 +6,8 @@
 //
 
 import SwiftUI
-
-import SwiftUI
 import RealityKit
 import ARKit
-
-
 
 // MARK: - ARView Wrapper
 struct ARViewRepresentable: UIViewRepresentable {

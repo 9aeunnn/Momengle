@@ -113,7 +113,7 @@ struct RatingView: View {
 }
 
 
-struct ratingDetailView: View {
+struct RatingDetailView: View {
     let player: RatingPlayer
     
     var body: some View {
