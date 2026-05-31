@@ -50,13 +50,13 @@ extension WaitingInvitationView {
                 .frame(height: 96)
                 .shadow(
                     color: .black.opacity(0.4),
-                    radius: 12,
+                    radius: 4,
                     x: 0,
                     y: 4
                 )
                 .overlay(
                     RoundedRectangle(cornerRadius: 16)
-                        .stroke(.white, lineWidth: 1)
+                        .stroke(.white, lineWidth: 2)
                 )
             
             HStack {
@@ -97,6 +97,18 @@ extension WaitingInvitationView {
                     .repeatForever(autoreverses: false),
                     value: rotate
                 )
+            
+            Image(.character1)
+                .frame(width: 98)
+                .offset(x: -100, y: -20)
+
+            Image(.character3)
+                .frame(width: 141)
+                .offset(x: 50, y: -90)
+
+            Image(.character2)
+                .frame(width: 127)
+                .offset(x: 85, y: 50)
         }
     }
     
