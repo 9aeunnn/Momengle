@@ -6,9 +6,15 @@
 //
 
 import SwiftUI
+import RoomPlan
 
 struct MainView: View {
     @State private var isMoveToRoomPlan = false
+    @State private var isShowingRoomPlanUnsupportedAlert = false
+    
+    private var isRoomPlanSupported: Bool {
+        RoomCaptureSession.isSupported
+    }
     
     var body: some View {
         NavigationStack {
@@ -26,10 +32,13 @@ struct MainView: View {
                     Spacer()
                     
                     VStack(spacing: 51) {
-
-                        NavigationLink {
-                            // FIXME: RoomPlan 지원 디바이스인지에 따른 버튼 disabled 여부 추가 필요
-                            RoomPlanView()
+                        
+                        Button {
+                            if isRoomPlanSupported {
+                                isMoveToRoomPlan = true
+                            } else {
+                                isShowingRoomPlanUnsupportedAlert = true
+                            }
                         } label: {
                             ActionButton(
                                 title: "방장 참여",
@@ -37,7 +46,7 @@ struct MainView: View {
                                 borderColor: .btnLightGreen
                             )
                         }
-
+                        
                         NavigationLink {
                             WaitingInvitationView()
                         } label: {
@@ -51,6 +60,10 @@ struct MainView: View {
                     .padding(.horizontal, 42)
                 }
                 .padding(.vertical, 88)
+            }
+            .roomPlanUnsupportedAlert(isPresented: $isShowingRoomPlanUnsupportedAlert)
+            .navigationDestination(isPresented: $isMoveToRoomPlan) {
+                RoomPlanView()
             }
             .frame(maxHeight: .infinity)
             .ignoresSafeArea()
