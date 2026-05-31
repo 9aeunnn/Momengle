@@ -1,5 +1,5 @@
 //
-//  ContentView.swift
+//  MainARView.swift
 //  Thek
 //
 //  Created by 이은지 on 5/19/26.
@@ -20,7 +20,7 @@ struct ARViewRepresentable: UIViewRepresentable {
 }
 
 // MARK: - Main View
-struct ContentView: View {
+struct MainARView: View {
     @StateObject private var manager = ARManager()
     @State private var isStarted = false
 
@@ -40,5 +40,5 @@ struct ContentView: View {
 }
 
 #Preview {
-    ContentView()
+    MainARView()
 }

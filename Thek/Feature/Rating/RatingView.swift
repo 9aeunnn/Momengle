@@ -46,7 +46,7 @@ struct RatingView: View {
                     VStack(spacing: 12) {
                         Spacer()
                         ForEach(players, id: \.rank) { player in
-                            ratingDetailView(player: player)
+                            RatingDetailView(player: player)
                         }
                         
                         Spacer()

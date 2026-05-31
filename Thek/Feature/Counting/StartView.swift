@@ -1,6 +1,6 @@
 //
 //  StartView.swift
-//  C3_Practice
+//  Thek
 //
 //  Created by Riolu on 5/28/26.
 //
