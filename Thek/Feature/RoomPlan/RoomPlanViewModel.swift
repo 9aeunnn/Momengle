@@ -29,7 +29,6 @@ final class RoomPlanViewModel: ObservableObject {
     
     // 진행 중인 RoomPlan 스캔 세션을 멈추는 함수
     func stopSession() {
-        // TODO: 방 크기에 따라서 멈추게 해야됨
         roomCaptureView?.captureSession.stop()
     }
     
