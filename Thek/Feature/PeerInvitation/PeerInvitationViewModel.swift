@@ -10,29 +10,41 @@ import MultipeerConnectivity
 
 final class PeerInvitationViewModel: ObservableObject {
     @Published private(set) var foundPeers: [MCPeerID] = []
+    @Published private(set) var invitedPeers: Set<MCPeerID> = []
 
-    private let multipeerManager = MultipeerConnectivityManager()
+    private let multipeerConnectivityManager = MultipeerConnectivityManager()
     private var cancellables = Set<AnyCancellable>()
 
     init() {
-        multipeerManager.$foundPeers
+        multipeerConnectivityManager.$foundPeers
             .receive(on: DispatchQueue.main)
             .sink { [weak self] peers in
                 self?.foundPeers = peers
             }
             .store(in: &cancellables)
+
+        multipeerConnectivityManager.$notConnectedPeer
+            .compactMap { $0 }
+            .receive(on: DispatchQueue.main)
+            .sink { [weak self] peer in
+                self?.invitedPeers.remove(peer)
+            }
+            .store(in: &cancellables)
     }
 
     func startBrowsing() {
-        multipeerManager.startBrowsing()
+        multipeerConnectivityManager.startBrowsing()
     }
 
     func stopBrowsing() {
-        multipeerManager.stopBrowsing()
+        multipeerConnectivityManager.stopBrowsing()
     }
 
-    func invite(_ peer: MCPeerID) {
+    func invitePeer(_ peer: MCPeerID) {
+        guard !invitedPeers.contains(peer) else { return }
+
         Log.debug("\(peer.displayName) 초대")
-        multipeerManager.invite(peer)
+        multipeerConnectivityManager.invitePeer(peer)
+        invitedPeers.insert(peer)
     }
 }

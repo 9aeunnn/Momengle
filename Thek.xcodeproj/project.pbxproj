@@ -9,58 +9,46 @@
 /* Begin PBXBuildFile section */
 		8E80F1222FC6BC64002F4F65 /* Font.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8E80F1212FC6BC64002F4F65 /* Font.swift */; };
 		8E80F1252FC6BC76002F4F65 /* DungGeunMo.otf in Resources */ = {isa = PBXBuildFile; fileRef = 8E80F1232FC6BC76002F4F65 /* DungGeunMo.otf */; };
-		EC6A9B0D2FC7E00800DBE8B5 /* TempMainView.swift in Sources */ = {isa = PBXBuildFile; fileRef = EC6A9B0C2FC7E00800DBE8B5 /* TempMainView.swift */; };
+		EC3BA0EE2FC91D04006CF943 /* PeerInvitationRequestAlert.swift in Sources */ = {isa = PBXBuildFile; fileRef = EC3BA0ED2FC91D04006CF943 /* PeerInvitationRequestAlert.swift */; };
+		EC3BA0F02FC92E55006CF943 /* WaitingInvitationViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = EC3BA0EF2FC92E55006CF943 /* WaitingInvitationViewModel.swift */; };
+		EC3BA0F12FC97FF7006CF943 /* PeerCardState.swift in Sources */ = {isa = PBXBuildFile; fileRef = EC3BA0F02FC97FF7006CF943 /* PeerCardState.swift */; };
 		EC6A9B0F2FC7E1E700DBE8B5 /* WaitingInvitationView.swift in Sources */ = {isa = PBXBuildFile; fileRef = EC6A9B0E2FC7E1E700DBE8B5 /* WaitingInvitationView.swift */; };
 		EC6A9B122FC7EE4500DBE8B5 /* PeerInfoCardView.swift in Sources */ = {isa = PBXBuildFile; fileRef = EC6A9B112FC7EE4500DBE8B5 /* PeerInfoCardView.swift */; };
 		EC6A9B162FC82DA300DBE8B5 /* PeerListView.swift in Sources */ = {isa = PBXBuildFile; fileRef = EC6A9B152FC82DA300DBE8B5 /* PeerListView.swift */; };
 		EC6A9B182FC82E9900DBE8B5 /* PeerRowView.swift in Sources */ = {isa = PBXBuildFile; fileRef = EC6A9B172FC82E9900DBE8B5 /* PeerRowView.swift */; };
-		EC6A9B1C2FC83A0F00DBE8B5 /* WaitingInvitationViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = EC6A9B1B2FC83A0F00DBE8B5 /* WaitingInvitationViewModel.swift */; };
 		EC6A9B1F2FC852E100DBE8B5 /* PeerInvitationViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = EC6A9B1E2FC852E100DBE8B5 /* PeerInvitationViewModel.swift */; };
+		EC6A9B342FC8771900DBE8B5 /* RoomPlanView.swift in Sources */ = {isa = PBXBuildFile; fileRef = EC6A9B322FC8771900DBE8B5 /* RoomPlanView.swift */; };
+		EC6A9B372FC8771D00DBE8B5 /* MainView.swift in Sources */ = {isa = PBXBuildFile; fileRef = EC6A9B352FC8771D00DBE8B5 /* MainView.swift */; };
+		EC6A9B3A2FC8772100DBE8B5 /* ActionButton.swift in Sources */ = {isa = PBXBuildFile; fileRef = EC6A9B382FC8772100DBE8B5 /* ActionButton.swift */; };
 		EC8BF97C2FC677BA00346926 /* PeerInvitationView.swift in Sources */ = {isa = PBXBuildFile; fileRef = EC8BF97B2FC677BA00346926 /* PeerInvitationView.swift */; };
 		EC8BF97E2FC677C700346926 /* MultipeerConnectivityManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = EC8BF97D2FC677C700346926 /* MultipeerConnectivityManager.swift */; };
 		EC8BF9822FC6874300346926 /* Logger.swift in Sources */ = {isa = PBXBuildFile; fileRef = EC8BF9812FC6874300346926 /* Logger.swift */; };
 		ECFBAE652FBDC74E0091154C /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = ECFBAE622FBDC74E0091154C /* Assets.xcassets */; };
 		ECFBAE662FBDC74E0091154C /* ThekApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = ECFBAE5D2FBDC74E0091154C /* ThekApp.swift */; };
-		ECFBAE672FBDC74E0091154C /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = ECFBAE602FBDC74E0091154C /* ContentView.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
 		8E80F1212FC6BC64002F4F65 /* Font.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Font.swift; sourceTree = "<group>"; };
 		8E80F1232FC6BC76002F4F65 /* DungGeunMo.otf */ = {isa = PBXFileReference; lastKnownFileType = file; path = DungGeunMo.otf; sourceTree = "<group>"; };
 		8E80F1262FC6BCF4002F4F65 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
-		EC6A9B0C2FC7E00800DBE8B5 /* TempMainView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TempMainView.swift; sourceTree = "<group>"; };
+		EC3BA0ED2FC91D04006CF943 /* PeerInvitationRequestAlert.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PeerInvitationRequestAlert.swift; sourceTree = "<group>"; };
+		EC3BA0EF2FC92E55006CF943 /* WaitingInvitationViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WaitingInvitationViewModel.swift; sourceTree = "<group>"; };
+		EC3BA0F02FC97FF7006CF943 /* PeerCardState.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PeerCardState.swift; sourceTree = "<group>"; };
 		EC6A9B0E2FC7E1E700DBE8B5 /* WaitingInvitationView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WaitingInvitationView.swift; sourceTree = "<group>"; };
 		EC6A9B112FC7EE4500DBE8B5 /* PeerInfoCardView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PeerInfoCardView.swift; sourceTree = "<group>"; };
 		EC6A9B152FC82DA300DBE8B5 /* PeerListView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PeerListView.swift; sourceTree = "<group>"; };
 		EC6A9B172FC82E9900DBE8B5 /* PeerRowView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PeerRowView.swift; sourceTree = "<group>"; };
-		EC6A9B1B2FC83A0F00DBE8B5 /* WaitingInvitationViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WaitingInvitationViewModel.swift; sourceTree = "<group>"; };
 		EC6A9B1E2FC852E100DBE8B5 /* PeerInvitationViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PeerInvitationViewModel.swift; sourceTree = "<group>"; };
+		EC6A9B322FC8771900DBE8B5 /* RoomPlanView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RoomPlanView.swift; sourceTree = "<group>"; };
+		EC6A9B352FC8771D00DBE8B5 /* MainView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MainView.swift; sourceTree = "<group>"; };
+		EC6A9B382FC8772100DBE8B5 /* ActionButton.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ActionButton.swift; sourceTree = "<group>"; };
 		EC8BF97B2FC677BA00346926 /* PeerInvitationView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PeerInvitationView.swift; sourceTree = "<group>"; };
 		EC8BF97D2FC677C700346926 /* MultipeerConnectivityManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MultipeerConnectivityManager.swift; sourceTree = "<group>"; };
 		EC8BF9812FC6874300346926 /* Logger.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Logger.swift; sourceTree = "<group>"; };
 		ECA8D6012FBC2F080037BA1B /* Thek.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Thek.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		ECFBAE5D2FBDC74E0091154C /* ThekApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ThekApp.swift; sourceTree = "<group>"; };
-		ECFBAE602FBDC74E0091154C /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
 		ECFBAE622FBDC74E0091154C /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 /* End PBXFileReference section */
-
-/* Begin PBXFileSystemSynchronizedRootGroup section */
-		8E13674B2FC6CFD4009548A2 /* Main */ = {
-			isa = PBXFileSystemSynchronizedRootGroup;
-			path = Main;
-			sourceTree = "<group>";
-		};
-		8E13674E2FC7C42F009548A2 /* RoomPlan */ = {
-			isa = PBXFileSystemSynchronizedRootGroup;
-			path = RoomPlan;
-			sourceTree = "<group>";
-		};
-		8E1367522FC7E9F2009548A2 /* Components */ = {
-			isa = PBXFileSystemSynchronizedRootGroup;
-			path = Components;
-			sourceTree = "<group>";
-		};
-/* End PBXFileSystemSynchronizedRootGroup section */
 
 /* Begin PBXFrameworksBuildPhase section */
 		ECA8D5FE2FBC2F080037BA1B /* Frameworks */ = {
@@ -81,11 +69,19 @@
 			path = Fonts;
 			sourceTree = "<group>";
 		};
+		EC3BA0EC2FC91CFA006CF943 /* Modifier */ = {
+			isa = PBXGroup;
+			children = (
+				EC3BA0ED2FC91D04006CF943 /* PeerInvitationRequestAlert.swift */,
+			);
+			path = Modifier;
+			sourceTree = "<group>";
+		};
 		EC6A9B102FC7E28D00DBE8B5 /* WaitingInvitation */ = {
 			isa = PBXGroup;
 			children = (
 				EC6A9B0E2FC7E1E700DBE8B5 /* WaitingInvitationView.swift */,
-				EC6A9B1B2FC83A0F00DBE8B5 /* WaitingInvitationViewModel.swift */,
+				EC3BA0EF2FC92E55006CF943 /* WaitingInvitationViewModel.swift */,
 			);
 			path = WaitingInvitation;
 			sourceTree = "<group>";
@@ -116,11 +112,35 @@
 			path = Manager;
 			sourceTree = "<group>";
 		};
+		EC6A9B332FC8771900DBE8B5 /* RoomPlan */ = {
+			isa = PBXGroup;
+			children = (
+				EC6A9B322FC8771900DBE8B5 /* RoomPlanView.swift */,
+			);
+			path = RoomPlan;
+			sourceTree = "<group>";
+		};
+		EC6A9B362FC8771D00DBE8B5 /* Main */ = {
+			isa = PBXGroup;
+			children = (
+				EC6A9B352FC8771D00DBE8B5 /* MainView.swift */,
+			);
+			path = Main;
+			sourceTree = "<group>";
+		};
+		EC6A9B392FC8772100DBE8B5 /* Components */ = {
+			isa = PBXGroup;
+			children = (
+				EC6A9B382FC8772100DBE8B5 /* ActionButton.swift */,
+			);
+			path = Components;
+			sourceTree = "<group>";
+		};
 		EC8BF97A2FC6771000346926 /* PeerInvitation */ = {
 			isa = PBXGroup;
 			children = (
+				EC3BA0F02FC97FF7006CF943 /* PeerCardState.swift */,
 				EC8BF97B2FC677BA00346926 /* PeerInvitationView.swift */,
-				EC6A9B0C2FC7E00800DBE8B5 /* TempMainView.swift */,
 				EC6A9B1E2FC852E100DBE8B5 /* PeerInvitationViewModel.swift */,
 				EC6A9B1A2FC8325900DBE8B5 /* Components */,
 			);
@@ -162,8 +182,9 @@
 		ECFBAE5F2FBDC74E0091154C /* Core */ = {
 			isa = PBXGroup;
 			children = (
+				EC3BA0EC2FC91CFA006CF943 /* Modifier */,
 				EC6A9B1D2FC8529200DBE8B5 /* Manager */,
-				8E1367522FC7E9F2009548A2 /* Components */,
+				EC6A9B392FC8772100DBE8B5 /* Components */,
 				EC8BF9802FC6873500346926 /* Utilities */,
 				ECFBAE6A2FBDC7670091154C /* Extensions */,
 			);
@@ -175,9 +196,8 @@
 			children = (
 				EC6A9B102FC7E28D00DBE8B5 /* WaitingInvitation */,
 				EC8BF97A2FC6771000346926 /* PeerInvitation */,
-				8E13674E2FC7C42F009548A2 /* RoomPlan */,
-				8E13674B2FC6CFD4009548A2 /* Main */,
-				ECFBAE602FBDC74E0091154C /* ContentView.swift */,
+				EC6A9B332FC8771900DBE8B5 /* RoomPlan */,
+				EC6A9B362FC8771D00DBE8B5 /* Main */,
 			);
 			path = Feature;
 			sourceTree = "<group>";
@@ -225,11 +245,6 @@
 			buildRules = (
 			);
 			dependencies = (
-			);
-			fileSystemSynchronizedGroups = (
-				8E13674B2FC6CFD4009548A2 /* Main */,
-				8E13674E2FC7C42F009548A2 /* RoomPlan */,
-				8E1367522FC7E9F2009548A2 /* Components */,
 			);
 			name = Thek;
 			packageProductDependencies = (
@@ -289,18 +304,21 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				EC6A9B342FC8771900DBE8B5 /* RoomPlanView.swift in Sources */,
 				EC6A9B122FC7EE4500DBE8B5 /* PeerInfoCardView.swift in Sources */,
 				EC8BF9822FC6874300346926 /* Logger.swift in Sources */,
 				EC6A9B0F2FC7E1E700DBE8B5 /* WaitingInvitationView.swift in Sources */,
+				EC3BA0F02FC92E55006CF943 /* WaitingInvitationViewModel.swift in Sources */,
 				EC6A9B162FC82DA300DBE8B5 /* PeerListView.swift in Sources */,
-				EC6A9B0D2FC7E00800DBE8B5 /* TempMainView.swift in Sources */,
 				ECFBAE662FBDC74E0091154C /* ThekApp.swift in Sources */,
+				EC6A9B3A2FC8772100DBE8B5 /* ActionButton.swift in Sources */,
+				EC3BA0F12FC97FF7006CF943 /* PeerCardState.swift in Sources */,
 				EC8BF97C2FC677BA00346926 /* PeerInvitationView.swift in Sources */,
+				EC6A9B372FC8771D00DBE8B5 /* MainView.swift in Sources */,
 				EC6A9B182FC82E9900DBE8B5 /* PeerRowView.swift in Sources */,
-				EC6A9B1C2FC83A0F00DBE8B5 /* WaitingInvitationViewModel.swift in Sources */,
 				EC6A9B1F2FC852E100DBE8B5 /* PeerInvitationViewModel.swift in Sources */,
+				EC3BA0EE2FC91D04006CF943 /* PeerInvitationRequestAlert.swift in Sources */,
 				EC8BF97E2FC677C700346926 /* MultipeerConnectivityManager.swift in Sources */,
-				ECFBAE672FBDC74E0091154C /* ContentView.swift in Sources */,
 				8E80F1222FC6BC64002F4F65 /* Font.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;

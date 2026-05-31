@@ -16,40 +16,40 @@ struct PeerInvitationView: View {
     ]
 
     var body: some View {
-        VStack(spacing: 0) {
-            LazyVGrid(columns: columns, spacing: 40) {
-
-                PeerInfoCardView(
-                    imageName: "system",
-                    name: "Player 1"
-                )
-
-                PeerInfoCardView(
-                    imageName: "system",
-                    name: "Player 2"
-                )
-
-                PeerInfoCardView(
-                    imageName: "system",
-                    name: "Player 3"
-                )
-
-                PeerInfoCardView(
-                    imageName: "system",
-                    name: "Player 4"
-                )
-            }
-            .padding(.bottom, 52)
+        ZStack {
+            Color.backGround
+                .ignoresSafeArea()
             
-            PeerListView(
-                peers: peerInvitationViewModel.foundPeers,
-                onInvite: { peer in
-                    peerInvitationViewModel.invite(peer)
+            VStack(spacing: 0) {
+                LazyVGrid(columns: columns, spacing: 20) {
+                    PeerInfoCardView(name: "Player 1", state: .host)
+                    PeerInfoCardView(name: "Player 2", state: .ready)
+                    PeerInfoCardView(name: "Player 3", state: .waiting)
+                    PeerInfoCardView(name: "", state: .empty)
                 }
-            )
-            
-            Button("준비하기") {
+                .padding(.horizontal, 20)
+                .padding(.top, 54)
+                .padding(.bottom, 24)
                 
+                PeerListView(
+                    peers: peerInvitationViewModel.foundPeers,
+                    invitedPeers: peerInvitationViewModel.invitedPeers,
+                    onInvite: { peer in
+                        peerInvitationViewModel.invitePeer(peer)
+                    }
+                )
+                .padding(.horizontal, 34)
+                
+                Spacer()
+                
+                ActionButton(
+                    title: "준비하기",
+                    titleColor: .white,
+                    backgroundColor: .btnRed01,
+                    borderColor: .white
+                )
+                .padding(.horizontal, 42)
+                .padding(.bottom, 56)
             }
         }
         .onAppear {
@@ -62,5 +62,5 @@ struct PeerInvitationView: View {
 }
 
 #Preview {
-    PeerInvitationView()
+    MainView()
 }
