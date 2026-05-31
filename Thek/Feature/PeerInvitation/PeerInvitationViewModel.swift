@@ -16,6 +16,7 @@ struct PeerItem: Identifiable, Hashable {
 
 final class PeerInvitationViewModel: ObservableObject {
     @Published private(set) var peerItems: [PeerItem] = []
+    @Published var invitationMessage: String?
 
     private var invitedPeers: Set<MCPeerID> = []
     private var peerIDByID: [String: MCPeerID] = [:]
@@ -58,6 +59,14 @@ final class PeerInvitationViewModel: ObservableObject {
         Log.debug("\(peer.displayName) 초대")
         multipeerConnectivityManager.invitePeer(peer)
         invitedPeers.insert(peer)
+        
+        invitationMessage = "\(peer.displayName)님에게 초대를 보냈습니다."
+        
+        DispatchQueue.main.asyncAfter(deadline: .now() + 2) { [weak self] in
+            guard let self else { return }
+            self.invitationMessage = nil
+        }
+        
         updatePeerItems(from: multipeerConnectivityManager.foundPeers)
     }
 

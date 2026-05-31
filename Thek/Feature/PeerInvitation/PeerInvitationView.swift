@@ -21,6 +21,12 @@ struct PeerInvitationView: View {
                 .ignoresSafeArea()
             
             VStack(spacing: 0) {
+                if let message = peerInvitationViewModel.invitationMessage {
+                    Text(message)
+                        .font(.dunggeunmo(size: 18))
+                        .foregroundStyle(.black)
+                }
+                
                 LazyVGrid(columns: columns, spacing: 20) {
                     PeerInfoCardView(name: "Player 1", state: .host)
                     PeerInfoCardView(name: "Player 2", state: .ready)
