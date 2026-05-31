@@ -10,6 +10,7 @@ import RoomPlan
 
 struct RoomPlanView: View {
     @StateObject private var roomPlanViewModel = RoomPlanViewModel()
+    @State private var isMoveToPeerInvitation = false
     
     var body: some View {
         ZStack(alignment: .bottom) {
@@ -26,12 +27,12 @@ struct RoomPlanView: View {
             ToolbarItem(placement: .topBarTrailing) {
                 Button {
                     if roomPlanViewModel.isScanFinished {
-                        // TODO: 다음 스텝으로 넘어가도록 하기
+                        isMoveToPeerInvitation = true
+                    } else {
+                        roomPlanViewModel.stopSession()
                     }
-                    
-                    roomPlanViewModel.stopSession()
                 } label: {
-                    Text("완료")
+                    Text(roomPlanViewModel.isScanFinished ? "완료" : "다음")
                 }
             }
         }
@@ -40,6 +41,9 @@ struct RoomPlanView: View {
         }
         .onDisappear {
             roomPlanViewModel.stopSession()
+        }
+        .navigationDestination(isPresented: $isMoveToPeerInvitation) {
+            PeerInvitationView()
         }
     }
 }
