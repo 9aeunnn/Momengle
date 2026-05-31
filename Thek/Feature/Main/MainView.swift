@@ -8,6 +8,8 @@
 import SwiftUI
 
 struct MainView: View {
+    @State private var isMoveToRoomPlan = false
+    
     var body: some View {
         NavigationStack {
             ZStack {

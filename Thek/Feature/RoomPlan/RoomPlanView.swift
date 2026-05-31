@@ -9,28 +9,37 @@ import SwiftUI
 import RoomPlan
 
 struct RoomPlanView: View {
+    @StateObject private var roomPlanViewModel = RoomPlanViewModel()
+    
     var body: some View {
-        ZStack(alignment: .top) {
-            // MARK: RoomCaptureViewRepresentable 추후 구현 예정
-            Color.white.ignoresSafeArea()
+        ZStack(alignment: .bottom) {
+            RoomCaptureViewRepresentable(roomPlanViewModel: roomPlanViewModel)
+                .ignoresSafeArea()
             
-            VStack {
-                HStack {
-                    // MARK: 스캔 이후 버튼 텍스트 수정 예정
-                    Button(action: {}) {
-                        Text("Cancel")
-                    }
-                    
-                    Spacer()
-                    
-                    Button(action: {}) {
-                        Text("Done")
-                    }
+            if roomPlanViewModel.isScanFinished {
+                Button("다시하기") {
+                    roomPlanViewModel.retrySession()
                 }
-                .padding()
-                
-                Spacer()
             }
+        }
+        .toolbar {
+            ToolbarItem(placement: .topBarTrailing) {
+                Button {
+                    if roomPlanViewModel.isScanFinished {
+                        // TODO: 다음 스텝으로 넘어가도록 하기
+                    }
+                    
+                    roomPlanViewModel.stopSession()
+                } label: {
+                    Text("완료")
+                }
+            }
+        }
+        .onAppear {
+            roomPlanViewModel.startSession()
+        }
+        .onDisappear {
+            roomPlanViewModel.stopSession()
         }
     }
 }
