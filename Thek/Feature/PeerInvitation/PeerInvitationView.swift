@@ -31,14 +31,8 @@ struct PeerInvitationView: View {
                 .padding(.top, 54)
                 .padding(.bottom, 24)
                 
-                PeerListView(
-                    peers: peerInvitationViewModel.foundPeers,
-                    invitedPeers: peerInvitationViewModel.invitedPeers,
-                    onInvite: { peer in
-                        peerInvitationViewModel.invitePeer(peer)
-                    }
-                )
-                .padding(.horizontal, 34)
+                peerListView
+                    .padding(.horizontal, 34)
                 
                 Spacer()
                 
@@ -61,6 +55,95 @@ struct PeerInvitationView: View {
     }
 }
 
+extension PeerInvitationView {
+    private var peerListView: some View {
+        ZStack(alignment: .top) {
+            ScrollView {
+                if peerInvitationViewModel.peerItems.isEmpty {
+                    Text("주변 친구를 찾고 있어요..")
+                        .font(.dunggeunmo(size: 18))
+                        .foregroundStyle(.gray)
+                        .frame(maxWidth: .infinity)
+                        .frame(height: 180)
+                } else {
+                    VStack(spacing: 0) {
+                        ForEach(
+                            Array(peerInvitationViewModel.peerItems.enumerated()),
+                            id: \.element.id
+                        ) { index, peer in
+                            PeerRowView(
+                                name: peer.name,
+                                isInvited: peer.isInvited
+                            ) {
+                                peerInvitationViewModel.invitePeer(peer)
+                            }
+                            .padding(.horizontal, 20)
+
+                            if index != peerInvitationViewModel.peerItems.count - 1 {
+                                Divider()
+                                    .overlay(
+                                        Rectangle()
+                                            .stroke(style: StrokeStyle(lineWidth: 1, dash: [3]))
+                                            .foregroundStyle(.blue03)
+                                    )
+                                    .padding(.horizontal, 8)
+                            }
+                        }
+                    }
+                }
+            }
+            .frame(maxWidth: .infinity, maxHeight: .infinity)
+            .background(.white)
+
+            RoundedRectangle(cornerRadius: 6)
+                .stroke(.blue03, lineWidth: 1)
+
+            Text("친구 초대")
+                .font(.dunggeunmo(size: 18))
+                .foregroundStyle(.white)
+                .frame(height: 36)
+                .padding(.horizontal, 24)
+                .background(
+                    Capsule()
+                        .fill(.blue03)
+                        .overlay(
+                            Capsule().stroke(.white, lineWidth: 2)
+                        )
+                        .shadow(color: .black.opacity(0.05), radius: 0, y: 4)
+                )
+                .offset(y: -18)
+        }
+        .frame(height: 180)
+    }
+    
+    private struct PeerRowView: View {
+        let name: String
+        let isInvited: Bool
+        let onInvite: () -> Void
+
+        var body: some View {
+            HStack(spacing: 0) {
+                Text(name)
+                    .font(.dunggeunmo(size: 18))
+                    .foregroundStyle(.black)
+
+                Spacer()
+
+                Button("초대하기") {
+                    onInvite()
+                }
+                .disabled(isInvited)
+                .font(.dunggeunmo(size: 18))
+                .foregroundStyle(.black)
+                .frame(width: 98, height: 32)
+                .background(isInvited ? .gray : .yellow03)
+                .clipShape(RoundedRectangle(cornerRadius: 6))
+            }
+            .frame(height: 58)
+        }
+    }
+}
+
 #Preview {
-    MainView()
+    PeerInvitationView()
 }
