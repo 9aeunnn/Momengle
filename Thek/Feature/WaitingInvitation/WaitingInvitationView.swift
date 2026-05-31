@@ -8,9 +8,8 @@
 import SwiftUI
 
 struct WaitingInvitationView: View {
-    @Environment(\.dismiss) private var dismiss
-    
     @StateObject private var waitingInvitationViewModel = WaitingInvitationViewModel()
+    @State private var rotate = false
 
     var body: some View {
         ZStack {
@@ -18,37 +17,11 @@ struct WaitingInvitationView: View {
                 .ignoresSafeArea()
             
             VStack(spacing: 0) {
-                ZStack(alignment: .center) {
-                    RoundedRectangle(cornerRadius: 16)
-                        .fill(.btnStyblue01)
-                        .frame(height: 96)
-                        .shadow(
-                            color: .black.opacity(0.4),
-                            radius: 12,
-                            x: 0,
-                            y: 4
-                        )
-                        .overlay(
-                            RoundedRectangle(cornerRadius: 16)
-                                .stroke(.white, lineWidth: 1)
-                        )
-                    
-                    HStack {
-                        Image(.gameSearchIcon)
-                            .frame(width: 76, height: 76)
-                            .padding(.trailing, 28)
-                        
-                        Text("게임방을 찾고 있습니다")
-                            .font(.dunggeunmo(size: 28))
-                    }
-                }
-                .padding(.horizontal, 24)
-                .padding(.bottom, 54)
+                gameRoomSearchingView
+                    .padding(.horizontal, 24)
+                    .padding(.bottom, 54)
 
-                Image(.radar)
-                    .resizable()
-                    .scaledToFit()
-                    .frame(height: 380)
+                radarView
                     .padding(.bottom, 42)
             }
         }
@@ -59,10 +32,92 @@ struct WaitingInvitationView: View {
             PeerInvitationView()
         }
         .onAppear {
+            rotate = true
             waitingInvitationViewModel.startAdvertising()
         }
         .onDisappear {
+            rotate = false
             waitingInvitationViewModel.stopAdvertising()
+        }
+    }
+}
+
+extension WaitingInvitationView {
+    private var gameRoomSearchingView: some View {
+        ZStack(alignment: .center) {
+            RoundedRectangle(cornerRadius: 16)
+                .fill(.btnStyblue01)
+                .frame(height: 96)
+                .shadow(
+                    color: .black.opacity(0.4),
+                    radius: 12,
+                    x: 0,
+                    y: 4
+                )
+                .overlay(
+                    RoundedRectangle(cornerRadius: 16)
+                        .stroke(.white, lineWidth: 1)
+                )
+            
+            HStack {
+                Image(.gameSearchIcon)
+                    .frame(width: 76, height: 76)
+                    .padding(.trailing, 28)
+                
+                Text("게임방을 찾고 있습니다")
+                    .font(.dunggeunmo(size: 28))
+                    .foregroundStyle(.black)
+            }
+        }
+    }
+    
+    private var radarView: some View {
+        ZStack {
+            Image(.radar)
+                .resizable()
+                .scaledToFit()
+                .frame(height: 380)
+
+            RadarSweep()
+                .fill(
+                    LinearGradient(
+                        colors: [
+                            .white.opacity(0.6),
+                            .white.opacity(0.1),
+                            .clear
+                        ],
+                        startPoint: .trailing,
+                        endPoint: .leading
+                    )
+                )
+                .frame(width: 330, height: 330)
+                .rotationEffect(.degrees(rotate ? 360 : 0))
+                .animation(
+                    .linear(duration: 3)
+                    .repeatForever(autoreverses: false),
+                    value: rotate
+                )
+        }
+    }
+    
+    private struct RadarSweep: Shape {
+        func path(in rect: CGRect) -> Path {
+            var path = Path()
+
+            let center = CGPoint(x: rect.midX, y: rect.midY)
+            let radius = min(rect.width, rect.height) / 2
+
+            path.move(to: center)
+            path.addArc(
+                center: center,
+                radius: radius,
+                startAngle: .degrees(-30),
+                endAngle: .degrees(30),
+                clockwise: false
+            )
+            path.closeSubpath()
+
+            return path
         }
     }
 }
