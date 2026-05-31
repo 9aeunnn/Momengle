@@ -1,8 +1,19 @@
 {
   "images" : [
     {
-      "filename" : "Character1.svg",
-      "idiom" : "universal"
+      "filename" : "Frame 139.png",
+      "idiom" : "universal",
+      "scale" : "1x"
+    },
+    {
+      "filename" : "Frame 139@2x.png",
+      "idiom" : "universal",
+      "scale" : "2x"
+    },
+    {
+      "filename" : "Frame 139@3x.png",
+      "idiom" : "universal",
+      "scale" : "3x"
     }
   ],
   "info" : {
