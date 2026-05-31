@@ -15,5 +15,9 @@
 		<string>_teck-game._tcp</string>
 		<string>_teck-game._udp</string>
 	</array>
+	<key>UIAppFonts</key>
+	<array>
+		<string>DungGeunMo.otf</string>
+	</array>
 </dict>
 </plist>
