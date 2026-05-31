@@ -13,6 +13,8 @@ final class MultipeerConnectivityManager: NSObject, ObservableObject {
 
     @Published var foundPeers: [MCPeerID] = []
     @Published var connectedPeers: [MCPeerID] = []
+    @Published var incomingInvitationPeer: MCPeerID?
+    @Published var notConnectedPeer: MCPeerID?
     
     private let serviceID = "teck-game"
     
@@ -21,6 +23,8 @@ final class MultipeerConnectivityManager: NSObject, ObservableObject {
     private let browser: MCNearbyServiceBrowser
     
     private(set) var myPeerID: MCPeerID
+    
+    private var invitationHandler: ((Bool, MCSession?) -> Void)?
     
     override init() {
         myPeerID = MCPeerID(displayName: UIDevice.current.name)
@@ -71,8 +75,25 @@ final class MultipeerConnectivityManager: NSObject, ObservableObject {
         browser.stopBrowsingForPeers()
     }
 
-    func invite(_ peerID: MCPeerID) {
-        browser.invitePeer(peerID, to: session, withContext: nil, timeout: 10)
+    func invitePeer(_ peerID: MCPeerID) {
+        #if DEBUG
+        print("\(peerID.displayName)에게 초대 전송")
+        #endif
+                
+        browser.invitePeer(
+            peerID,
+            to: session,
+            withContext: nil,
+            timeout: 10
+        )
+    }
+    
+    func respondToInvitation(accept: Bool) {
+        guard let invitationHandler else { return }
+
+        invitationHandler(accept, accept ? session : nil)
+        self.invitationHandler = nil
+        self.incomingInvitationPeer = nil
     }
 }
 
@@ -101,6 +122,7 @@ extension MultipeerConnectivityManager: MCSessionDelegate {
                 
             case .notConnected:
                 self.connectedPeers.removeAll { $0 == peerID }
+                self.notConnectedPeer = peerID
                 
                 Log.debug("\(peerID.displayName) 연결 해제")
                 
@@ -149,8 +171,11 @@ extension MultipeerConnectivityManager: MCNearbyServiceAdvertiserDelegate {
         withContext context: Data?,
         invitationHandler: @escaping (Bool, MCSession?) -> Void
     ) {
-        Log.debug("\(peerID.displayName) 초대 수신")
-        invitationHandler(true, session)
+        DispatchQueue.main.async {
+            Log.debug("\(peerID.displayName) 초대 수신")
+            self.incomingInvitationPeer = peerID
+            self.invitationHandler = invitationHandler
+        }
     }
 
     func advertiser(

@@ -9,17 +9,13 @@ import SwiftUI
 
 struct PeerRowView: View {
     let name: String
+    let isInvited: Bool
     let onInvite: () -> Void
 
     var body: some View {
         HStack(spacing: 0) {
-            Circle()
-                .stroke(.blue, lineWidth: 2)
-                .frame(width: 40, height: 40)
-                .padding(.trailing, 16)
-
             Text(name)
-                .font(.system(size: 18, weight: .bold, design: .monospaced))
+                .font(.dunggeunmo(size: 18))
                 .foregroundStyle(.black)
 
             Spacer()
@@ -27,13 +23,22 @@ struct PeerRowView: View {
             Button("초대하기") {
                 onInvite()
             }
-            .font(.system(size: 18, weight: .bold))
+            .disabled(isInvited)
+            .font(.dunggeunmo(size: 18))
             .foregroundStyle(.black)
             .frame(width: 98, height: 32)
-            .background(.yellow)
+            .background(isInvited ? .gray : .yellow03)
             .clipShape(RoundedRectangle(cornerRadius: 6))
         }
-        .padding(.horizontal, 16)
         .frame(height: 58)
+    }
+}
+
+#Preview {
+    PeerRowView(
+        name: "이은지의 iPhone",
+        isInvited: false
+    ) {
+        print("초대하기")
     }
 }

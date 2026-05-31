@@ -8,53 +8,59 @@
 import SwiftUI
 
 struct PeerInfoCardView: View {
-    let imageName: String
     let name: String
+    let state: PeerCardState
 
     var body: some View {
         ZStack(alignment: .top) {
             VStack(alignment: .center, spacing: 0) {
-                Image(imageName)
-                    .resizable()
-                    .scaledToFit()
-                    .frame(width: 80, height: 80)
-                    .overlay(
-                        Circle()
-                            .stroke(Color.green, lineWidth: 5)
-                    )
-                    .padding(.bottom, 22)
+                if state.isEmpty {
+                    Text("참가 대기중..")
+                        .font(.dunggeunmo(size: 18))
+                        .foregroundStyle(.black)
+                } else {
+                    Image(.gameCharacter)
+                        .resizable()
+                        .scaledToFit()
+                        .frame(width: 80, height: 80)
+                        .overlay(
+                            Circle()
+                                .stroke(state.imageBorderColor, lineWidth: 5)
+                        )
+                        .padding(.bottom, 22)
 
-                Text(name)
-                    .font(.system(size: 14, weight: .bold))
-                    .foregroundStyle(Color.black.opacity(0.85))
+                    Text(name)
+                        .font(.system(size: 14, weight: .bold))
+                        .foregroundStyle(.black)
+                }
             }
             .frame(width: 146, height: 175)
             .background(
                 RoundedRectangle(cornerRadius: 28)
-                    .fill(Color.green.opacity(0.25))
+                    .fill(state.backgroundColor)
             )
             .overlay(
                 RoundedRectangle(cornerRadius: 28)
-                    .stroke(Color.green.opacity(0.25), lineWidth: 2)
+                    .stroke(state.borderColor, style: state.borderStyle)
             )
-            
-            ZStack {
-                Capsule()
-                    .frame(width: 70, height: 26)
-                    .foregroundStyle(Color.orange)
-                    .overlay(
-                        Capsule()
-                            .stroke(Color.red)
-                    )
-                
-                Text("방장")
-                    .font(.system(size: 18, weight: .regular))
+
+            if state.isHost {
+                ZStack {
+                    Capsule()
+                        .frame(width: 70, height: 26)
+                        .foregroundStyle(.yellow04)
+                        .shadow(color: .gray.opacity(0.4), radius: 0, y: 3)
+                        .overlay(
+                            Capsule()
+                                .stroke(.yellow05, lineWidth: 2)
+                        )
+
+                    Text("방장")
+                        .font(.dunggeunmo(size: 18))
+                        .foregroundStyle(.white)
+                }
+                .offset(y: -13)
             }
-            .offset(y: -13)
         }
     }
-}
-
-#Preview {
-    PeerInfoCardView(imageName: "system", name: "이은지의 iPhone")
 }
