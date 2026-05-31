@@ -29,8 +29,7 @@ struct MainView: View {
 
                         NavigationLink {
                             // FIXME: RoomPlan 지원 디바이스인지에 따른 버튼 disabled 여부 추가 필요
-                            // FIXME: RoomPlan으로 이동해야함!
-                            PeerInvitationView()
+                            RoomPlanView()
                         } label: {
                             ActionButton(
                                 title: "방장 참여",
