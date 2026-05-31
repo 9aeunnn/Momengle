@@ -33,9 +33,7 @@ struct MainView: View {
                             ActionButton(
                                 title: "방장 참여",
                                 backgroundColor: .btnGreen,
-                                borderColor: .btnLightGreen,
-                                action: {}
-                
+                                borderColor: .btnLightGreen
                             )
                         }
 
@@ -45,8 +43,7 @@ struct MainView: View {
                             ActionButton(
                                 title: "팀원 참여",
                                 backgroundColor: .btnSkyblue,
-                                borderColor: .btnLightSkyblue,
-                                action: {}
+                                borderColor: .btnLightSkyblue
                             )
                         }
                     }

@@ -9,19 +9,54 @@ import SwiftUI
 
 struct WaitingInvitationView: View {
     @Environment(\.dismiss) private var dismiss
-
+    
     @StateObject private var waitingInvitationViewModel = WaitingInvitationViewModel()
 
     var body: some View {
-        VStack(spacing: 0) {
-            Text("게임방을 찾고 있습니다")
-                .font(.largeTitle)
+        ZStack {
+            Color.backGround
+                .ignoresSafeArea()
+            
+            VStack(spacing: 0) {
+                ZStack(alignment: .center) {
+                    RoundedRectangle(cornerRadius: 16)
+                        .fill(.btnStyblue01)
+                        .frame(height: 96)
+                        .shadow(
+                            color: .black.opacity(0.4),
+                            radius: 12,
+                            x: 0,
+                            y: 4
+                        )
+                        .overlay(
+                            RoundedRectangle(cornerRadius: 16)
+                                .stroke(.white, lineWidth: 1)
+                        )
+                    
+                    HStack {
+                        Image(.gameSearchIcon)
+                            .frame(width: 76, height: 76)
+                            .padding(.trailing, 28)
+                        
+                        Text("게임방을 찾고 있습니다")
+                            .font(.dunggeunmo(size: 28))
+                    }
+                }
+                .padding(.horizontal, 24)
+                .padding(.bottom, 54)
 
-            Spacer()
-
-            Button("취소하기") {
-                dismiss()
+                Image(.radar)
+                    .resizable()
+                    .scaledToFit()
+                    .frame(height: 380)
+                    .padding(.bottom, 42)
             }
+        }
+        .peerInvitationRequestAlert(viewModel: waitingInvitationViewModel)
+        .navigationDestination(
+            isPresented: $waitingInvitationViewModel.shouldNavigateToGameRoom
+        ) {
+            PeerInvitationView()
         }
         .onAppear {
             waitingInvitationViewModel.startAdvertising()
@@ -30,4 +65,8 @@ struct WaitingInvitationView: View {
             waitingInvitationViewModel.stopAdvertising()
         }
     }
+}
+
+#Preview {
+    WaitingInvitationView()
 }
