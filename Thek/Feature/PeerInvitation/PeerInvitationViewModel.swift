@@ -16,7 +16,7 @@ struct PeerItem: Identifiable, Hashable {
 
 final class PeerInvitationViewModel: ObservableObject {
     @Published private(set) var peerItems: [PeerItem] = []
-    @Published var invitationMessage: String?
+    @Published var toastMessage: String?
 
     private var invitedPeers: Set<MCPeerID> = []
     private var peerIDByID: [String: MCPeerID] = [:]
@@ -37,9 +37,18 @@ final class PeerInvitationViewModel: ObservableObject {
             .receive(on: DispatchQueue.main)
             .sink { [weak self] peer in
                 guard let self else { return }
+                
+                if invitedPeers.contains(peer) {
+                    toastMessage =
+                        "\(peer.displayName) 님이 초대를 거절했습니다."
 
-                self.invitedPeers.remove(peer)
-                self.updatePeerItems(from: self.multipeerConnectivityManager.foundPeers)
+                    showToast(toastMessage ?? "상대방이 초대를 거절했습니다.")
+                }
+
+                invitedPeers.remove(peer)
+                updatePeerItems(
+                    from: multipeerConnectivityManager.foundPeers
+                )
             }
             .store(in: &cancellables)
     }
@@ -60,12 +69,9 @@ final class PeerInvitationViewModel: ObservableObject {
         multipeerConnectivityManager.invitePeer(peer)
         invitedPeers.insert(peer)
         
-        invitationMessage = "\(peer.displayName)님에게 초대를 보냈습니다."
+        toastMessage = "\(peer.displayName) 님에게 초대를 보냈습니다."
         
-        DispatchQueue.main.asyncAfter(deadline: .now() + 2) { [weak self] in
-            guard let self else { return }
-            self.invitationMessage = nil
-        }
+        showToast(toastMessage ?? "상대방에게 초대를 보냈습니다.")
         
         updatePeerItems(from: multipeerConnectivityManager.foundPeers)
     }
@@ -81,6 +87,16 @@ final class PeerInvitationViewModel: ObservableObject {
                 name: $0.displayName,
                 isInvited: invitedPeers.contains($0)
             )
+        }
+    }
+    
+    private func showToast(_ message: String) {
+        toastMessage = message
+
+        DispatchQueue.main.asyncAfter(deadline: .now() + 2) {
+            if self.toastMessage == message {
+                self.toastMessage = nil
+            }
         }
     }
 }

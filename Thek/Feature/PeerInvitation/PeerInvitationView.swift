@@ -21,11 +21,7 @@ struct PeerInvitationView: View {
                 .ignoresSafeArea()
             
             VStack(spacing: 0) {
-                if let message = peerInvitationViewModel.invitationMessage {
-                    Text(message)
-                        .font(.dunggeunmo(size: 18))
-                        .foregroundStyle(.black)
-                }
+                toastMessageView
                 
                 LazyVGrid(columns: columns, spacing: 20) {
                     PeerInfoCardView(name: "Player 1", state: .host)
@@ -62,6 +58,15 @@ struct PeerInvitationView: View {
 }
 
 extension PeerInvitationView {
+    @ViewBuilder
+    private var toastMessageView: some View {
+        if let message = peerInvitationViewModel.toastMessage {
+            Text(message)
+                .font(.dunggeunmo(size: 18))
+                .foregroundStyle(.black)
+        }
+    }
+    
     private var peerListView: some View {
         ZStack(alignment: .top) {
             ScrollView {
