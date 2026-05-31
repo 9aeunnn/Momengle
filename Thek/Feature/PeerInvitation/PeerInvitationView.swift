@@ -66,10 +66,34 @@ extension PeerInvitationView {
 extension PeerInvitationView {
     private var peerCardListView: some View {
         LazyVGrid(columns: columns, spacing: 20) {
-            peerCardView(name: "Player 1", state: .host)
-            peerCardView(name: "Player 2", state: .ready)
-            peerCardView(name: "Player 3", state: .waiting)
-            peerCardView(name: "", state: .empty)
+
+            // 방장
+            peerCardView(
+                name: "내 이름",
+                state: .host
+            )
+
+            // 연결된 사람들
+            ForEach(peerInvitationViewModel.connectedPeerItems) { peer in
+                peerCardView(
+                    name: peer.name,
+                    state: .ready
+                )
+            }
+
+            // 최대 4명이라고 가정했을 때
+            ForEach(
+                0..<max(
+                    0,
+                    3 - peerInvitationViewModel.connectedPeerItems.count
+                ),
+                id: \.self
+            ) { _ in
+                peerCardView(
+                    name: "",
+                    state: .empty
+                )
+            }
         }
     }
 

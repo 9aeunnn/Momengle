@@ -14,9 +14,15 @@ struct PeerItem: Identifiable, Hashable {
     let isInvited: Bool
 }
 
+struct ConnectedPeerItem: Identifiable, Hashable {
+    let id: String
+    let name: String
+}
+
 final class PeerInvitationViewModel: ObservableObject {
     @Published private(set) var peerItems: [PeerItem] = []
     @Published var toastMessage: String?
+    @Published var connectedPeerItems: [ConnectedPeerItem] = []
 
     private var invitedPeers: Set<MCPeerID> = []
     private var peerIDByID: [String: MCPeerID] = [:]
@@ -31,7 +37,7 @@ final class PeerInvitationViewModel: ObservableObject {
                 self?.updatePeerItems(from: peers)
             }
             .store(in: &cancellables)
-
+        
         multipeerConnectivityManager.$notConnectedPeer
             .compactMap { $0 }
             .receive(on: DispatchQueue.main)
@@ -40,15 +46,22 @@ final class PeerInvitationViewModel: ObservableObject {
                 
                 if invitedPeers.contains(peer) {
                     toastMessage =
-                        "\(peer.displayName) 님이 초대를 거절했습니다."
-
+                    "\(peer.displayName) 님이 초대를 거절했습니다."
+                    
                     showToast(toastMessage ?? "상대방이 초대를 거절했습니다.")
                 }
-
+                
                 invitedPeers.remove(peer)
                 updatePeerItems(
                     from: multipeerConnectivityManager.foundPeers
                 )
+            }
+            .store(in: &cancellables)
+        
+        multipeerConnectivityManager.$connectedPeers
+            .receive(on: DispatchQueue.main)
+            .sink { [weak self] peers in
+                self?.updateConnectedPeerItems(from: peers)
             }
             .store(in: &cancellables)
     }
@@ -86,6 +99,15 @@ final class PeerInvitationViewModel: ObservableObject {
                 id: $0.displayName,
                 name: $0.displayName,
                 isInvited: invitedPeers.contains($0)
+            )
+        }
+    }
+    
+    private func updateConnectedPeerItems(from peers: [MCPeerID]) {
+        connectedPeerItems = peers.map {
+            ConnectedPeerItem(
+                id: $0.displayName,
+                name: $0.displayName
             )
         }
     }
