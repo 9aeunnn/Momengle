@@ -1,14 +1,14 @@
 //
-//  RoomCaptureViewRepresentable.swift
+//  RoomCaptureManager.swift
 //  Thek
 //
-//  Created by 정홍섭 on 5/29/26.
+//  Created by 정홍섭 on 5/31/26.
 //
 
 import SwiftUI
 import RoomPlan
 
-struct RoomCaptureViewRepresentable: UIViewRepresentable {
+struct RoomCaptureManager: UIViewRepresentable {
     @ObservedObject var roomPlanViewModel: RoomPlanViewModel
     
     func makeCoordinator() -> RoomCaptureCoordinator {
