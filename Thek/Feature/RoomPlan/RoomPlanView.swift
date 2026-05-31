@@ -14,7 +14,7 @@ struct RoomPlanView: View {
     
     var body: some View {
         ZStack(alignment: .bottom) {
-            RoomCaptureViewRepresentable(roomPlanViewModel: roomPlanViewModel)
+            RoomCaptureManager(roomPlanViewModel: roomPlanViewModel)
                 .ignoresSafeArea()
             
             if roomPlanViewModel.isScanFinished {
