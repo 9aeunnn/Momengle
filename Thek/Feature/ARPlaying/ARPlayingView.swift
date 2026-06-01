@@ -13,9 +13,10 @@ struct ARPlayingView: View {
     @State private var cameraAnchor: AnchorEntity?
     @State private var showOverlay = false
     @State private var currentAlphabet: String = ""
+    @State private var collectedAlphabets: [String] = []
 
     var body: some View {
-        ZStack {
+        ZStack(alignment: .bottom) {
             RealityView { content in
                 content.camera = .spatialTracking
                 
@@ -50,6 +51,7 @@ struct ARPlayingView: View {
                                     print("tapped: random alphabet is \(boxData.alphabet)")
                                     currentAlphabet = boxData.alphabet
                                     modelEntity.removeFromParent()
+                                    collectedAlphabets.append(currentAlphabet)
                                     
                                     withAnimation {
                                         showOverlay = true
@@ -62,10 +64,12 @@ struct ARPlayingView: View {
                     }
             )
             
+            AlphabetCardDeck(collectedAlphabets: $collectedAlphabets)
+                .padding(.bottom, 40)
+            
             if showOverlay {
                 GettingCardEffectOverlay(alphabet: currentAlphabet)
                     .onAppear {
-                        // 3초 뒤에 원래대로 복구
                         DispatchQueue.main.asyncAfter(deadline: .now() + 2.0) {
                             withAnimation {
                                 showOverlay = false
