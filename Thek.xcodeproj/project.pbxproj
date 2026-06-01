@@ -8,6 +8,8 @@
 
 /* Begin PBXBuildFile section */
 		8E3A60832FCC5F2400FBFC4B /* RoomPlanUnsupportedAlert.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8E3A60822FCC5F2400FBFC4B /* RoomPlanUnsupportedAlert.swift */; };
+		8E3A60852FCD0DF600FBFC4B /* RoomPlanModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8E3A60842FCD0DF600FBFC4B /* RoomPlanModel.swift */; };
+		8E3A60872FCD126A00FBFC4B /* CapturedRoomState.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8E3A60862FCD126A00FBFC4B /* CapturedRoomState.swift */; };
 		8E6A1AD92FCBFFF00092AE0F /* RoomCaptureManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8E6A1AD82FCBFFF00092AE0F /* RoomCaptureManager.swift */; };
 		8E6A1ADB2FCBFFFD0092AE0F /* RoomPlanViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8E6A1ADA2FCBFFFD0092AE0F /* RoomPlanViewModel.swift */; };
 		8E80F1222FC6BC64002F4F65 /* Font.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8E80F1212FC6BC64002F4F65 /* Font.swift */; };
@@ -38,6 +40,8 @@
 
 /* Begin PBXFileReference section */
 		8E3A60822FCC5F2400FBFC4B /* RoomPlanUnsupportedAlert.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RoomPlanUnsupportedAlert.swift; sourceTree = "<group>"; };
+		8E3A60842FCD0DF600FBFC4B /* RoomPlanModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RoomPlanModel.swift; sourceTree = "<group>"; };
+		8E3A60862FCD126A00FBFC4B /* CapturedRoomState.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CapturedRoomState.swift; sourceTree = "<group>"; };
 		8E6A1AD82FCBFFF00092AE0F /* RoomCaptureManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RoomCaptureManager.swift; sourceTree = "<group>"; };
 		8E6A1ADA2FCBFFFD0092AE0F /* RoomPlanViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RoomPlanViewModel.swift; sourceTree = "<group>"; };
 		8E80F1212FC6BC64002F4F65 /* Font.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Font.swift; sourceTree = "<group>"; };
@@ -192,6 +196,8 @@
 			children = (
 				EC6A9B322FC8771900DBE8B5 /* RoomPlanView.swift */,
 				8E6A1ADA2FCBFFFD0092AE0F /* RoomPlanViewModel.swift */,
+				8E3A60842FCD0DF600FBFC4B /* RoomPlanModel.swift */,
+				8E3A60862FCD126A00FBFC4B /* CapturedRoomState.swift */,
 			);
 			path = RoomPlan;
 			sourceTree = "<group>";
@@ -399,6 +405,7 @@
 				EC6A9B0F2FC7E1E700DBE8B5 /* WaitingInvitationView.swift in Sources */,
 				EC3892D22FC9B58C00BEA589 /* ARManager.swift in Sources */,
 				EC3BA0F02FC92E55006CF943 /* WaitingInvitationViewModel.swift in Sources */,
+				8E3A60852FCD0DF600FBFC4B /* RoomPlanModel.swift in Sources */,
 				EC6A9B162FC82DA300DBE8B5 /* PeerListView.swift in Sources */,
 				EC3A3AF82FCC017300515F09 /* MainView.swift in Sources */,
 				ECFBAE662FBDC74E0091154C /* ThekApp.swift in Sources */,
@@ -411,7 +418,11 @@
 				EC6A9B1F2FC852E100DBE8B5 /* PeerInvitationViewModel.swift in Sources */,
 				EC3BA0EE2FC91D04006CF943 /* PeerInvitationRequestAlert.swift in Sources */,
 				EC8BF97E2FC677C700346926 /* MultipeerConnectivityManager.swift in Sources */,
+<<<<<<< HEAD
 				ECFBAE672FBDC74E0091154C /* MainARView.swift in Sources */,
+=======
+				8E3A60872FCD126A00FBFC4B /* CapturedRoomState.swift in Sources */,
+>>>>>>> f64e65b (feat: RoomPlan으로 스캔한 결과 Model에 저장)
 				8E80F1222FC6BC64002F4F65 /* Font.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;

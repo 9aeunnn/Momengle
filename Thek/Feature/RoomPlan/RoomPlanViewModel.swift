@@ -11,6 +11,7 @@ import Combine
 
 final class RoomPlanViewModel: ObservableObject {
     @Published var isScanFinished = false
+    @Published var roomPlanModel: RoomPlanModel?
     
     var roomCaptureView: RoomCaptureView?
     var capturedRoom: CapturedRoom?
@@ -35,12 +36,12 @@ final class RoomPlanViewModel: ObservableObject {
     // 스캔 종료 후 생성된 CapturedRoom 결과 저장하는 함수
     func saveCapturedRoom(_ room: CapturedRoom) {
         capturedRoom = room
+        roomPlanModel = CapturedRoomState.from(room)
         
         DispatchQueue.main.async {
             self.isScanFinished = true
         }
         
-        // TODO: SwfitData에 room 저장하는거 구현
         Log.debug("결과물: \(room)")
     }
     
