@@ -62,7 +62,7 @@ struct ARPlayingView: View {
     
 }
 
-struct BoxComponent {
+struct BoxComponent: Component {
     let name: String
     let size: Float
     let position: SIMD3<Float>
@@ -79,7 +79,8 @@ struct BoxComponent {
         entity.generateCollisionShapes(recursive: false)
         // 터치 입력 수신이 가능하도록 설정
         entity.components.set(InputTargetComponent())
-        
+        // 생성된 3D 엔티티의 컴포넌트에 현재 구조체 데이터(self) 저장
+        entity.components[BoxComponent.self] = self
         return entity
     }
     
