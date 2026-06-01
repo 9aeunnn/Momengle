@@ -12,10 +12,10 @@ struct RoomPlanUnsupportedAlert: ViewModifier {
     
     func body(content: Content) -> some View {
         content
-            .alert("지원하지 않는 기기입니다", isPresented: $isPresented) {
+            .alert("현재 기기에서는 공간 스캔을 지원하지 않습니다.", isPresented: $isPresented) {
                 Button("확인", role: .cancel) {}
             } message: {
-                Text("공간 스캔은 LiDAR 센서가 있는 기기에서만 사용할 수 있습니다.")
+                Text("iPhone Pro, iPhone Pro Max 또는 iPad Pro 기기에서 이용해 주세요.")
             }
     }
 }
