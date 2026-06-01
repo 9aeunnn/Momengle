@@ -35,7 +35,7 @@ struct PeerInvitationView: View {
                 
                 Spacer()
                 
-                bottombutton
+                bottomButton
                     .padding(.horizontal, 42)
                     .padding(.bottom, 56)
             }
@@ -61,36 +61,58 @@ extension PeerInvitationView {
 }
 
 extension PeerInvitationView {
+    @ViewBuilder
     private var peerCardListView: some View {
         LazyVGrid(columns: columns, spacing: 20) {
+            switch role {
+            case .host:
+                hostPeerCards
 
-            // 방장
+            case .guest:
+                guestPeerCards
+            }
+        }
+    }
+    
+    @ViewBuilder
+    private var hostPeerCards: some View {
+        peerCardView(
+            name: peerInvitationViewModel.myDisplayName,
+            state: .host
+        )
+
+        ForEach(peerInvitationViewModel.connectedPeerItems) { peer in
             peerCardView(
-                name: peerInvitationViewModel.myDisplayName,
-                state: .host
+                name: peer.name,
+                state: .ready
             )
+        }
 
-            // 연결된 사람들
-            ForEach(peerInvitationViewModel.connectedPeerItems) { peer in
-                peerCardView(
-                    name: peer.name,
-                    state: .ready
-                )
-            }
+        ForEach(
+            0..<max(0, 3 - peerInvitationViewModel.connectedPeerItems.count),
+            id: \.self
+        ) { _ in
+            peerCardView(name: "", state: .empty)
+        }
+    }
+    
+    @ViewBuilder
+    private var guestPeerCards: some View {
+        peerCardView(
+            name: peerInvitationViewModel.myDisplayName,
+            state: .host
+        )
 
-            // 최대 4명이라고 가정했을 때
-            ForEach(
-                0..<max(
-                    0,
-                    3 - peerInvitationViewModel.connectedPeerItems.count
-                ),
-                id: \.self
-            ) { _ in
-                peerCardView(
-                    name: "",
-                    state: .empty
-                )
-            }
+        peerCardView(
+            name: peerInvitationViewModel.myDisplayName,
+            state: .waiting
+        )
+
+        ForEach(
+            0..<2,
+            id: \.self
+        ) { _ in
+            peerCardView(name: "", state: .empty)
         }
     }
 
@@ -247,7 +269,7 @@ extension PeerInvitationView {
 extension PeerInvitationView {
     
     @ViewBuilder
-    private var bottombutton: some View {
+    private var bottomButton: some View {
         if role == .host {
             hostButton
         } else {
