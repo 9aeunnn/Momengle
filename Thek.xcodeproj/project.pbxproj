@@ -418,11 +418,8 @@
 				EC6A9B1F2FC852E100DBE8B5 /* PeerInvitationViewModel.swift in Sources */,
 				EC3BA0EE2FC91D04006CF943 /* PeerInvitationRequestAlert.swift in Sources */,
 				EC8BF97E2FC677C700346926 /* MultipeerConnectivityManager.swift in Sources */,
-<<<<<<< HEAD
 				ECFBAE672FBDC74E0091154C /* MainARView.swift in Sources */,
-=======
 				8E3A60872FCD126A00FBFC4B /* CapturedRoomState.swift in Sources */,
->>>>>>> f64e65b (feat: RoomPlan으로 스캔한 결과 Model에 저장)
 				8E80F1222FC6BC64002F4F65 /* Font.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
