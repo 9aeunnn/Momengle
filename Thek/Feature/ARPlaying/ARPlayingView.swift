@@ -27,7 +27,7 @@ struct ARPlayingView: View {
                     let position: SIMD3<Float> = [Float.random(in: -4.5...4.5), Float.random(in: 0.05...2.0), Float.random(in: -4.5...4.5)]
                     let color: UIColor = i < 25 ? .blue : .red
                     
-                    let box = BoxEntity(name: "box\(i)", size: size, position: position, color: color).makeBoxEntity()
+                    let box = BoxComponent(name: "box\(i)", size: size, position: position, color: color).makeBoxEntity()
                     
                     content.add(box)
                 }
@@ -55,13 +55,14 @@ struct ARPlayingView: View {
                         }
                     }
             )
+            
         }
         .ignoresSafeArea()
     }
     
 }
 
-struct BoxEntity {
+struct BoxComponent {
     let name: String
     let size: Float
     let position: SIMD3<Float>
