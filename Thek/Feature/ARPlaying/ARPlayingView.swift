@@ -14,6 +14,7 @@ struct ARPlayingView: View {
     @State private var showOverlay = false
     @State private var currentAlphabet: String = ""
     @State private var collectedAlphabets: [String] = []
+    @State private var isStarted = false
 
     var body: some View {
         ZStack(alignment: .bottom) {
@@ -64,8 +65,20 @@ struct ARPlayingView: View {
                     }
             )
             
-            AlphabetCardDeck(collectedAlphabets: $collectedAlphabets)
-                .padding(.bottom, 40)
+            VStack {
+                TopButton()
+                
+                Spacer()
+                
+                AlphabetCardDeck(collectedAlphabets: $collectedAlphabets)
+                    
+            }
+            .padding(.top, 70)
+            .padding(.bottom, 35)
+            
+            if !isStarted {
+                StartView(isStarted: $isStarted)
+            }
             
             if showOverlay {
                 GettingCardEffectOverlay(alphabet: currentAlphabet)
