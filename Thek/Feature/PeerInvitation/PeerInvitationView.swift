@@ -84,7 +84,7 @@ extension PeerInvitationView {
         ForEach(peerInvitationViewModel.connectedPeerItems) { peer in
             peerCardView(
                 name: peer.name,
-                state: peerInvitationViewModel.isReady ? .ready : .waiting
+                state: peer.state
             )
         }
 
@@ -105,7 +105,7 @@ extension PeerInvitationView {
 
         peerCardView(
             name: peerInvitationViewModel.myDisplayName,
-            state: .waiting
+            state: peerInvitationViewModel.isReady ? .ready : .waiting
         )
 
         ForEach(
@@ -295,9 +295,9 @@ extension PeerInvitationView {
             peerInvitationViewModel.toggleReady()
         } label: {
             ActionButton(
-                title: peerInvitationViewModel.isReady ? "준비 하기" : "준비 완료",
+                title: peerInvitationViewModel.isReady ? "준비 완료" : "준비 하기",
                 titleColor: .white,
-                backgroundColor: peerInvitationViewModel.isReady ? .btnRed01 : .blue05,
+                backgroundColor: peerInvitationViewModel.isReady ? .blue05 : .btnRed01,
                 borderColor: .white
             )
         }

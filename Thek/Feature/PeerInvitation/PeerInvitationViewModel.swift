@@ -17,6 +17,7 @@ struct PeerItem: Identifiable, Hashable {
 struct ConnectedPeerItem: Identifiable, Hashable {
     let id: String
     let name: String
+    let state: PeerCardState
 }
 
 final class PeerInvitationViewModel: ObservableObject {
@@ -97,11 +98,13 @@ final class PeerInvitationViewModel: ObservableObject {
     func toggleReady() {
         multipeerConnectivityManager.toggleReady()
         isReady.toggle()
+        updateConnectedPeerItems(from: multipeerConnectivityManager.connectedPeers)
     }
 
     func toggleGameStarted() {
         multipeerConnectivityManager.toggleGameStarted()
         isGameStarted.toggle()
+        updateConnectedPeerItems(from: multipeerConnectivityManager.connectedPeers)
     }
 
     private func updatePeerItems(from peers: [MCPeerID]) {
@@ -122,9 +125,14 @@ final class PeerInvitationViewModel: ObservableObject {
         connectedPeerItems = peers.map {
             ConnectedPeerItem(
                 id: $0.displayName,
-                name: $0.displayName
+                name: $0.displayName,
+                state: connectedPeerState()
             )
         }
+    }
+
+    private func connectedPeerState() -> PeerCardState {
+        isGameStarted ? .ready : .waiting
     }
     
     private func showToast(_ message: String) {
