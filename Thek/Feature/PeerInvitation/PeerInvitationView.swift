@@ -14,6 +14,8 @@ struct PeerInvitationView: View {
         GridItem(.flexible()),
         GridItem(.flexible())
     ]
+    
+    let role: PlayerRole
 
     var body: some View {
         ZStack {
@@ -33,14 +35,9 @@ struct PeerInvitationView: View {
                 
                 Spacer()
                 
-                ActionButton(
-                    title: "준비하기",
-                    titleColor: .white,
-                    backgroundColor: .btnRed01,
-                    borderColor: .white
-                )
-                .padding(.horizontal, 42)
-                .padding(.bottom, 56)
+                bottombutton
+                    .padding(.horizontal, 42)
+                    .padding(.bottom, 56)
             }
         }
         .onAppear {
@@ -247,6 +244,36 @@ extension PeerInvitationView {
     }
 }
 
+extension PeerInvitationView {
+    
+    @ViewBuilder
+    private var bottombutton: some View {
+        if role == .host {
+            hostButton
+        } else {
+            guestReadyButton
+        }
+    }
+    
+    private var hostButton: some View {
+        ActionButton(
+            title: "게임 시작",
+            titleColor: .white,
+            backgroundColor: .btnRed01,
+            borderColor: .white
+        )
+    }
+
+    private var guestReadyButton: some View {
+        ActionButton(
+            title: "준비 하기",
+            titleColor: .white,
+            backgroundColor: .btnRed01,
+            borderColor: .white
+        )
+    }
+}
+
 #Preview {
-    PeerInvitationView()
+    PeerInvitationView(role: .host)
 }

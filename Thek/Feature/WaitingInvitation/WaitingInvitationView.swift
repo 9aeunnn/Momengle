@@ -10,6 +10,8 @@ import SwiftUI
 struct WaitingInvitationView: View {
     @StateObject private var waitingInvitationViewModel = WaitingInvitationViewModel()
     @State private var rotate = false
+    
+    let role: PlayerRole
 
     var body: some View {
         ZStack {
@@ -29,7 +31,7 @@ struct WaitingInvitationView: View {
         .navigationDestination(
             isPresented: $waitingInvitationViewModel.shouldNavigateToGameRoom
         ) {
-            PeerInvitationView()
+            PeerInvitationView(role: .guest)
         }
         .onAppear {
             rotate = true
@@ -135,5 +137,5 @@ extension WaitingInvitationView {
 }
 
 #Preview {
-    WaitingInvitationView()
+    WaitingInvitationView(role: .guest)
 }
