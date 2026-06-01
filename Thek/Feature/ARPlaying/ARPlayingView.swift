@@ -10,10 +10,17 @@ import RealityKit
 
 // MARK: Main AR View
 struct ARPlayingView: View {
+    @State private var cameraAnchor: AnchorEntity?
+    @State private var showOverlay = false
+
     var body: some View {
         ZStack {
             RealityView { content in
                 content.camera = .spatialTracking
+                
+                let camAnchor = AnchorEntity(.camera)
+                content.add(camAnchor)
+                cameraAnchor = camAnchor
                 
                 for i in 0..<50 {
                     let size: Float = 0.1
@@ -25,6 +32,29 @@ struct ARPlayingView: View {
                     content.add(box)
                 }
             }
+            .gesture(
+                SpatialTapGesture()
+                    .targetedToAnyEntity()
+                    .onEnded { value in
+                        let tappedEntity = value.entity
+                        if let modelEntity = tappedEntity as? ModelEntity {
+                            // 거리 체크
+                            let cameraWorldPosition = cameraAnchor?.position(relativeTo: nil) ?? .zero
+                            let entityWorldPosition = modelEntity.position(relativeTo: nil)
+                            let distance = simd_distance(cameraWorldPosition, entityWorldPosition)
+                            
+                            if distance < 0.5 {
+                                print("tapped: \(tappedEntity.name)")
+                                
+                                withAnimation {
+                                    showOverlay = true
+                                }
+                            } else {
+                                print("too far")
+                            }
+                        }
+                    }
+            )
         }
         .ignoresSafeArea()
     }
