@@ -12,6 +12,7 @@ import RealityKit
 struct ARPlayingView: View {
     @State private var cameraAnchor: AnchorEntity?
     @State private var showOverlay = false
+    @State private var currentAlphabet: String = ""
 
     var body: some View {
         ZStack {
@@ -47,6 +48,8 @@ struct ARPlayingView: View {
                                 
                                 if distance < 0.5 {
                                     print("tapped: random alphabet is \(boxData.alphabet)")
+                                    currentAlphabet = boxData.alphabet
+                                    modelEntity.removeFromParent()
                                     
                                     withAnimation {
                                         showOverlay = true
@@ -58,6 +61,18 @@ struct ARPlayingView: View {
                         }
                     }
             )
+            
+            if showOverlay {
+                GettingCardEffectOverlay(alphabet: currentAlphabet)
+                    .onAppear {
+                        // 3초 뒤에 원래대로 복구
+                        DispatchQueue.main.asyncAfter(deadline: .now() + 2.0) {
+                            withAnimation {
+                                showOverlay = false
+                            }
+                        }
+                    }
+            }
         }
         .ignoresSafeArea()
     }
