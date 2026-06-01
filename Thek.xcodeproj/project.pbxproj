@@ -52,8 +52,6 @@
 		EC6A9B152FC82DA300DBE8B5 /* PeerListView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PeerListView.swift; sourceTree = "<group>"; };
 		EC6A9B172FC82E9900DBE8B5 /* PeerRowView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PeerRowView.swift; sourceTree = "<group>"; };
 		EC6A9B1E2FC852E100DBE8B5 /* PeerInvitationViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PeerInvitationViewModel.swift; sourceTree = "<group>"; };
-		EC6A9B322FC8771900DBE8B5 /* RoomPlanView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RoomPlanView.swift; sourceTree = "<group>"; };
-		EC6A9B352FC8771D00DBE8B5 /* MainView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MainView.swift; sourceTree = "<group>"; };
 		EC6A9B382FC8772100DBE8B5 /* ActionButton.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ActionButton.swift; sourceTree = "<group>"; };
 		EC8BF97B2FC677BA00346926 /* PeerInvitationView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PeerInvitationView.swift; sourceTree = "<group>"; };
 		EC8BF97D2FC677C700346926 /* MultipeerConnectivityManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MultipeerConnectivityManager.swift; sourceTree = "<group>"; };
@@ -65,9 +63,9 @@
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedRootGroup section */
-		8E1367522FC7E9F2009548A2 /* Components */ = {
+		D125945D2FCD1192000D8146 /* ARPlaying */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
-			path = Components;
+			path = ARPlaying;
 			sourceTree = "<group>";
 		};
 /* End PBXFileSystemSynchronizedRootGroup section */
@@ -89,16 +87,6 @@
 				8E80F1232FC6BC76002F4F65 /* DungGeunMo.otf */,
 			);
 			path = Fonts;
-			sourceTree = "<group>";
-		};
-		EC3A3ADD2FCC007700515F09 /* Recovered References */ = {
-			isa = PBXGroup;
-			children = (
-				8E1367522FC7E9F2009548A2 /* Components */,
-				EC6A9B322FC8771900DBE8B5 /* RoomPlanView.swift */,
-				EC6A9B352FC8771D00DBE8B5 /* MainView.swift */,
-			);
-			name = "Recovered References";
 			sourceTree = "<group>";
 		};
 		EC3A3AF72FCC017300515F09 /* Main */ = {
@@ -211,7 +199,6 @@
 			children = (
 				ECFBAE642FBDC74E0091154C /* Thek */,
 				ECA8D6022FBC2F080037BA1B /* Products */,
-				EC3A3ADD2FCC007700515F09 /* Recovered References */,
 			);
 			sourceTree = "<group>";
 		};
@@ -246,6 +233,7 @@
 		ECFBAE612FBDC74E0091154C /* Feature */ = {
 			isa = PBXGroup;
 			children = (
+				D125945D2FCD1192000D8146 /* ARPlaying */,
 				EC3A3AFB2FCC017300515F09 /* Counting */,
 				EC3A3B002FCC017300515F09 /* Rating */,
 				EC6A9B102FC7E28D00DBE8B5 /* WaitingInvitation */,
@@ -302,7 +290,7 @@
 			dependencies = (
 			);
 			fileSystemSynchronizedGroups = (
-				8E1367522FC7E9F2009548A2 /* Components */,
+				D125945D2FCD1192000D8146 /* ARPlaying */,
 			);
 			name = Thek;
 			packageProductDependencies = (
@@ -529,7 +517,7 @@
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
 				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
 				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
-				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+				IPHONEOS_DEPLOYMENT_TARGET = 18.6;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
@@ -565,7 +553,7 @@
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
 				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
 				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
-				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+				IPHONEOS_DEPLOYMENT_TARGET = 18.6;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
