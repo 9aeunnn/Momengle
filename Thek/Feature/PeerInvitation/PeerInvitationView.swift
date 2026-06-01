@@ -305,5 +305,5 @@ extension PeerInvitationView {
 }
 
 #Preview {
-    PeerInvitationView(role: .guest)
+    PeerInvitationView(role: .host)
 }

@@ -30,8 +30,9 @@ final class PeerInvitationViewModel: ObservableObject {
 
     private var invitedPeers: Set<MCPeerID> = []
     private var peerIDByID: [String: MCPeerID] = [:]
+    private var readyPeerIDs: Set<String> = []
 
-    private let multipeerConnectivityManager = MultipeerConnectivityManager()
+    private let multipeerConnectivityManager = MultipeerConnectivityManager.shared
     private var cancellables = Set<AnyCancellable>()
 
     init() {
@@ -67,7 +68,16 @@ final class PeerInvitationViewModel: ObservableObject {
         multipeerConnectivityManager.$connectedPeers
             .receive(on: DispatchQueue.main)
             .sink { [weak self] peers in
+                self?.removeReadyStateForDisconnectedPeers(peers)
                 self?.updateConnectedPeerItems(from: peers)
+            }
+            .store(in: &cancellables)
+
+        multipeerConnectivityManager.$receivedMessage
+            .compactMap { $0 }
+            .receive(on: DispatchQueue.main)
+            .sink { [weak self] message in
+                self?.handle(message)
             }
             .store(in: &cancellables)
     }
@@ -98,12 +108,13 @@ final class PeerInvitationViewModel: ObservableObject {
     func toggleReady() {
         multipeerConnectivityManager.toggleReady()
         isReady.toggle()
-        updateConnectedPeerItems(from: multipeerConnectivityManager.connectedPeers)
+        multipeerConnectivityManager.sendReadyChanged(isReady: isReady)
     }
 
     func toggleGameStarted() {
         multipeerConnectivityManager.toggleGameStarted()
         isGameStarted.toggle()
+        multipeerConnectivityManager.sendGameStarted()
         updateConnectedPeerItems(from: multipeerConnectivityManager.connectedPeers)
     }
 
@@ -126,13 +137,36 @@ final class PeerInvitationViewModel: ObservableObject {
             ConnectedPeerItem(
                 id: $0.displayName,
                 name: $0.displayName,
-                state: connectedPeerState()
+                state: connectedPeerState(for: $0)
             )
         }
     }
 
-    private func connectedPeerState() -> PeerCardState {
-        isGameStarted ? .ready : .waiting
+    private func connectedPeerState(for peer: MCPeerID) -> PeerCardState {
+        readyPeerIDs.contains(peer.displayName) ? .ready : .waiting
+    }
+
+    private func removeReadyStateForDisconnectedPeers(_ peers: [MCPeerID]) {
+        let connectedPeerIDs = Set(peers.map(\.displayName))
+        readyPeerIDs = readyPeerIDs.intersection(connectedPeerIDs)
+    }
+
+    private func handle(_ message: GameSessionMessage) {
+        switch message.type {
+        case .readyChanged:
+            guard let isReady = message.isReady else { return }
+
+            if isReady {
+                readyPeerIDs.insert(message.displayName)
+            } else {
+                readyPeerIDs.remove(message.displayName)
+            }
+
+            updateConnectedPeerItems(from: multipeerConnectivityManager.connectedPeers)
+
+        case .gameStarted:
+            isGameStarted = true
+        }
     }
     
     private func showToast(_ message: String) {

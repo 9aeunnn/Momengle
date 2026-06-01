@@ -12,7 +12,7 @@ final class WaitingInvitationViewModel: ObservableObject {
     @Published var incomingInvitationPeer: MCPeerID?
     @Published var shouldNavigateToGameRoom = false
     
-    private let multipeerManager = MultipeerConnectivityManager()
+    private let multipeerManager = MultipeerConnectivityManager.shared
     private var cancellables = Set<AnyCancellable>()
     
     var isShowingInvitationAlert: Bool {
