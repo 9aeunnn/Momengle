@@ -19,8 +19,6 @@ struct RoomCaptureManager: UIViewRepresentable {
         let captureView = RoomCaptureView(frame: .zero)
         
         captureView.delegate = context.coordinator
-        captureView.captureSession.delegate = context.coordinator
-        
         roomPlanViewModel.roomCaptureView = captureView
         
         return captureView
@@ -29,17 +27,22 @@ struct RoomCaptureManager: UIViewRepresentable {
     func updateUIView(_ uiView: RoomCaptureView, context: Context) {}
 }
 
-final class RoomCaptureCoordinator: NSObject, RoomCaptureViewDelegate, RoomCaptureSessionDelegate {
+final class RoomCaptureCoordinator: NSObject {
     private let roomPlanViewModel: RoomPlanViewModel
-
-    func encode(with coder: NSCoder) {}
-    
-    required init?(coder: NSCoder) { return nil }
     
     init(roomPlanViewModel: RoomPlanViewModel) {
         self.roomPlanViewModel = roomPlanViewModel
+        super.init()
     }
     
+    required init?(coder: NSCoder) {
+        return nil
+    }
+    
+    func encode(with coder: NSCoder) {}
+}
+
+extension RoomCaptureCoordinator: RoomCaptureViewDelegate {
     func captureView(
         shouldPresent roomDataForProcessing: CapturedRoomData,
         error: Error?
