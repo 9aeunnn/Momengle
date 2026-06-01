@@ -20,8 +20,9 @@ struct ConnectedPeerItem: Identifiable, Hashable {
 }
 
 final class PeerInvitationViewModel: ObservableObject {
-    @Published private(set) var peerItems: [PeerItem] = []
     @Published var toastMessage: String?
+    @Published var myDisplayName: String
+    @Published private(set) var peerItems: [PeerItem] = []
     @Published var connectedPeerItems: [ConnectedPeerItem] = []
 
     private var invitedPeers: Set<MCPeerID> = []
@@ -31,6 +32,8 @@ final class PeerInvitationViewModel: ObservableObject {
     private var cancellables = Set<AnyCancellable>()
 
     init() {
+        myDisplayName = multipeerConnectivityManager.myPeerID.displayName
+        
         multipeerConnectivityManager.$foundPeers
             .receive(on: DispatchQueue.main)
             .sink { [weak self] peers in

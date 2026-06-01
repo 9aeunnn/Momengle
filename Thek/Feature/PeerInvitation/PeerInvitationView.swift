@@ -69,7 +69,7 @@ extension PeerInvitationView {
 
             // 방장
             peerCardView(
-                name: "내 이름",
+                name: peerInvitationViewModel.myDisplayName,
                 state: .host
             )
 
