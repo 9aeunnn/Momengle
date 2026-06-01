@@ -15,6 +15,8 @@ final class MultipeerConnectivityManager: NSObject, ObservableObject {
     @Published var connectedPeers: [MCPeerID] = []
     @Published var incomingInvitationPeer: MCPeerID?
     @Published var notConnectedPeer: MCPeerID?
+    @Published private(set) var isReady = false
+    @Published private(set) var isGameStarted = false
     
     private let serviceID = "teck-game"
     
@@ -94,6 +96,14 @@ final class MultipeerConnectivityManager: NSObject, ObservableObject {
         invitationHandler(accept, accept ? session : nil)
         self.invitationHandler = nil
         self.incomingInvitationPeer = nil
+    }
+    
+    func toggleReady() {
+        isReady.toggle()
+    }
+
+    func toggleGameStarted() {
+        isGameStarted.toggle()
     }
 }
 

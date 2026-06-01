@@ -84,7 +84,7 @@ extension PeerInvitationView {
         ForEach(peerInvitationViewModel.connectedPeerItems) { peer in
             peerCardView(
                 name: peer.name,
-                state: .ready
+                state: peerInvitationViewModel.isReady ? .ready : .waiting
             )
         }
 
@@ -278,24 +278,32 @@ extension PeerInvitationView {
     }
     
     private var hostButton: some View {
-        ActionButton(
-            title: "게임 시작",
-            titleColor: .white,
-            backgroundColor: .btnRed01,
-            borderColor: .white
-        )
+        Button {
+            peerInvitationViewModel.toggleGameStarted()
+        } label: {
+            ActionButton(
+                title: "게임 시작",
+                titleColor: .white,
+                backgroundColor: .btnRed01,
+                borderColor: .white
+            )
+        }
     }
 
     private var guestReadyButton: some View {
-        ActionButton(
-            title: "준비 하기",
-            titleColor: .white,
-            backgroundColor: .btnRed01,
-            borderColor: .white
-        )
+        Button {
+            peerInvitationViewModel.toggleReady()
+        } label: {
+            ActionButton(
+                title: peerInvitationViewModel.isReady ? "준비 하기" : "준비 완료",
+                titleColor: .white,
+                backgroundColor: peerInvitationViewModel.isReady ? .btnRed01 : .blue05,
+                borderColor: .white
+            )
+        }
     }
 }
 
 #Preview {
-    PeerInvitationView(role: .host)
+    PeerInvitationView(role: .guest)
 }

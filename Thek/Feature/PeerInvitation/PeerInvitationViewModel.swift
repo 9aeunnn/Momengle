@@ -22,8 +22,10 @@ struct ConnectedPeerItem: Identifiable, Hashable {
 final class PeerInvitationViewModel: ObservableObject {
     @Published var toastMessage: String?
     @Published var myDisplayName: String
-    @Published private(set) var peerItems: [PeerItem] = []
     @Published var connectedPeerItems: [ConnectedPeerItem] = []
+    @Published private(set) var peerItems: [PeerItem] = []
+    @Published private(set) var isReady = false
+    @Published private(set) var isGameStarted = false
 
     private var invitedPeers: Set<MCPeerID> = []
     private var peerIDByID: [String: MCPeerID] = [:]
@@ -90,6 +92,16 @@ final class PeerInvitationViewModel: ObservableObject {
         showToast(toastMessage ?? "상대방에게 초대를 보냈습니다.")
         
         updatePeerItems(from: multipeerConnectivityManager.foundPeers)
+    }
+    
+    func toggleReady() {
+        multipeerConnectivityManager.toggleReady()
+        isReady.toggle()
+    }
+
+    func toggleGameStarted() {
+        multipeerConnectivityManager.toggleGameStarted()
+        isGameStarted.toggle()
     }
 
     private func updatePeerItems(from peers: [MCPeerID]) {
