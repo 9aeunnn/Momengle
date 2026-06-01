@@ -9,28 +9,52 @@ import SwiftUI
 import RoomPlan
 
 struct RoomPlanView: View {
+    @Environment(\.dismiss) private var dismiss
+    
+    @StateObject private var roomPlanViewModel = RoomPlanViewModel()
+    @State private var isMoveToPeerInvitation = false
+    
+    
     var body: some View {
-        ZStack(alignment: .top) {
-            // MARK: RoomCaptureViewRepresentable 추후 구현 예정
-            Color.white.ignoresSafeArea()
+        ZStack(alignment: .bottom) {
+            RoomCaptureManager(roomPlanViewModel: roomPlanViewModel)
+                .ignoresSafeArea()
             
-            VStack {
-                HStack {
-                    // MARK: 스캔 이후 버튼 텍스트 수정 예정
-                    Button(action: {}) {
-                        Text("Cancel")
-                    }
-                    
-                    Spacer()
-                    
-                    Button(action: {}) {
-                        Text("Done")
-                    }
+            if roomPlanViewModel.isScanFinished {
+                Button("다시하기") {
+                    roomPlanViewModel.retrySession()
                 }
-                .padding()
-                
-                Spacer()
             }
+        }
+        .toolbar {
+            ToolbarItem(placement: .topBarTrailing) {
+                Button {
+                    if roomPlanViewModel.isScanFinished {
+                        isMoveToPeerInvitation = true
+                    } else {
+                        roomPlanViewModel.stopSession()
+                    }
+                } label: {
+                    Text(roomPlanViewModel.isScanFinished ? "완료" : "다음")
+                }
+            }
+        }
+        .onAppear {
+            roomPlanViewModel.startSession()
+        }
+        .onDisappear {
+            roomPlanViewModel.stopSession()
+        }
+        .navigationDestination(isPresented: $isMoveToPeerInvitation) {
+            PeerInvitationView()
+        }
+        .alert("안내", isPresented: $roomPlanViewModel.isErrorAlertPresented) {
+            Button("확인", role: .cancel) {
+                roomPlanViewModel.stopSession()
+                dismiss()
+            }
+        } message: {
+            Text(roomPlanViewModel.errorMessage ?? "알 수 없는 문제가 발생했습니다.")
         }
     }
 }
