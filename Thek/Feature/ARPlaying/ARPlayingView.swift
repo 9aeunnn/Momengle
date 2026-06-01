@@ -13,7 +13,17 @@ struct ARPlayingView: View {
     var body: some View {
         ZStack {
             RealityView { content in
+                content.camera = .spatialTracking
                 
+                for i in 0..<50 {
+                    let size: Float = 0.1
+                    let position: SIMD3<Float> = [Float.random(in: -4.5...4.5), Float.random(in: 0.05...2.0), Float.random(in: -4.5...4.5)]
+                    let color: UIColor = i < 25 ? .blue : .red
+                    
+                    let box = BoxEntity(name: "box\(i)", size: size, position: position, color: color).makeBoxEntity()
+                    
+                    content.add(box)
+                }
             }
         }
         .ignoresSafeArea()
@@ -23,13 +33,13 @@ struct ARPlayingView: View {
 
 struct BoxEntity {
     let name: String
-    let size: Float = 0.1
+    let size: Float
     let position: SIMD3<Float>
-    let color: UIColor = .blue
+    let color: UIColor
     
     func makeBoxEntity() -> ModelEntity {
-        let mesh = MeshResource.generateBox(size: size)
-        let material = SimpleMaterial(color: color, isMetallic: true)
+        let mesh = MeshResource.generateBox(size: size, cornerRadius: 0.008)
+        let material = SimpleMaterial(color: color, isMetallic: false)
         let entity = ModelEntity(mesh: mesh, materials: [material])
         entity.name = name
         entity.position = position
