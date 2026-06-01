@@ -26,8 +26,9 @@ struct ARPlayingView: View {
                     let size: Float = 0.1
                     let position: SIMD3<Float> = [Float.random(in: -4.5...4.5), Float.random(in: 0.05...2.0), Float.random(in: -4.5...4.5)]
                     let color: UIColor = i < 25 ? .blue : .red
+                    let alphabet: String = i < 25 ? KoreanConsonant.randomConsonant() : KoreanVowel.randomVowel()
                     
-                    let box = BoxComponent(name: "box\(i)", size: size, position: position, color: color).makeBoxEntity()
+                    let box = BoxComponent(name: "box\(i)", size: size, position: position, color: color, alphabet: alphabet).makeBoxEntity()
                     
                     content.add(box)
                 }
@@ -38,24 +39,25 @@ struct ARPlayingView: View {
                     .onEnded { value in
                         let tappedEntity = value.entity
                         if let modelEntity = tappedEntity as? ModelEntity {
-                            // 거리 체크
-                            let cameraWorldPosition = cameraAnchor?.position(relativeTo: nil) ?? .zero
-                            let entityWorldPosition = modelEntity.position(relativeTo: nil)
-                            let distance = simd_distance(cameraWorldPosition, entityWorldPosition)
-                            
-                            if distance < 0.5 {
-                                print("tapped: \(tappedEntity.name)")
+                            if let boxData = modelEntity.components[BoxComponent.self] {
+                                // 거리 체크
+                                let cameraWorldPosition = cameraAnchor?.position(relativeTo: nil) ?? .zero
+                                let entityWorldPosition = modelEntity.position(relativeTo: nil)
+                                let distance = simd_distance(cameraWorldPosition, entityWorldPosition)
                                 
-                                withAnimation {
-                                    showOverlay = true
+                                if distance < 0.5 {
+                                    print("tapped: random alphabet is \(boxData.alphabet)")
+                                    
+                                    withAnimation {
+                                        showOverlay = true
+                                    }
+                                } else {
+                                    print("too far")
                                 }
-                            } else {
-                                print("too far")
                             }
                         }
                     }
             )
-            
         }
         .ignoresSafeArea()
     }
@@ -67,6 +69,7 @@ struct BoxComponent: Component {
     let size: Float
     let position: SIMD3<Float>
     let color: UIColor
+    let alphabet: String
     
     func makeBoxEntity() -> ModelEntity {
         let mesh = MeshResource.generateBox(size: size, cornerRadius: 0.008)
@@ -81,6 +84,7 @@ struct BoxComponent: Component {
         entity.components.set(InputTargetComponent())
         // 생성된 3D 엔티티의 컴포넌트에 현재 구조체 데이터(self) 저장
         entity.components[BoxComponent.self] = self
+        
         return entity
     }
     
