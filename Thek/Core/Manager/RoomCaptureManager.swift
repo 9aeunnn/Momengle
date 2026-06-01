@@ -49,6 +49,8 @@ extension RoomCaptureCoordinator: RoomCaptureViewDelegate {
     ) -> Bool {
         if let error {
             Log.debug("스캔 데이터 처리 전 에러: \(error)")
+            roomPlanViewModel.presentError("스캔 중 문제가 발생했습니다.\n잠시 후 다시 시도해주세요.")
+            return false
         }
         
         return true
@@ -60,6 +62,7 @@ extension RoomCaptureCoordinator: RoomCaptureViewDelegate {
     ) {
         if let error {
             Log.debug("스캔 결과 표시 에러: \(error)")
+            roomPlanViewModel.presentError("스캔 결과를 불러오지 못했습니다.\n잠시 후 다시 시도해주세요.")
             return
         }
         

@@ -12,6 +12,8 @@ import Combine
 final class RoomPlanViewModel: ObservableObject {
     @Published var isScanFinished = false
     @Published var roomPlanModel: RoomPlanModel?
+    @Published var errorMessage: String?
+    @Published var isErrorAlertPresented = false
     
     var roomCaptureView: RoomCaptureView?
     var capturedRoom: CapturedRoom?
@@ -19,6 +21,7 @@ final class RoomPlanViewModel: ObservableObject {
     // RoomPlan 스캔 세션을 시작하는 함수
     func startSession() {
         guard let roomCaptureView else {
+            presentError("공간 스캔을 시작할 수 없습니다.\n잠시 후 다시 시도해주세요.")
             return
         }
         
@@ -51,5 +54,12 @@ final class RoomPlanViewModel: ObservableObject {
         isScanFinished = false
         
         startSession()
+    }
+    
+    func presentError(_ message: String) {
+        DispatchQueue.main.async {
+            self.errorMessage = message
+            self.isErrorAlertPresented = true
+        }
     }
 }

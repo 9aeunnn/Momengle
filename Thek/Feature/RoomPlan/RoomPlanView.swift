@@ -9,8 +9,11 @@ import SwiftUI
 import RoomPlan
 
 struct RoomPlanView: View {
+    @Environment(\.dismiss) private var dismiss
+    
     @StateObject private var roomPlanViewModel = RoomPlanViewModel()
     @State private var isMoveToPeerInvitation = false
+    
     
     var body: some View {
         ZStack(alignment: .bottom) {
@@ -44,6 +47,14 @@ struct RoomPlanView: View {
         }
         .navigationDestination(isPresented: $isMoveToPeerInvitation) {
             PeerInvitationView()
+        }
+        .alert("안내", isPresented: $roomPlanViewModel.isErrorAlertPresented) {
+            Button("확인", role: .cancel) {
+                roomPlanViewModel.stopSession()
+                dismiss()
+            }
+        } message: {
+            Text(roomPlanViewModel.errorMessage ?? "알 수 없는 문제가 발생했습니다.")
         }
     }
 }
