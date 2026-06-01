@@ -9,6 +9,7 @@
 /* Begin PBXBuildFile section */
 		8E80F1222FC6BC64002F4F65 /* Font.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8E80F1212FC6BC64002F4F65 /* Font.swift */; };
 		8E80F1252FC6BC76002F4F65 /* DungGeunMo.otf in Resources */ = {isa = PBXBuildFile; fileRef = 8E80F1232FC6BC76002F4F65 /* DungGeunMo.otf */; };
+		CCEDD4912FCD132B00FDAED4 /* word_dictionary.json in Sources */ = {isa = PBXBuildFile; fileRef = CCEDD4902FCD132B00FDAED4 /* word_dictionary.json */; };
 		EC3892D22FC9B58C00BEA589 /* ARManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = EC3892D12FC9B58C00BEA589 /* ARManager.swift */; };
 		EC3A3AF82FCC017300515F09 /* MainView.swift in Sources */ = {isa = PBXBuildFile; fileRef = EC3A3AF62FCC017300515F09 /* MainView.swift */; };
 		EC3A3AFC2FCC017300515F09 /* StartView.swift in Sources */ = {isa = PBXBuildFile; fileRef = EC3A3AF92FCC017300515F09 /* StartView.swift */; };
@@ -37,6 +38,7 @@
 		8E80F1212FC6BC64002F4F65 /* Font.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Font.swift; sourceTree = "<group>"; };
 		8E80F1232FC6BC76002F4F65 /* DungGeunMo.otf */ = {isa = PBXFileReference; lastKnownFileType = file; path = DungGeunMo.otf; sourceTree = "<group>"; };
 		8E80F1262FC6BCF4002F4F65 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		CCEDD4902FCD132B00FDAED4 /* word_dictionary.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = word_dictionary.json; sourceTree = "<group>"; };
 		EC3892D12FC9B58C00BEA589 /* ARManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ARManager.swift; sourceTree = "<group>"; };
 		EC3A3AF62FCC017300515F09 /* MainView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MainView.swift; sourceTree = "<group>"; };
 		EC3A3AF92FCC017300515F09 /* StartView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StartView.swift; sourceTree = "<group>"; };
@@ -52,8 +54,6 @@
 		EC6A9B152FC82DA300DBE8B5 /* PeerListView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PeerListView.swift; sourceTree = "<group>"; };
 		EC6A9B172FC82E9900DBE8B5 /* PeerRowView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PeerRowView.swift; sourceTree = "<group>"; };
 		EC6A9B1E2FC852E100DBE8B5 /* PeerInvitationViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PeerInvitationViewModel.swift; sourceTree = "<group>"; };
-		EC6A9B322FC8771900DBE8B5 /* RoomPlanView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RoomPlanView.swift; sourceTree = "<group>"; };
-		EC6A9B352FC8771D00DBE8B5 /* MainView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MainView.swift; sourceTree = "<group>"; };
 		EC6A9B382FC8772100DBE8B5 /* ActionButton.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ActionButton.swift; sourceTree = "<group>"; };
 		EC8BF97B2FC677BA00346926 /* PeerInvitationView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PeerInvitationView.swift; sourceTree = "<group>"; };
 		EC8BF97D2FC677C700346926 /* MultipeerConnectivityManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MultipeerConnectivityManager.swift; sourceTree = "<group>"; };
@@ -65,9 +65,9 @@
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedRootGroup section */
-		8E1367522FC7E9F2009548A2 /* Components */ = {
+		CCEDD47D2FCD121200FDAED4 /* JamoWordJudge */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
-			path = Components;
+			path = JamoWordJudge;
 			sourceTree = "<group>";
 		};
 /* End PBXFileSystemSynchronizedRootGroup section */
@@ -89,16 +89,6 @@
 				8E80F1232FC6BC76002F4F65 /* DungGeunMo.otf */,
 			);
 			path = Fonts;
-			sourceTree = "<group>";
-		};
-		EC3A3ADD2FCC007700515F09 /* Recovered References */ = {
-			isa = PBXGroup;
-			children = (
-				8E1367522FC7E9F2009548A2 /* Components */,
-				EC6A9B322FC8771900DBE8B5 /* RoomPlanView.swift */,
-				EC6A9B352FC8771D00DBE8B5 /* MainView.swift */,
-			);
-			name = "Recovered References";
 			sourceTree = "<group>";
 		};
 		EC3A3AF72FCC017300515F09 /* Main */ = {
@@ -211,7 +201,6 @@
 			children = (
 				ECFBAE642FBDC74E0091154C /* Thek */,
 				ECA8D6022FBC2F080037BA1B /* Products */,
-				EC3A3ADD2FCC007700515F09 /* Recovered References */,
 			);
 			sourceTree = "<group>";
 		};
@@ -246,6 +235,7 @@
 		ECFBAE612FBDC74E0091154C /* Feature */ = {
 			isa = PBXGroup;
 			children = (
+				CCEDD47D2FCD121200FDAED4 /* JamoWordJudge */,
 				EC3A3AFB2FCC017300515F09 /* Counting */,
 				EC3A3B002FCC017300515F09 /* Rating */,
 				EC6A9B102FC7E28D00DBE8B5 /* WaitingInvitation */,
@@ -260,6 +250,7 @@
 		ECFBAE632FBDC74E0091154C /* Resources */ = {
 			isa = PBXGroup;
 			children = (
+				CCEDD4902FCD132B00FDAED4 /* word_dictionary.json */,
 				ECFBAE622FBDC74E0091154C /* Assets.xcassets */,
 				8E80F1242FC6BC76002F4F65 /* Fonts */,
 			);
@@ -302,7 +293,7 @@
 			dependencies = (
 			);
 			fileSystemSynchronizedGroups = (
-				8E1367522FC7E9F2009548A2 /* Components */,
+				CCEDD47D2FCD121200FDAED4 /* JamoWordJudge */,
 			);
 			name = Thek;
 			packageProductDependencies = (
@@ -372,6 +363,7 @@
 				EC3892D22FC9B58C00BEA589 /* ARManager.swift in Sources */,
 				EC3BA0F02FC92E55006CF943 /* WaitingInvitationViewModel.swift in Sources */,
 				EC6A9B162FC82DA300DBE8B5 /* PeerListView.swift in Sources */,
+				CCEDD4912FCD132B00FDAED4 /* word_dictionary.json in Sources */,
 				EC3A3AF82FCC017300515F09 /* MainView.swift in Sources */,
 				ECFBAE662FBDC74E0091154C /* ThekApp.swift in Sources */,
 				EC6A9B3A2FC8772100DBE8B5 /* ActionButton.swift in Sources */,

@@ -1,0 +1,97 @@
+//
+//  GameViewModel.swift
+//  Thek
+//
+//  Created by 김가은 on 6/1/26.
+//
+
+import Foundation
+import Combine
+
+// TODO: - 획득한 자음,모음 데이터로 수정 예정
+final class GameViewModel: ObservableObject {
+    @Published var availablePieces: [JamoPiece] = [
+        JamoPiece(text: "ㅌ"),
+        JamoPiece(text: "ㅓ"),
+        JamoPiece(text: "ㅁ"),
+        JamoPiece(text: "ㅂ"),
+        JamoPiece(text: "ㅡ"),
+        JamoPiece(text: "ㄹ"),
+        JamoPiece(text: "ㄹ"),
+        JamoPiece(text: "ㅓ")
+    ]
+    
+    @Published var boardPieces: [JamoPiece] = []
+    @Published var gameState = GameState()
+    
+    private let dictionaryChecker = WordJsonRepository()
+    
+    init() {
+        dictionaryChecker.load()
+    }
+    
+    // 선택한 자모 조각을 보드에 추가하는 함수
+    func addPieceToBoard(_ piece: JamoPiece) {
+        boardPieces.append(piece)
+        
+        if let index = availablePieces.firstIndex(of: piece) {
+            availablePieces.remove(at: index)
+        }
+        
+        updateCurrentWordPreview()
+    }
+    
+    // 되돌리기 함수
+    // - 조각 제거 후 현재 단어 미리보기 갱신
+    func removeLastPieceFromBoard() {
+        guard let last = boardPieces.popLast() else { return }
+        availablePieces.append(last)
+        updateCurrentWordPreview()
+    }
+    
+    // 보드 초기화 함수
+    func resetBoard() {
+        availablePieces.append(contentsOf: boardPieces)
+        boardPieces.removeAll()
+        gameState.currentWord = ""
+        gameState.resultMessage = ""
+    }
+    
+    // 제출하기 함수
+    // 만들어진 단어가 2글자 이상인지 검사
+    func submitWord() {
+        let jamos = boardPieces.map { $0.text }
+        
+        guard let word = WordBuilder.buildWord(from: jamos) else {
+            gameState.resultMessage = "글자가 완성되지 않았어요."
+            return
+        }
+        
+        guard word.count >= 2 else {
+            gameState.resultMessage = "두 글자 이상만 제출할 수 있어요."
+            return
+        }
+        gameState.currentWord = word
+        
+        if dictionaryChecker.contains(word) {
+            gameState.score += word.count * 10
+            gameState.resultMessage = "정답! \(word) +\(word.count * 10)점"
+            boardPieces.removeAll()
+        } else {
+            gameState.resultMessage = "오답: \(word)는 사전에 없어요."
+        }
+    }
+    
+    // 단어 미리보기 갱신 함수
+    // - 단어 조합 가능: 보드에 완성된 단어 표시
+    // - 단어 조합 불가능: 보드에 자모를 이어붙인 상태로 표시
+    private func updateCurrentWordPreview() {
+        let jamos = boardPieces.map { $0.text }
+        
+        if let word = WordBuilder.buildWord(from: jamos) {
+            gameState.currentWord = word
+        } else {
+            gameState.currentWord = boardPieces.map { $0.text }.joined()
+        }
+    }
+}
