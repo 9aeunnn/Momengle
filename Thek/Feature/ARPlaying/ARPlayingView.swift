@@ -15,6 +15,7 @@ struct ARPlayingView: View {
     @State private var currentAlphabet: String = ""
     @State private var collectedAlphabets: [String] = []
     @State private var isStarted = false
+    @State private var isToastPresented = false
 
     var body: some View {
         ZStack(alignment: .bottom) {
@@ -49,7 +50,6 @@ struct ARPlayingView: View {
                                 let distance = simd_distance(cameraWorldPosition, entityWorldPosition)
                                 
                                 if distance < 0.5 {
-                                    print("tapped: random alphabet is \(boxData.alphabet)")
                                     currentAlphabet = boxData.alphabet
                                     modelEntity.removeFromParent()
                                     collectedAlphabets.append(currentAlphabet)
@@ -58,7 +58,7 @@ struct ARPlayingView: View {
                                         showOverlay = true
                                     }
                                 } else {
-                                    print("too far")
+                                    isToastPresented.toggle()
                                 }
                             }
                         }
@@ -92,6 +92,7 @@ struct ARPlayingView: View {
             }
         }
         .ignoresSafeArea()
+        .toast(isPresented: $isToastPresented, message: "상자가 너무 멀어요")
     }
     
 }
