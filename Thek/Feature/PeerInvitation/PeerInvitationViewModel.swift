@@ -29,6 +29,12 @@ final class PeerInvitationViewModel: ObservableObject {
     @Published private(set) var isReady = false
     @Published private(set) var isGameStarted = false
 
+    var areAllGuestsReady: Bool {
+        let guests = roomPlayers.filter { $0.role == .guest }
+
+        return !guests.isEmpty && guests.allSatisfy { $0.state == .ready }
+    }
+
     private var invitedPeers: Set<MCPeerID> = []
     private var peerIDByID: [String: MCPeerID] = [:]
     private var readyPeerIDs: Set<String> = []

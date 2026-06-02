@@ -265,7 +265,9 @@ extension PeerInvitationView {
             ActionButton(
                 title: "게임 시작",
                 titleColor: .white,
-                backgroundColor: .btnRed01,
+                backgroundColor: peerInvitationViewModel.areAllGuestsReady
+                    ? .btnRed01
+                    : .gray,
                 borderColor: .white
             )
         }
