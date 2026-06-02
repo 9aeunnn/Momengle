@@ -11,15 +11,16 @@ import MultipeerConnectivity
 
 final class MultipeerConnectivityManager: NSObject, ObservableObject {
     static let shared = MultipeerConnectivityManager()
-    
+
     @Published var foundPeers: [MCPeerID] = []
     @Published var connectedPeers: [MCPeerID] = []
     @Published var incomingInvitationPeer: MCPeerID?
     @Published var notConnectedPeer: MCPeerID?
+
     @Published private(set) var isReady = false
     @Published private(set) var isGameStarted = false
     @Published private(set) var receivedMessage: GameSessionMessage?
-    
+
     private let serviceID = "teck-game"
     
     private let session: MCSession
@@ -80,9 +81,7 @@ final class MultipeerConnectivityManager: NSObject, ObservableObject {
     }
 
     func invitePeer(_ peerID: MCPeerID) {
-        #if DEBUG
-        print("\(peerID.displayName)에게 초대 전송")
-        #endif
+        Log.debug("\(peerID.displayName)에게 초대 전송")
                 
         browser.invitePeer(
             peerID,
@@ -129,6 +128,19 @@ final class MultipeerConnectivityManager: NSObject, ObservableObject {
         send(message)
     }
     
+    // 현재 같은 게임방에 있는 Player 목록 보내기
+    func sendRoomStateChanged(_ players: [RoomPlayerItem]) {
+        let message = GameSessionMessage(
+            type: .roomStateChanged,
+            displayName: myPeerID.displayName,
+            isReady: nil,
+            roomPlayers: players
+        )
+
+        send(message)
+    }
+
+    // 세션 내의 네트워크 전송을 담당하는 함수
     private func send(_ message: GameSessionMessage) {
          guard !session.connectedPeers.isEmpty else { return }
 

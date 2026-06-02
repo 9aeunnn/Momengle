@@ -8,7 +8,7 @@
 import SwiftUI
 
 struct PeerInvitationView: View {
-    @StateObject private var peerInvitationViewModel = PeerInvitationViewModel()
+    @StateObject private var peerInvitationViewModel: PeerInvitationViewModel
 
     private let columns = [
         GridItem(.flexible()),
@@ -16,6 +16,16 @@ struct PeerInvitationView: View {
     ]
     
     let role: PlayerRole
+
+    init(role: PlayerRole) {
+        self.role = role
+        
+        // FIXME: - 더 고민 필요
+        /// role을 이용해 PeerInvitationViewModel을 생성하고, 그 객체를 SwiftUI의 @StateObject가 관리하도록 설정하는 코드
+        _peerInvitationViewModel = StateObject(
+            wrappedValue: PeerInvitationViewModel(role: role)
+        )
+    }
 
     var body: some View {
         ZStack {
@@ -64,55 +74,26 @@ extension PeerInvitationView {
     @ViewBuilder
     private var peerCardListView: some View {
         LazyVGrid(columns: columns, spacing: 20) {
-            switch role {
-            case .host:
-                hostPeerCards
+            roomPeerCards
+        }
+    }
+    
+    @ViewBuilder
+    private var roomPeerCards: some View {
+        ForEach(0..<4, id: \.self) { index in
+            if index < peerInvitationViewModel.roomPlayers.count {
+                let player = peerInvitationViewModel.roomPlayers[index]
 
-            case .guest:
-                guestPeerCards
+                peerCardView(
+                    name: player.name,
+                    state: player.state
+                )
+            } else {
+                peerCardView(
+                    name: "",
+                    state: .empty
+                )
             }
-        }
-    }
-    
-    @ViewBuilder
-    private var hostPeerCards: some View {
-        peerCardView(
-            name: peerInvitationViewModel.myDisplayName,
-            state: .host
-        )
-
-        ForEach(peerInvitationViewModel.connectedPeerItems) { peer in
-            peerCardView(
-                name: peer.name,
-                state: peer.state
-            )
-        }
-
-        ForEach(
-            0..<max(0, 3 - peerInvitationViewModel.connectedPeerItems.count),
-            id: \.self
-        ) { _ in
-            peerCardView(name: "", state: .empty)
-        }
-    }
-    
-    @ViewBuilder
-    private var guestPeerCards: some View {
-        peerCardView(
-            name: peerInvitationViewModel.myDisplayName,
-            state: .host
-        )
-
-        peerCardView(
-            name: peerInvitationViewModel.myDisplayName,
-            state: peerInvitationViewModel.isReady ? .ready : .waiting
-        )
-
-        ForEach(
-            0..<2,
-            id: \.self
-        ) { _ in
-            peerCardView(name: "", state: .empty)
         }
     }
 

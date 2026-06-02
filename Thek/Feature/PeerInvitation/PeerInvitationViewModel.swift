@@ -14,16 +14,17 @@ struct PeerItem: Identifiable, Hashable {
     let isInvited: Bool
 }
 
-struct ConnectedPeerItem: Identifiable, Hashable {
+struct RoomPlayerItem: Identifiable, Hashable, Codable {
     let id: String
     let name: String
+    let role: PlayerRole
     let state: PeerCardState
 }
 
 final class PeerInvitationViewModel: ObservableObject {
     @Published var toastMessage: String?
     @Published var myDisplayName: String
-    @Published var connectedPeerItems: [ConnectedPeerItem] = []
+    @Published private(set) var roomPlayers: [RoomPlayerItem] = []
     @Published private(set) var peerItems: [PeerItem] = []
     @Published private(set) var isReady = false
     @Published private(set) var isGameStarted = false
@@ -34,9 +35,12 @@ final class PeerInvitationViewModel: ObservableObject {
 
     private let multipeerConnectivityManager = MultipeerConnectivityManager.shared
     private var cancellables = Set<AnyCancellable>()
+    private let role: PlayerRole
 
-    init() {
+    init(role: PlayerRole) {
+        self.role = role
         myDisplayName = multipeerConnectivityManager.myPeerID.displayName
+        updateRoomPlayers(from: multipeerConnectivityManager.connectedPeers)
         
         multipeerConnectivityManager.$foundPeers
             .receive(on: DispatchQueue.main)
@@ -68,8 +72,15 @@ final class PeerInvitationViewModel: ObservableObject {
         multipeerConnectivityManager.$connectedPeers
             .receive(on: DispatchQueue.main)
             .sink { [weak self] peers in
-                self?.removeReadyStateForDisconnectedPeers(peers)
-                self?.updateConnectedPeerItems(from: peers)
+                guard let self else { return }
+
+                removeReadyStateForDisconnectedPeers(peers)
+                
+                if role == .host || roomPlayers.isEmpty {
+                    updateRoomPlayers(from: peers)
+                }
+                
+                sendRoomStateIfHost()
             }
             .store(in: &cancellables)
 
@@ -109,13 +120,15 @@ final class PeerInvitationViewModel: ObservableObject {
         multipeerConnectivityManager.toggleReady()
         isReady.toggle()
         multipeerConnectivityManager.sendReadyChanged(isReady: isReady)
+        updateLocalReadyState()
     }
 
     func toggleGameStarted() {
         multipeerConnectivityManager.toggleGameStarted()
         isGameStarted.toggle()
         multipeerConnectivityManager.sendGameStarted()
-        updateConnectedPeerItems(from: multipeerConnectivityManager.connectedPeers)
+        updateRoomPlayers(from: multipeerConnectivityManager.connectedPeers)
+        sendRoomStateIfHost()
     }
 
     private func updatePeerItems(from peers: [MCPeerID]) {
@@ -132,18 +145,66 @@ final class PeerInvitationViewModel: ObservableObject {
         }
     }
     
-    private func updateConnectedPeerItems(from peers: [MCPeerID]) {
-        connectedPeerItems = peers.map {
-            ConnectedPeerItem(
-                id: $0.displayName,
-                name: $0.displayName,
-                state: connectedPeerState(for: $0)
-            )
+    private func updateRoomPlayers(from peers: [MCPeerID]) {
+        switch role {
+        case .host:
+            roomPlayers = [
+                RoomPlayerItem(
+                    id: myDisplayName,
+                    name: myDisplayName,
+                    role: .host,
+                    state: .host
+                )
+            ] + peers.map {
+                RoomPlayerItem(
+                    id: $0.displayName,
+                    name: $0.displayName,
+                    role: .guest,
+                    state: connectedPeerState(for: $0)
+                )
+            }
+
+        case .guest:
+            let hostPlayers = peers.map {
+                RoomPlayerItem(
+                    id: $0.displayName,
+                    name: $0.displayName,
+                    role: .host,
+                    state: .host
+                )
+            }
+
+            roomPlayers = hostPlayers + [
+                RoomPlayerItem(
+                    id: myDisplayName,
+                    name: myDisplayName,
+                    role: .guest,
+                    state: localGuestState
+                )
+            ]
         }
     }
 
     private func connectedPeerState(for peer: MCPeerID) -> PeerCardState {
         readyPeerIDs.contains(peer.displayName) ? .ready : .waiting
+    }
+
+    private var localGuestState: PeerCardState {
+        isReady ? .ready : .waiting
+    }
+
+    private func updateLocalReadyState() {
+        guard let index = roomPlayers.firstIndex(where: { $0.id == myDisplayName }) else {
+            updateRoomPlayers(from: multipeerConnectivityManager.connectedPeers)
+            return
+        }
+
+        roomPlayers[index] = RoomPlayerItem(
+            id: roomPlayers[index].id,
+            name: roomPlayers[index].name,
+            role: roomPlayers[index].role,
+            state: localGuestState
+        )
     }
 
     private func removeReadyStateForDisconnectedPeers(_ peers: [MCPeerID]) {
@@ -162,11 +223,23 @@ final class PeerInvitationViewModel: ObservableObject {
                 readyPeerIDs.remove(message.displayName)
             }
 
-            updateConnectedPeerItems(from: multipeerConnectivityManager.connectedPeers)
+            updateRoomPlayers(from: multipeerConnectivityManager.connectedPeers)
+
+            sendRoomStateIfHost()
 
         case .gameStarted:
             isGameStarted = true
+
+        case .roomStateChanged:
+            guard let roomPlayers = message.roomPlayers else { return }
+            self.roomPlayers = roomPlayers
         }
+    }
+
+    private func sendRoomStateIfHost() {
+        guard role == .host else { return }
+
+        multipeerConnectivityManager.sendRoomStateChanged(roomPlayers)
     }
     
     private func showToast(_ message: String) {
