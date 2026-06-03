@@ -47,30 +47,19 @@ struct WaitingInvitationView: View {
 extension WaitingInvitationView {
     private var gameRoomSearchingView: some View {
         ZStack(alignment: .center) {
-            RoundedRectangle(cornerRadius: 16)
-                .fill(.btnStyblue01)
-                .frame(height: 96)
-                .shadow(
-                    color: .black.opacity(0.4),
-                    radius: 4,
-                    x: 0,
-                    y: 4
-                )
-                .overlay(
-                    RoundedRectangle(cornerRadius: 16)
-                        .stroke(.white, lineWidth: 2)
-                )
-            
-            HStack {
+            HStack(alignment: .center, spacing: 20)  {
                 Image(.gameSearchIcon)
-                    .frame(width: 76, height: 76)
-                    .padding(.trailing, 28)
+                    .frame(width: 30, height: 30)
+                    .padding(.leading, 10)
                 
-                Text("게임방을 찾고 있습니다")
-                    .font(.dunggeunmo(size: 28))
-                    .foregroundStyle(.black)
+                TypingLoadingText(fullText: "게임방을 찾고 있습니다", font: .dunggeunmo(size: 20))
+                    .padding(.leading, 10)
             }
         }
+//        .padding(.horizontal, 24)
+        .frame(maxWidth: .infinity)
+        .frame(height: 96)
+        .pixelBorder(backgroundColor: .secondary700, borderColor: .secondary600, outerBorderColor: .secondary900, pixel: 3)
     }
     
     private var radarView: some View {

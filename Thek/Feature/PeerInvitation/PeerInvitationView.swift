@@ -29,7 +29,7 @@ struct PeerInvitationView: View {
 
     var body: some View {
         ZStack {
-            Color.backGround
+            Color.secondary100
                 .ignoresSafeArea()
             
             VStack(spacing: 0) {
@@ -119,18 +119,17 @@ extension PeerInvitationView {
                         .padding(.bottom, 22)
 
                     Text(name)
-                        .font(.system(size: 14, weight: .bold))
+                        .font(.dunggeunmo(size: 18))
+                        .bold()
                         .foregroundStyle(.black)
                 }
             }
             .frame(width: 146, height: 175)
-            .background(
-                RoundedRectangle(cornerRadius: 28)
-                    .fill(state.backgroundColor)
-            )
-            .overlay(
-                RoundedRectangle(cornerRadius: 28)
-                    .stroke(state.borderColor, style: state.borderStyle)
+            .pixelBorder(
+                backgroundColor: state.backgroundColor,
+                borderColor: state.borderColor,
+                outerBorderColor: state.outerBorderColor,
+                pixel: 4
             )
 
             if state.isHost {
@@ -141,20 +140,17 @@ extension PeerInvitationView {
     }
 
     private var hostBadge: some View {
-        ZStack {
-            Capsule()
-                .frame(width: 70, height: 26)
-                .foregroundStyle(.yellow04)
-                .shadow(color: .gray.opacity(0.4), radius: 0, y: 3)
-                .overlay(
-                    Capsule()
-                        .stroke(.yellow05, lineWidth: 2)
-                )
-
-            Text("방장")
-                .font(.dunggeunmo(size: 18))
-                .foregroundStyle(.white)
-        }
+        Text("방장")
+            .font(.dunggeunmo(size: 18))
+            .foregroundStyle(.white)
+            .padding(.horizontal, 12)
+            .padding(.vertical, 4)
+            .pixelBorder(
+                backgroundColor: .primary800,
+                borderColor: .primary100,
+                outerBorderColor: .primary900,
+                pixel: 3
+            )
     }
 }
 
@@ -187,7 +183,7 @@ extension PeerInvitationView {
                                     .overlay(
                                         Rectangle()
                                             .stroke(style: StrokeStyle(lineWidth: 1, dash: [3]))
-                                            .foregroundStyle(.blue03)
+                                            .foregroundStyle(.secondary600)
                                     )
                                     .padding(.horizontal, 8)
                             }
@@ -198,21 +194,19 @@ extension PeerInvitationView {
             .frame(maxWidth: .infinity, maxHeight: .infinity)
             .background(.white)
 
-            RoundedRectangle(cornerRadius: 6)
-                .stroke(.blue03, lineWidth: 1)
+            Rectangle()
+                .stroke(Color.secondary600, lineWidth: 1)
 
             Text("친구 초대")
                 .font(.dunggeunmo(size: 18))
                 .foregroundStyle(.white)
                 .frame(height: 36)
                 .padding(.horizontal, 24)
-                .background(
-                    Capsule()
-                        .fill(.blue03)
-                        .overlay(
-                            Capsule().stroke(.white, lineWidth: 2)
-                        )
-                        .shadow(color: .black.opacity(0.05), radius: 0, y: 4)
+                .pixelBorder(
+                    backgroundColor: .secondary700,
+                    borderColor: .secondary300,
+                    outerBorderColor: .secondary900,
+                    pixel: 3
                 )
                 .offset(y: -18)
         }
@@ -239,8 +233,12 @@ extension PeerInvitationView {
                 .font(.dunggeunmo(size: 18))
                 .foregroundStyle(.black)
                 .frame(width: 98, height: 32)
-                .background(isInvited ? .gray : .yellow03)
-                .clipShape(RoundedRectangle(cornerRadius: 6))
+                .pixelBorder(
+                    backgroundColor: isInvited ? .gray500 : .primary700,
+                    borderColor: isInvited ? .gray400 : .primary100,
+                    outerBorderColor: isInvited ? .gray600 : .primary900,
+                    pixel: 3
+                )
             }
             .frame(height: 58)
         }
@@ -267,9 +265,10 @@ extension PeerInvitationView {
                 titleColor: .white,
                 backgroundColor: peerInvitationViewModel.areAllGuestsReady
                     ? .btnRed01
-                    : .gray,
+                    : .red200,
                 borderColor: .white
             )
+            .pixelBorder(borderColor: .red100, outerBorderColor: .gray700, pixel: 3)
         }
     }
 
@@ -280,8 +279,13 @@ extension PeerInvitationView {
             ActionButton(
                 title: peerInvitationViewModel.isReady ? "준비 완료" : "준비 하기",
                 titleColor: .white,
-                backgroundColor: peerInvitationViewModel.isReady ? .blue05 : .btnRed01,
+                backgroundColor: peerInvitationViewModel.isReady ? .secondary700 : .red200,
                 borderColor: .white
+            )
+            .pixelBorder(
+                borderColor: peerInvitationViewModel.isReady ? .secondary300 : .red100,
+                outerBorderColor: peerInvitationViewModel.isReady ? .secondary900 : .gray700,
+                pixel: 3
             )
         }
     }
