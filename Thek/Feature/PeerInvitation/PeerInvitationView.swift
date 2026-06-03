@@ -8,12 +8,24 @@
 import SwiftUI
 
 struct PeerInvitationView: View {
-    @StateObject private var peerInvitationViewModel = PeerInvitationViewModel()
+    @StateObject private var peerInvitationViewModel: PeerInvitationViewModel
 
     private let columns = [
         GridItem(.flexible()),
         GridItem(.flexible())
     ]
+    
+    let role: PlayerRole
+
+    init(role: PlayerRole) {
+        self.role = role
+        
+        // FIXME: - 더 고민 필요
+        /// role을 이용해 PeerInvitationViewModel을 생성하고, 그 객체를 SwiftUI의 @StateObject가 관리하도록 설정하는 코드
+        _peerInvitationViewModel = StateObject(
+            wrappedValue: PeerInvitationViewModel(role: role)
+        )
+    }
 
     var body: some View {
         ZStack {
@@ -21,35 +33,21 @@ struct PeerInvitationView: View {
                 .ignoresSafeArea()
             
             VStack(spacing: 0) {
-                LazyVGrid(columns: columns, spacing: 20) {
-                    PeerInfoCardView(name: "Player 1", state: .host)
-                    PeerInfoCardView(name: "Player 2", state: .ready)
-                    PeerInfoCardView(name: "Player 3", state: .waiting)
-                    PeerInfoCardView(name: "", state: .empty)
-                }
-                .padding(.horizontal, 20)
-                .padding(.top, 54)
-                .padding(.bottom, 24)
+                toastMessageView
                 
-                PeerListView(
-                    peers: peerInvitationViewModel.foundPeers,
-                    invitedPeers: peerInvitationViewModel.invitedPeers,
-                    onInvite: { peer in
-                        peerInvitationViewModel.invitePeer(peer)
-                    }
-                )
-                .padding(.horizontal, 34)
+                peerCardListView
+                    .padding(.horizontal, 20)
+                    .padding(.top, 54)
+                    .padding(.bottom, 24)
+                
+                peerListView
+                    .padding(.horizontal, 34)
                 
                 Spacer()
                 
-                ActionButton(
-                    title: "준비하기",
-                    titleColor: .white,
-                    backgroundColor: .btnRed01,
-                    borderColor: .white
-                )
-                .padding(.horizontal, 42)
-                .padding(.bottom, 56)
+                bottomButton
+                    .padding(.horizontal, 42)
+                    .padding(.bottom, 56)
             }
         }
         .onAppear {
@@ -61,6 +59,234 @@ struct PeerInvitationView: View {
     }
 }
 
+extension PeerInvitationView {
+    @ViewBuilder
+    private var toastMessageView: some View {
+        if let message = peerInvitationViewModel.toastMessage {
+            Text(message)
+                .font(.dunggeunmo(size: 18))
+                .foregroundStyle(.black)
+        }
+    }
+}
+
+extension PeerInvitationView {
+    @ViewBuilder
+    private var peerCardListView: some View {
+        LazyVGrid(columns: columns, spacing: 20) {
+            roomPeerCards
+        }
+    }
+    
+    @ViewBuilder
+    private var roomPeerCards: some View {
+        ForEach(0..<4, id: \.self) { index in
+            if index < peerInvitationViewModel.roomPlayers.count {
+                let player = peerInvitationViewModel.roomPlayers[index]
+
+                peerCardView(
+                    name: player.name,
+                    state: player.state
+                )
+            } else {
+                peerCardView(
+                    name: "",
+                    state: .empty
+                )
+            }
+        }
+    }
+
+    private func peerCardView(
+        name: String,
+        state: PeerCardState
+    ) -> some View {
+        ZStack(alignment: .top) {
+            VStack(alignment: .center, spacing: 0) {
+                if state.isEmpty {
+                    Text("참가 대기중..")
+                        .font(.dunggeunmo(size: 18))
+                        .foregroundStyle(.black)
+                } else {
+                    Image(.gameCharacter)
+                        .resizable()
+                        .scaledToFit()
+                        .frame(width: 80, height: 80)
+                        .overlay(
+                            Circle()
+                                .stroke(state.imageBorderColor, lineWidth: 5)
+                        )
+                        .padding(.bottom, 22)
+
+                    Text(name)
+                        .font(.system(size: 14, weight: .bold))
+                        .foregroundStyle(.black)
+                }
+            }
+            .frame(width: 146, height: 175)
+            .background(
+                RoundedRectangle(cornerRadius: 28)
+                    .fill(state.backgroundColor)
+            )
+            .overlay(
+                RoundedRectangle(cornerRadius: 28)
+                    .stroke(state.borderColor, style: state.borderStyle)
+            )
+
+            if state.isHost {
+                hostBadge
+                    .offset(y: -13)
+            }
+        }
+    }
+
+    private var hostBadge: some View {
+        ZStack {
+            Capsule()
+                .frame(width: 70, height: 26)
+                .foregroundStyle(.yellow04)
+                .shadow(color: .gray.opacity(0.4), radius: 0, y: 3)
+                .overlay(
+                    Capsule()
+                        .stroke(.yellow05, lineWidth: 2)
+                )
+
+            Text("방장")
+                .font(.dunggeunmo(size: 18))
+                .foregroundStyle(.white)
+        }
+    }
+}
+
+extension PeerInvitationView {
+    private var peerListView: some View {
+        ZStack(alignment: .top) {
+            ScrollView {
+                if peerInvitationViewModel.peerItems.isEmpty {
+                    Text("주변 친구를 찾고 있어요..")
+                        .font(.dunggeunmo(size: 18))
+                        .foregroundStyle(.gray)
+                        .frame(maxWidth: .infinity)
+                        .frame(height: 180)
+                } else {
+                    VStack(spacing: 0) {
+                        ForEach(
+                            Array(peerInvitationViewModel.peerItems.enumerated()),
+                            id: \.element.id
+                        ) { index, peer in
+                            PeerRowView(
+                                name: peer.name,
+                                isInvited: peer.isInvited
+                            ) {
+                                peerInvitationViewModel.invitePeer(peer)
+                            }
+                            .padding(.horizontal, 20)
+
+                            if index != peerInvitationViewModel.peerItems.count - 1 {
+                                Divider()
+                                    .overlay(
+                                        Rectangle()
+                                            .stroke(style: StrokeStyle(lineWidth: 1, dash: [3]))
+                                            .foregroundStyle(.blue03)
+                                    )
+                                    .padding(.horizontal, 8)
+                            }
+                        }
+                    }
+                }
+            }
+            .frame(maxWidth: .infinity, maxHeight: .infinity)
+            .background(.white)
+
+            RoundedRectangle(cornerRadius: 6)
+                .stroke(.blue03, lineWidth: 1)
+
+            Text("친구 초대")
+                .font(.dunggeunmo(size: 18))
+                .foregroundStyle(.white)
+                .frame(height: 36)
+                .padding(.horizontal, 24)
+                .background(
+                    Capsule()
+                        .fill(.blue03)
+                        .overlay(
+                            Capsule().stroke(.white, lineWidth: 2)
+                        )
+                        .shadow(color: .black.opacity(0.05), radius: 0, y: 4)
+                )
+                .offset(y: -18)
+        }
+        .frame(height: 180)
+    }
+    
+    private struct PeerRowView: View {
+        let name: String
+        let isInvited: Bool
+        let onInvite: () -> Void
+
+        var body: some View {
+            HStack(spacing: 0) {
+                Text(name)
+                    .font(.dunggeunmo(size: 18))
+                    .foregroundStyle(.black)
+
+                Spacer()
+
+                Button("초대하기") {
+                    onInvite()
+                }
+                .disabled(isInvited)
+                .font(.dunggeunmo(size: 18))
+                .foregroundStyle(.black)
+                .frame(width: 98, height: 32)
+                .background(isInvited ? .gray : .yellow03)
+                .clipShape(RoundedRectangle(cornerRadius: 6))
+            }
+            .frame(height: 58)
+        }
+    }
+}
+
+extension PeerInvitationView {
+    
+    @ViewBuilder
+    private var bottomButton: some View {
+        if role == .host {
+            hostButton
+        } else {
+            guestReadyButton
+        }
+    }
+    
+    private var hostButton: some View {
+        Button {
+            peerInvitationViewModel.toggleGameStarted()
+        } label: {
+            ActionButton(
+                title: "게임 시작",
+                titleColor: .white,
+                backgroundColor: peerInvitationViewModel.areAllGuestsReady
+                    ? .btnRed01
+                    : .gray,
+                borderColor: .white
+            )
+        }
+    }
+
+    private var guestReadyButton: some View {
+        Button {
+            peerInvitationViewModel.toggleReady()
+        } label: {
+            ActionButton(
+                title: peerInvitationViewModel.isReady ? "준비 완료" : "준비 하기",
+                titleColor: .white,
+                backgroundColor: peerInvitationViewModel.isReady ? .blue05 : .btnRed01,
+                borderColor: .white
+            )
+        }
+    }
+}
+
 #Preview {
-    MainView()
+    PeerInvitationView(role: .host)
 }

@@ -10,12 +10,17 @@ import Foundation
 import MultipeerConnectivity
 
 final class MultipeerConnectivityManager: NSObject, ObservableObject {
+    static let shared = MultipeerConnectivityManager()
 
     @Published var foundPeers: [MCPeerID] = []
     @Published var connectedPeers: [MCPeerID] = []
     @Published var incomingInvitationPeer: MCPeerID?
     @Published var notConnectedPeer: MCPeerID?
-    
+
+    @Published private(set) var isReady = false
+    @Published private(set) var isGameStarted = false
+    @Published private(set) var receivedMessage: GameSessionMessage?
+
     private let serviceID = "teck-game"
     
     private let session: MCSession
@@ -76,9 +81,7 @@ final class MultipeerConnectivityManager: NSObject, ObservableObject {
     }
 
     func invitePeer(_ peerID: MCPeerID) {
-        #if DEBUG
-        print("\(peerID.displayName)에게 초대 전송")
-        #endif
+        Log.debug("\(peerID.displayName)에게 초대 전송")
                 
         browser.invitePeer(
             peerID,
@@ -95,6 +98,59 @@ final class MultipeerConnectivityManager: NSObject, ObservableObject {
         self.invitationHandler = nil
         self.incomingInvitationPeer = nil
     }
+        
+    func toggleReady() {
+        isReady.toggle()
+    }
+
+    func toggleGameStarted() {
+        isGameStarted.toggle()
+    }
+    
+    // Ready 상태 보내기
+    func sendReadyChanged(isReady: Bool) {
+        let message = GameSessionMessage(
+            type: .readyChanged,
+            displayName: myPeerID.displayName,
+            isReady: isReady
+            )
+        send(message)
+    }
+    
+    // 게임 시작 상태 보내기
+    func sendGameStarted() {
+        let message = GameSessionMessage(
+            type: .gameStarted,
+            displayName: myPeerID.displayName,
+            isReady: nil
+        )
+
+        send(message)
+    }
+    
+    // 현재 같은 게임방에 있는 Player 목록 보내기
+    func sendRoomStateChanged(_ players: [RoomPlayerItem]) {
+        let message = GameSessionMessage(
+            type: .roomStateChanged,
+            displayName: myPeerID.displayName,
+            isReady: nil,
+            roomPlayers: players
+        )
+
+        send(message)
+    }
+
+    // 세션 내의 네트워크 전송을 담당하는 함수
+    private func send(_ message: GameSessionMessage) {
+         guard !session.connectedPeers.isEmpty else { return }
+
+         do {
+             let data = try JSONEncoder().encode(message)
+             try session.send(data, toPeers: session.connectedPeers, with: .reliable)
+         } catch {
+             Log.debug("메시지 전송 실패: \(error.localizedDescription)")
+         }
+     }
 }
 
 // MARK: - MCSessionDelegate
@@ -136,7 +192,17 @@ extension MultipeerConnectivityManager: MCSessionDelegate {
         _ session: MCSession,
         didReceive data: Data,
         fromPeer peerID: MCPeerID
-    ) { }
+    ) {
+        do {
+            let message = try JSONDecoder().decode(GameSessionMessage.self, from: data)
+
+            DispatchQueue.main.async {
+                self.receivedMessage = message
+            }
+        } catch {
+            Log.debug("메시지 디코딩 실패: \(error.localizedDescription)")
+        }
+    }
     
     func session(
         _ session: MCSession,

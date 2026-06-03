@@ -32,7 +32,6 @@ struct MainView: View {
                     Spacer()
                     
                     VStack(spacing: 51) {
-                        
                         Button {
                             if isRoomPlanSupported {
                                 isMoveToRoomPlan = true
@@ -48,7 +47,7 @@ struct MainView: View {
                         }
                         
                         NavigationLink {
-                            WaitingInvitationView()
+                            WaitingInvitationView(role: .guest)
                         } label: {
                             ActionButton(
                                 title: "팀원 참여",

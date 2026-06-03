@@ -7,7 +7,7 @@
 
 import SwiftUI
 
-enum PeerCardState {
+enum PeerCardState: Codable, Hashable {
     case host
     case ready
     case waiting
