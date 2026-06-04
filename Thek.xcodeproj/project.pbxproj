@@ -15,6 +15,7 @@
 		D113FD2E2FD0FD1300B0E66F /* AlphabetCard.swift in Sources */ = {isa = PBXBuildFile; fileRef = D113FD252FD0FD1300B0E66F /* AlphabetCard.swift */; };
 		D113FD2F2FD0FD1300B0E66F /* GettingCardEffectOverlay.swift in Sources */ = {isa = PBXBuildFile; fileRef = D113FD292FD0FD1300B0E66F /* GettingCardEffectOverlay.swift */; };
 		D113FD302FD0FD1300B0E66F /* ARPlayingView.swift in Sources */ = {isa = PBXBuildFile; fileRef = D113FD282FD0FD1300B0E66F /* ARPlayingView.swift */; };
+		D113FD322FD1031800B0E66F /* ToastModifier.swift in Sources */ = {isa = PBXBuildFile; fileRef = D113FD312FD1031800B0E66F /* ToastModifier.swift */; };
 		EC3892D22FC9B58C00BEA589 /* ARManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = EC3892D12FC9B58C00BEA589 /* ARManager.swift */; };
 		EC3A3AF82FCC017300515F09 /* MainView.swift in Sources */ = {isa = PBXBuildFile; fileRef = EC3A3AF62FCC017300515F09 /* MainView.swift */; };
 		EC3A3AFC2FCC017300515F09 /* StartView.swift in Sources */ = {isa = PBXBuildFile; fileRef = EC3A3AF92FCC017300515F09 /* StartView.swift */; };
@@ -68,6 +69,7 @@
 		D113FD282FD0FD1300B0E66F /* ARPlayingView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ARPlayingView.swift; sourceTree = "<group>"; };
 		D113FD292FD0FD1300B0E66F /* GettingCardEffectOverlay.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GettingCardEffectOverlay.swift; sourceTree = "<group>"; };
 		D113FD2A2FD0FD1300B0E66F /* KoreanAlphabet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KoreanAlphabet.swift; sourceTree = "<group>"; };
+		D113FD312FD1031800B0E66F /* ToastModifier.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ToastModifier.swift; sourceTree = "<group>"; };
 		EC3892D12FC9B58C00BEA589 /* ARManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ARManager.swift; sourceTree = "<group>"; };
 		EC3A3AF62FCC017300515F09 /* MainView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MainView.swift; sourceTree = "<group>"; };
 		EC3A3AF92FCC017300515F09 /* StartView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StartView.swift; sourceTree = "<group>"; };
@@ -193,6 +195,7 @@
 			children = (
 				EC3BA0ED2FC91D04006CF943 /* PeerInvitationRequestAlert.swift */,
 				EC8B0B872FD06B5D007681EC /* RoomPlanUnsupportedAlert.swift */,
+				D113FD312FD1031800B0E66F /* ToastModifier.swift */,
 			);
 			path = Modifier;
 			sourceTree = "<group>";
@@ -477,6 +480,7 @@
 				EC6A9B3A2FC8772100DBE8B5 /* ActionButton.swift in Sources */,
 				EC3BA0F12FC97FF7006CF943 /* PeerCardState.swift in Sources */,
 				EC3A3B052FCC017300515F09 /* RoomPlanView.swift in Sources */,
+				D113FD322FD1031800B0E66F /* ToastModifier.swift in Sources */,
 				EC8BF97C2FC677BA00346926 /* PeerInvitationView.swift in Sources */,
 				EC6A9B1F2FC852E100DBE8B5 /* PeerInvitationViewModel.swift in Sources */,
 				EC3BA0EE2FC91D04006CF943 /* PeerInvitationRequestAlert.swift in Sources */,
