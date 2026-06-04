@@ -10,6 +10,11 @@
 		8E80F1222FC6BC64002F4F65 /* Font.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8E80F1212FC6BC64002F4F65 /* Font.swift */; };
 		8E80F1252FC6BC76002F4F65 /* DungGeunMo.otf in Resources */ = {isa = PBXBuildFile; fileRef = 8E80F1232FC6BC76002F4F65 /* DungGeunMo.otf */; };
 		CCEDD4912FCD132B00FDAED4 /* word_dictionary.json in Sources */ = {isa = PBXBuildFile; fileRef = CCEDD4902FCD132B00FDAED4 /* word_dictionary.json */; };
+		D113FD2C2FD0FD1300B0E66F /* KoreanAlphabet.swift in Sources */ = {isa = PBXBuildFile; fileRef = D113FD2A2FD0FD1300B0E66F /* KoreanAlphabet.swift */; };
+		D113FD2D2FD0FD1300B0E66F /* AlphabetCardDeck.swift in Sources */ = {isa = PBXBuildFile; fileRef = D113FD262FD0FD1300B0E66F /* AlphabetCardDeck.swift */; };
+		D113FD2E2FD0FD1300B0E66F /* AlphabetCard.swift in Sources */ = {isa = PBXBuildFile; fileRef = D113FD252FD0FD1300B0E66F /* AlphabetCard.swift */; };
+		D113FD2F2FD0FD1300B0E66F /* GettingCardEffectOverlay.swift in Sources */ = {isa = PBXBuildFile; fileRef = D113FD292FD0FD1300B0E66F /* GettingCardEffectOverlay.swift */; };
+		D113FD302FD0FD1300B0E66F /* ARPlayingView.swift in Sources */ = {isa = PBXBuildFile; fileRef = D113FD282FD0FD1300B0E66F /* ARPlayingView.swift */; };
 		EC3892D22FC9B58C00BEA589 /* ARManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = EC3892D12FC9B58C00BEA589 /* ARManager.swift */; };
 		EC3A3AF82FCC017300515F09 /* MainView.swift in Sources */ = {isa = PBXBuildFile; fileRef = EC3A3AF62FCC017300515F09 /* MainView.swift */; };
 		EC3A3AFC2FCC017300515F09 /* StartView.swift in Sources */ = {isa = PBXBuildFile; fileRef = EC3A3AF92FCC017300515F09 /* StartView.swift */; };
@@ -58,6 +63,11 @@
 		8E80F1232FC6BC76002F4F65 /* DungGeunMo.otf */ = {isa = PBXFileReference; lastKnownFileType = file; path = DungGeunMo.otf; sourceTree = "<group>"; };
 		8E80F1262FC6BCF4002F4F65 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
 		CCEDD4902FCD132B00FDAED4 /* word_dictionary.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = word_dictionary.json; sourceTree = "<group>"; };
+		D113FD252FD0FD1300B0E66F /* AlphabetCard.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AlphabetCard.swift; sourceTree = "<group>"; };
+		D113FD262FD0FD1300B0E66F /* AlphabetCardDeck.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AlphabetCardDeck.swift; sourceTree = "<group>"; };
+		D113FD282FD0FD1300B0E66F /* ARPlayingView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ARPlayingView.swift; sourceTree = "<group>"; };
+		D113FD292FD0FD1300B0E66F /* GettingCardEffectOverlay.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GettingCardEffectOverlay.swift; sourceTree = "<group>"; };
+		D113FD2A2FD0FD1300B0E66F /* KoreanAlphabet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KoreanAlphabet.swift; sourceTree = "<group>"; };
 		EC3892D12FC9B58C00BEA589 /* ARManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ARManager.swift; sourceTree = "<group>"; };
 		EC3A3AF62FCC017300515F09 /* MainView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MainView.swift; sourceTree = "<group>"; };
 		EC3A3AF92FCC017300515F09 /* StartView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StartView.swift; sourceTree = "<group>"; };
@@ -119,6 +129,26 @@
 				8E80F1232FC6BC76002F4F65 /* DungGeunMo.otf */,
 			);
 			path = Fonts;
+			sourceTree = "<group>";
+		};
+		D113FD272FD0FD1300B0E66F /* Components */ = {
+			isa = PBXGroup;
+			children = (
+				D113FD252FD0FD1300B0E66F /* AlphabetCard.swift */,
+				D113FD262FD0FD1300B0E66F /* AlphabetCardDeck.swift */,
+			);
+			path = Components;
+			sourceTree = "<group>";
+		};
+		D113FD2B2FD0FD1300B0E66F /* ARPlaying */ = {
+			isa = PBXGroup;
+			children = (
+				D113FD272FD0FD1300B0E66F /* Components */,
+				D113FD282FD0FD1300B0E66F /* ARPlayingView.swift */,
+				D113FD292FD0FD1300B0E66F /* GettingCardEffectOverlay.swift */,
+				D113FD2A2FD0FD1300B0E66F /* KoreanAlphabet.swift */,
+			);
+			path = ARPlaying;
 			sourceTree = "<group>";
 		};
 		EC3A3AF72FCC017300515F09 /* Main */ = {
@@ -291,6 +321,7 @@
 		ECFBAE612FBDC74E0091154C /* Feature */ = {
 			isa = PBXGroup;
 			children = (
+				D113FD2B2FD0FD1300B0E66F /* ARPlaying */,
 				EC8B0BA42FD06C33007681EC /* JamoWordJudge */,
 				EC3A3AFB2FCC017300515F09 /* Counting */,
 				EC3A3B002FCC017300515F09 /* Rating */,
@@ -424,6 +455,11 @@
 				EC3A3AFC2FCC017300515F09 /* StartView.swift in Sources */,
 				EC8B0B922FD06BBD007681EC /* RoomCaptureManager.swift in Sources */,
 				EC3A3AFD2FCC017300515F09 /* TopView.swift in Sources */,
+				D113FD2C2FD0FD1300B0E66F /* KoreanAlphabet.swift in Sources */,
+				D113FD2D2FD0FD1300B0E66F /* AlphabetCardDeck.swift in Sources */,
+				D113FD2E2FD0FD1300B0E66F /* AlphabetCard.swift in Sources */,
+				D113FD2F2FD0FD1300B0E66F /* GettingCardEffectOverlay.swift in Sources */,
+				D113FD302FD0FD1300B0E66F /* ARPlayingView.swift in Sources */,
 				EC8BF9822FC6874300346926 /* Logger.swift in Sources */,
 				EC3A3B012FCC017300515F09 /* RatingPlayer.swift in Sources */,
 				EC3A3B022FCC017300515F09 /* RatingView.swift in Sources */,
@@ -582,7 +618,7 @@
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
-				DEVELOPMENT_TEAM = 88KQGUY6Q4;
+				DEVELOPMENT_TEAM = FKWK2PL6YK;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = Thek/Info.plist;
@@ -618,7 +654,7 @@
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
-				DEVELOPMENT_TEAM = 88KQGUY6Q4;
+				DEVELOPMENT_TEAM = FKWK2PL6YK;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = Thek/Info.plist;
