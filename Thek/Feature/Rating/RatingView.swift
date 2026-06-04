@@ -62,7 +62,6 @@ struct RatingView: View {
                     HStack(spacing: 30) {
 
                         Button(action: {
-                            //
                         }, label: {
                             Text("나가기")
                                 .foregroundStyle(.white)
@@ -77,7 +76,6 @@ struct RatingView: View {
                         })
 
                         Button(action: {
-                            //
                         }, label: {
                             Text("다시하기")
                                 .foregroundStyle(.white)

@@ -197,9 +197,6 @@ extension PeerInvitationView {
                 }
             }
             .frame(maxWidth: .infinity, maxHeight: .infinity)
-//            .background(.white)
-
-
 
             Text("친구 초대")
                 .font(.dunggeunmo(size: 18))

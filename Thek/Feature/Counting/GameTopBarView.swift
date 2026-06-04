@@ -1,5 +1,5 @@
 //
-//  TopButton.swift
+//  GameTopBarView.swift
 //  Thek
 //
 //  Created by Riolu on 5/29/26.
@@ -7,7 +7,7 @@
 
 import SwiftUI
 
-struct TopButton: View {
+struct GameTopBarView: View {
     var body: some View {
         HStack {
             HStack(spacing: 25) {
@@ -37,7 +37,6 @@ struct TopButton: View {
                     .font(.dunggeunmo(size: 21))
                     .bold()
                     .foregroundColor(.black)
-//                    .offset(x: -16)
             }
             .frame(width: 125, height: 48)
             .pixelBorder(backgroundColor: .primary100, borderColor: .primary100, outerBorderColor: .primary900, pixel: 3)
@@ -50,7 +49,6 @@ struct TopButton: View {
 
 #Preview {
     ZStack {
-        
-        TopButton()
+        GameTopBarView()
     }
 }

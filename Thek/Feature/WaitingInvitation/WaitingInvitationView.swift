@@ -56,7 +56,6 @@ extension WaitingInvitationView {
                     .padding(.leading, 10)
             }
         }
-//        .padding(.horizontal, 24)
         .frame(maxWidth: .infinity)
         .frame(height: 96)
         .pixelBorder(backgroundColor: .secondary500, borderColor: .secondary300, outerBorderColor: .secondary900, pixel: 3)

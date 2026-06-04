@@ -1,5 +1,5 @@
 //
-//  PlayerInfo.swift
+//  PlayerRole.swift
 //  Thek
 //
 //  Created by 이은지 on 6/1/26.
