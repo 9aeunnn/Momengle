@@ -10,96 +10,86 @@ import SwiftUI
 struct RatingView: View {
     var body: some View {
         ZStack {
-            Color("ratingBlue")
+            Color.secondary100
                 .ignoresSafeArea(.all)
-            
+
             VStack(spacing: 20) {
                 Spacer(minLength: 55)
-                
-                //MARK: 순위표 
+
+                //MARK: 순위표
                 ZStack(alignment: .top) {
                     //카드 테두리
-                    RoundedRectangle(cornerRadius: 10)
-                        .fill(Color.white) 
-                        .overlay(
-                            RoundedRectangle(cornerRadius: 15)
-                                .stroke(Color("btn_skyblue"), lineWidth: 2)  
+                    Rectangle()
+                        .fill(Color.white)
+                        .pixelBorder(
+                            backgroundColor: .white,
+                            borderColor: .secondary600,
+                            outerBorderColor: .secondary800,
+                            pixel: 2
                         )
-                        .frame(width: 344, height: 450)
-                    
+                        .frame(height: 450)
+
                     //게임 결과 텍스트
-                    RoundedRectangle(cornerRadius: 15)
-                        .fill(Color("resultBlue"))
-                        .overlay(
-                            ZStack {
-                                RoundedRectangle(cornerRadius: 15)
-                                    .stroke(Color.white, lineWidth: 2)
-                                    .shadow(color: .gray, radius: 2)
-                                Text("게임 결과")
-                                    .font(.dunggeunmo(size: 19))
-                                    .foregroundStyle(.white)
-                            }
+                    Text("게임 결과")
+                        .font(.dunggeunmo(size: 19))
+                        .foregroundStyle(.white)
+                        .padding(.horizontal, 16)
+                        .padding(.vertical, 6)
+                        .pixelBorder(
+                            backgroundColor: .secondary800,
+                            borderColor: .secondary800,
+                            outerBorderColor: .secondary900,
+                            pixel: 4
                         )
-                        .frame(width: 137, height: 35)
                         .offset(y: -19)
-                    
+
                     VStack(spacing: 12) {
                         Spacer()
                         ForEach(players, id: \.rank) { player in
                             RatingDetailView(player: player)
                         }
-                        
+
                         Spacer()
                     }
                     .padding()
                 }
-                
+                .padding(.horizontal, 16)
+
                 Spacer()
-                
+
                 //MARK: 하단 버튼
                 VStack {
                     HStack(spacing: 30) {
-                        
+
                         Button(action: {
-                            //
                         }, label: {
-                            RoundedRectangle(cornerRadius: 12)
-                                .fill(Color("ratingFillBlue")) 
-                                .overlay(
-                                    ZStack {
-                                        RoundedRectangle(cornerRadius: 15)
-                                            .stroke(Color("ratingStrokeBlue"), lineWidth: 2)  
-                                        
-                                        Text("나가기")
-                                            .foregroundStyle(.black)
-                                            .font(.dunggeunmo(size: 24))
-                                    }
-                                )
+                            Text("나가기")
+                                .foregroundStyle(.white)
+                                .font(.dunggeunmo(size: 24))
                                 .frame(width: 156, height: 61)
-                                .contentShape(RoundedRectangle(cornerRadius: 12))
+                                .pixelBorder(
+                                    backgroundColor: .secondary700,
+                                    borderColor: .secondary700,
+                                    outerBorderColor: .secondary900,
+                                    pixel: 4
+                                )
                         })
-                        
-                        
+
                         Button(action: {
-                            //
                         }, label: {
-                            RoundedRectangle(cornerRadius: 12)
-                                .fill(Color("ratingFillYellow")) 
-                                .overlay(
-                                    ZStack {
-                                        RoundedRectangle(cornerRadius: 15)
-                                            .stroke(Color("ratingStrokeyellow"), lineWidth: 2)  
-                                        
-                                        Text("다시하기")
-                                            .foregroundStyle(.black)
-                                            .font(.dunggeunmo(size: 24))
-                                    }
-                                )
+                            Text("다시하기")
+                                .foregroundStyle(.white)
+                                .font(.dunggeunmo(size: 24))
                                 .frame(width: 156, height: 61)
-                                .contentShape(RoundedRectangle(cornerRadius: 12))
+                                .pixelBorder(
+                                    backgroundColor: .primary700,
+                                    borderColor: .primary700,
+                                    outerBorderColor: .primary900,
+                                    pixel: 4
+                                )
                         })
                     }
-                    
+
                     Spacer()
                 }
             }
@@ -118,34 +108,38 @@ struct RatingDetailView: View {
     
     var body: some View {
         ZStack(alignment: .leading) {
-            RoundedRectangle(cornerRadius: 24)
-                .fill(player.rank == 1 ? Color("firstRate") : Color.white)
-                .overlay(
-                    RoundedRectangle(cornerRadius: 24)
-                        .stroke(player.rank == 1 ? Color("firstRateStroke") : Color("secondRate"))
+            Rectangle()
+                .fill(player.rank == 1 ? .primary100 : Color.white)
+                .pixelBorder(
+                    backgroundColor: player.rank == 1 ? .primary100 : .white,
+                    borderColor: player.rank == 1 ? .primary100 : .white,
+                    outerBorderColor: player.rank == 1 ? .primary700 : .secondary700,
+                    pixel: 4
                 )
-                .frame(width: 299, height: 74)
-            
-            HStack(spacing: 16) {
-                Text("\(player.rank)")
-                    .font(.dunggeunmo(size: 55))
-                    .foregroundStyle(player.rank == 1 ? Color("firstRateStroke") : Color("secondRate"))
-                
-                Circle()
-                    .stroke(player.rank == 1 ? Color("firstRateStroke") : Color("secondRate"), lineWidth: 2)
-                    .frame(width: 56, height: 56)
-                
-                Text(player.name)
-                    .font(.system(size: 17))
-                    .bold()
-                
-                
-                Text("\(player.score.formatted()) 점")
-                    .font(.system(size: 17))
-                    .bold()
-                
-            } 
-            .padding(.leading, 14)
+                .frame(height: 74)
+
+            rankRowView
         }
+    }
+    
+    private var rankRowView: some View {
+        HStack(spacing: 16) {
+            Text("\(player.rank)")
+                .font(.dunggeunmo(size: 55))
+                .foregroundStyle(player.rank == 1 ? .primary700 : .secondary600)
+
+            Text(player.name)
+                .font(.dunggeunmo(size: 22))
+                .bold()
+            
+            Spacer()
+                
+
+            Text("\(player.score.formatted()) 점")
+                .font(.dunggeunmo(size: 18))
+                .bold()
+                .padding(.trailing, 19)
+        }
+        .padding(.leading, 14)
     }
 }
