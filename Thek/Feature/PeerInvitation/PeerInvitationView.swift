@@ -146,8 +146,8 @@ extension PeerInvitationView {
             .padding(.horizontal, 12)
             .padding(.vertical, 4)
             .pixelBorder(
-                backgroundColor: .primary800,
-                borderColor: .primary100,
+                backgroundColor: .primary700,
+                borderColor: .primary700,
                 outerBorderColor: .primary900,
                 pixel: 3
             )
@@ -157,6 +157,11 @@ extension PeerInvitationView {
 extension PeerInvitationView {
     private var peerListView: some View {
         ZStack(alignment: .top) {
+            
+            Rectangle()
+                .foregroundStyle(.clear)
+                .pixelBorder(backgroundColor: .white, borderColor: .secondary500, outerBorderColor: .secondary700, pixel: 3)
+            
             ScrollView {
                 if peerInvitationViewModel.peerItems.isEmpty {
                     Text("주변 친구를 찾고 있어요..")
@@ -192,23 +197,22 @@ extension PeerInvitationView {
                 }
             }
             .frame(maxWidth: .infinity, maxHeight: .infinity)
-            .background(.white)
+//            .background(.white)
 
-            Rectangle()
-                .stroke(Color.secondary600, lineWidth: 1)
+
 
             Text("친구 초대")
                 .font(.dunggeunmo(size: 18))
                 .foregroundStyle(.white)
-                .frame(height: 36)
+                .frame(height: 32)
                 .padding(.horizontal, 24)
                 .pixelBorder(
                     backgroundColor: .secondary700,
-                    borderColor: .secondary300,
+                    borderColor: .secondary700,
                     outerBorderColor: .secondary900,
                     pixel: 3
                 )
-                .offset(y: -18)
+                .offset(y: -16)
         }
         .frame(height: 180)
     }
@@ -234,9 +238,9 @@ extension PeerInvitationView {
                 .foregroundStyle(.black)
                 .frame(width: 98, height: 32)
                 .pixelBorder(
-                    backgroundColor: isInvited ? .gray500 : .primary700,
+                    backgroundColor: isInvited ? .gray500 : .primary300,
                     borderColor: isInvited ? .gray400 : .primary100,
-                    outerBorderColor: isInvited ? .gray600 : .primary900,
+                    outerBorderColor: isInvited ? .gray600 : .primary700,
                     pixel: 3
                 )
             }
@@ -264,11 +268,11 @@ extension PeerInvitationView {
                 title: "게임 시작",
                 titleColor: .white,
                 backgroundColor: peerInvitationViewModel.areAllGuestsReady
-                    ? .btnRed01
+                ? .gray500
                     : .red200,
                 borderColor: .white
             )
-            .pixelBorder(borderColor: .red100, outerBorderColor: .gray700, pixel: 3)
+            .pixelBorder(borderColor: .red100, outerBorderColor: .red200, pixel: 3)
         }
     }
 
@@ -284,7 +288,7 @@ extension PeerInvitationView {
             )
             .pixelBorder(
                 borderColor: peerInvitationViewModel.isReady ? .secondary300 : .red100,
-                outerBorderColor: peerInvitationViewModel.isReady ? .secondary900 : .gray700,
+                outerBorderColor: peerInvitationViewModel.isReady ? .secondary900 : .red200,
                 pixel: 3
             )
         }

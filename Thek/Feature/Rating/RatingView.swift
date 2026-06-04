@@ -10,7 +10,7 @@ import SwiftUI
 struct RatingView: View {
     var body: some View {
         ZStack {
-            Color("ratingBlue")
+            Color.secondary100
                 .ignoresSafeArea(.all)
 
             VStack(spacing: 20) {
@@ -25,9 +25,9 @@ struct RatingView: View {
                             backgroundColor: .white,
                             borderColor: .secondary600,
                             outerBorderColor: .secondary800,
-                            pixel: 4
+                            pixel: 2
                         )
-                        .frame(width: 344, height: 450)
+                        .frame(height: 450)
 
                     //게임 결과 텍스트
                     Text("게임 결과")
@@ -37,7 +37,7 @@ struct RatingView: View {
                         .padding(.vertical, 6)
                         .pixelBorder(
                             backgroundColor: .secondary800,
-                            borderColor: .white,
+                            borderColor: .secondary800,
                             outerBorderColor: .secondary900,
                             pixel: 4
                         )
@@ -53,6 +53,7 @@ struct RatingView: View {
                     }
                     .padding()
                 }
+                .padding(.horizontal, 16)
 
                 Spacer()
 
@@ -64,13 +65,13 @@ struct RatingView: View {
                             //
                         }, label: {
                             Text("나가기")
-                                .foregroundStyle(.black)
+                                .foregroundStyle(.white)
                                 .font(.dunggeunmo(size: 24))
                                 .frame(width: 156, height: 61)
                                 .pixelBorder(
-                                    backgroundColor: .secondary300,
-                                    borderColor: .secondary600,
-                                    outerBorderColor: .secondary800,
+                                    backgroundColor: .secondary700,
+                                    borderColor: .secondary700,
+                                    outerBorderColor: .secondary900,
                                     pixel: 4
                                 )
                         })
@@ -79,12 +80,12 @@ struct RatingView: View {
                             //
                         }, label: {
                             Text("다시하기")
-                                .foregroundStyle(.black)
+                                .foregroundStyle(.white)
                                 .font(.dunggeunmo(size: 24))
                                 .frame(width: 156, height: 61)
                                 .pixelBorder(
                                     backgroundColor: .primary700,
-                                    borderColor: .primary100,
+                                    borderColor: .primary700,
                                     outerBorderColor: .primary900,
                                     pixel: 4
                                 )
@@ -110,33 +111,37 @@ struct RatingDetailView: View {
     var body: some View {
         ZStack(alignment: .leading) {
             Rectangle()
-                .fill(player.rank == 1 ? Color("firstRate") : Color.white)
+                .fill(player.rank == 1 ? .primary100 : Color.white)
                 .pixelBorder(
-                    backgroundColor: player.rank == 1 ? Color("firstRate") : .white,
-                    borderColor: player.rank == 1 ? .primary700 : .secondary300,
-                    outerBorderColor: player.rank == 1 ? .primary900 : .secondary600,
+                    backgroundColor: player.rank == 1 ? .primary100 : .white,
+                    borderColor: player.rank == 1 ? .primary100 : .white,
+                    outerBorderColor: player.rank == 1 ? .primary700 : .secondary700,
                     pixel: 4
                 )
-                .frame(width: 299, height: 74)
+                .frame(height: 74)
 
-            HStack(spacing: 16) {
-                Text("\(player.rank)")
-                    .font(.dunggeunmo(size: 55))
-                    .foregroundStyle(player.rank == 1 ? Color("firstRateStroke") : Color("secondRate"))
-
-                Circle()
-                    .stroke(player.rank == 1 ? Color("firstRateStroke") : Color("secondRate"), lineWidth: 2)
-                    .frame(width: 46, height: 46)
-
-                Text(player.name)
-                    .font(.dunggeunmo(size: 18))
-                    .bold()
-
-                Text("\(player.score.formatted()) 점")
-                    .font(.dunggeunmo(size: 15))
-                    .bold()
-            }
-            .padding(.leading, 14)
+            rankRowView
         }
+    }
+    
+    private var rankRowView: some View {
+        HStack(spacing: 16) {
+            Text("\(player.rank)")
+                .font(.dunggeunmo(size: 55))
+                .foregroundStyle(player.rank == 1 ? .primary700 : .secondary600)
+
+            Text(player.name)
+                .font(.dunggeunmo(size: 22))
+                .bold()
+            
+            Spacer()
+                
+
+            Text("\(player.score.formatted()) 점")
+                .font(.dunggeunmo(size: 18))
+                .bold()
+                .padding(.trailing, 19)
+        }
+        .padding(.leading, 14)
     }
 }

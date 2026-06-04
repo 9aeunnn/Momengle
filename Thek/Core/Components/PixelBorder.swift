@@ -91,5 +91,5 @@ extension View {
         .font(.custom("DungGeunMo", size: 24))
         .padding(.vertical, 20)
         .frame(maxWidth: 300)
-        .pixelBorder(backgroundColor: .blue02, borderColor: .white, outerBorderColor: .yellow)
+        .pixelBorder(backgroundColor: .secondary300, borderColor: .white, outerBorderColor: .yellow)
 }

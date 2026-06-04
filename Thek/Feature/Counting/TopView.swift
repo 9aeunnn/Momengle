@@ -21,8 +21,8 @@ struct TopButton: View {
                     .foregroundColor(.black)
                     .offset(x: -16)
             }
-            .frame(width: 125, height: 59)
-            .pixelBorder(backgroundColor: .secondary700, borderColor: Color("lightBlue"), outerBorderColor: .secondary100,  pixel: 3)
+            .frame(width: 125, height: 48)
+            .pixelBorder(backgroundColor: .secondary100, borderColor: .secondary100, outerBorderColor: .secondary900,  pixel: 3)
             
             Spacer()
             
@@ -39,14 +39,18 @@ struct TopButton: View {
                     .foregroundColor(.black)
 //                    .offset(x: -16)
             }
-            .frame(width: 125, height: 59)
-            .pixelBorder(backgroundColor: .primary900, borderColor: .firstRateStroke, outerBorderColor: .primary100, pixel: 3)
+            .frame(width: 125, height: 48)
+            .pixelBorder(backgroundColor: .primary100, borderColor: .primary100, outerBorderColor: .primary900, pixel: 3)
         }
+        .padding(.top, 15)
         .padding(.horizontal, 12)
     }
 }
 
 
 #Preview {
-    TopButton()
+    ZStack {
+        
+        TopButton()
+    }
 }

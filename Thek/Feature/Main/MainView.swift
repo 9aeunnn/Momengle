@@ -55,7 +55,7 @@ struct MainView: View {
                                 .pixelBorder(
                                     backgroundColor: .primary900,
                                     borderColor: .primary100.opacity(0.7),
-                                    outerBorderColor: .black,
+                                    outerBorderColor: .gray800,
                                     pixel: 4
                                 )
                             
@@ -72,7 +72,7 @@ struct MainView: View {
                                 .pixelBorder(
                                     backgroundColor: .secondary700,
                                     borderColor: .secondary300.opacity(0.7),
-                                    outerBorderColor: .secondary900,
+                                    outerBorderColor: .gray800,
                                     pixel: 4
                                 )
                         }

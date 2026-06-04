@@ -18,33 +18,33 @@ extension PeerCardState {
     var backgroundColor: Color {
         switch self {
         case .host:
-            return .primary900
+            return .primary300
         case .ready:
             return .green200
         case .waiting, .empty:
-            return .secondary700
+            return .secondary300
         }
     }
 
     var borderColor: Color {
         switch self {
         case .host:
-            return .primary700
+            return .primary100
         case .ready:
             return .green100
         case .waiting, .empty:
-            return .secondary700
+            return .secondary100
         }
     }
 
     var outerBorderColor: Color {
         switch self {
         case .host:
-            return .primary900
+            return .primary700
         case .ready:
             return .green200
         case .waiting, .empty:
-            return .secondary900
+            return .secondary600
         }
     }
 

@@ -44,7 +44,7 @@ struct ActionButton: View {
     ActionButton(
         title: "방장 참여",
         titleColor: .black,
-        backgroundColor: .btnGreen,
-        borderColor: .btnLightGreen
+        backgroundColor: .green200,
+        borderColor: .green100
     )
 }

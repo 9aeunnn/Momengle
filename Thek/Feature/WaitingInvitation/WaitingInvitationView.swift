@@ -15,7 +15,7 @@ struct WaitingInvitationView: View {
 
     var body: some View {
         ZStack {
-            Color.backGround
+            Color.secondary300
                 .ignoresSafeArea()
             
             VStack(spacing: 0) {
@@ -59,7 +59,7 @@ extension WaitingInvitationView {
 //        .padding(.horizontal, 24)
         .frame(maxWidth: .infinity)
         .frame(height: 96)
-        .pixelBorder(backgroundColor: .secondary700, borderColor: .secondary600, outerBorderColor: .secondary900, pixel: 3)
+        .pixelBorder(backgroundColor: .secondary500, borderColor: .secondary300, outerBorderColor: .secondary900, pixel: 3)
     }
     
     private var radarView: some View {
