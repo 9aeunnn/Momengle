@@ -17,6 +17,7 @@
 		D113FD302FD0FD1300B0E66F /* ARPlayingView.swift in Sources */ = {isa = PBXBuildFile; fileRef = D113FD282FD0FD1300B0E66F /* ARPlayingView.swift */; };
 		D113FD322FD1031800B0E66F /* ToastModifier.swift in Sources */ = {isa = PBXBuildFile; fileRef = D113FD312FD1031800B0E66F /* ToastModifier.swift */; };
 		D113FD3F2FD1585400B0E66F /* EndView.swift in Sources */ = {isa = PBXBuildFile; fileRef = D113FD3E2FD1585400B0E66F /* EndView.swift */; };
+		D113FD412FD15FC700B0E66F /* GameTimerManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = D113FD402FD15FB600B0E66F /* GameTimerManager.swift */; };
 		EC3A3AF82FCC017300515F09 /* MainView.swift in Sources */ = {isa = PBXBuildFile; fileRef = EC3A3AF62FCC017300515F09 /* MainView.swift */; };
 		EC3A3AFC2FCC017300515F09 /* StartView.swift in Sources */ = {isa = PBXBuildFile; fileRef = EC3A3AF92FCC017300515F09 /* StartView.swift */; };
 		EC3A3AFD2FCC017300515F09 /* GameTopBarView.swift in Sources */ = {isa = PBXBuildFile; fileRef = EC3A3AFA2FCC017300515F09 /* GameTopBarView.swift */; };
@@ -72,6 +73,7 @@
 		D113FD2A2FD0FD1300B0E66F /* KoreanAlphabet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KoreanAlphabet.swift; sourceTree = "<group>"; };
 		D113FD312FD1031800B0E66F /* ToastModifier.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ToastModifier.swift; sourceTree = "<group>"; };
 		D113FD3E2FD1585400B0E66F /* EndView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EndView.swift; sourceTree = "<group>"; };
+		D113FD402FD15FB600B0E66F /* GameTimerManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GameTimerManager.swift; sourceTree = "<group>"; };
 		EC3A3AF62FCC017300515F09 /* MainView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MainView.swift; sourceTree = "<group>"; };
 		EC3A3AF92FCC017300515F09 /* StartView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StartView.swift; sourceTree = "<group>"; };
 		EC3A3AFA2FCC017300515F09 /* GameTopBarView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GameTopBarView.swift; sourceTree = "<group>"; };
@@ -216,6 +218,7 @@
 		EC6A9B1D2FC8529200DBE8B5 /* Manager */ = {
 			isa = PBXGroup;
 			children = (
+				D113FD402FD15FB600B0E66F /* GameTimerManager.swift */,
 				EC8BF97D2FC677C700346926 /* MultipeerConnectivityManager.swift */,
 				EC8B0B912FD06BBD007681EC /* RoomCaptureManager.swift */,
 			);
@@ -448,6 +451,7 @@
 				EC8B0BA72FD06C33007681EC /* HangulData.swift in Sources */,
 				EC8B0BA82FD06C33007681EC /* SyllableParser.swift in Sources */,
 				EC8B0BA92FD06C33007681EC /* WordBuilder.swift in Sources */,
+				D113FD412FD15FC700B0E66F /* GameTimerManager.swift in Sources */,
 				EC8B0BAA2FD06C33007681EC /* GameState.swift in Sources */,
 				EC8B0BAB2FD06C33007681EC /* JamoPiece.swift in Sources */,
 				EC8B0BAC2FD06C33007681EC /* JamoType.swift in Sources */,
