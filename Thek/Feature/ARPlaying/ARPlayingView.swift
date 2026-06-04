@@ -16,6 +16,8 @@ struct ARPlayingView: View {
     @State private var collectedAlphabets: [String] = []
     @State private var isStarted = false
     @State private var isToastPresented = false
+    
+    @State private var isEnded = false
 
     var body: some View {
         ZStack(alignment: .bottom) {
