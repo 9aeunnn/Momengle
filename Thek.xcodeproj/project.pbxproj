@@ -9,13 +9,14 @@
 /* Begin PBXBuildFile section */
 		8E80F1222FC6BC64002F4F65 /* Font.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8E80F1212FC6BC64002F4F65 /* Font.swift */; };
 		8E80F1252FC6BC76002F4F65 /* DungGeunMo.otf in Resources */ = {isa = PBXBuildFile; fileRef = 8E80F1232FC6BC76002F4F65 /* DungGeunMo.otf */; };
+		CCBBDE392FD10CFA00988641 /* AlphabetCard.swift in Sources */ = {isa = PBXBuildFile; fileRef = CCBBDE382FD10CFA00988641 /* AlphabetCard.swift */; };
+		CCBBDE3B2FD10D5B00988641 /* GameViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = CCBBDE3A2FD10D5400988641 /* GameViewModel.swift */; };
+		CCBBDE3D2FD1106900988641 /* ToastModifier.swift in Sources */ = {isa = PBXBuildFile; fileRef = CCBBDE3C2FD1106900988641 /* ToastModifier.swift */; };
 		CCEDD4912FCD132B00FDAED4 /* word_dictionary.json in Sources */ = {isa = PBXBuildFile; fileRef = CCEDD4902FCD132B00FDAED4 /* word_dictionary.json */; };
 		D113FD2C2FD0FD1300B0E66F /* KoreanAlphabet.swift in Sources */ = {isa = PBXBuildFile; fileRef = D113FD2A2FD0FD1300B0E66F /* KoreanAlphabet.swift */; };
 		D113FD2D2FD0FD1300B0E66F /* AlphabetCardDeck.swift in Sources */ = {isa = PBXBuildFile; fileRef = D113FD262FD0FD1300B0E66F /* AlphabetCardDeck.swift */; };
-		D113FD2E2FD0FD1300B0E66F /* AlphabetCard.swift in Sources */ = {isa = PBXBuildFile; fileRef = D113FD252FD0FD1300B0E66F /* AlphabetCard.swift */; };
 		D113FD2F2FD0FD1300B0E66F /* GettingCardEffectOverlay.swift in Sources */ = {isa = PBXBuildFile; fileRef = D113FD292FD0FD1300B0E66F /* GettingCardEffectOverlay.swift */; };
 		D113FD302FD0FD1300B0E66F /* ARPlayingView.swift in Sources */ = {isa = PBXBuildFile; fileRef = D113FD282FD0FD1300B0E66F /* ARPlayingView.swift */; };
-		D113FD322FD1031800B0E66F /* ToastModifier.swift in Sources */ = {isa = PBXBuildFile; fileRef = D113FD312FD1031800B0E66F /* ToastModifier.swift */; };
 		EC3892D22FC9B58C00BEA589 /* ARManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = EC3892D12FC9B58C00BEA589 /* ARManager.swift */; };
 		EC3A3AF82FCC017300515F09 /* MainView.swift in Sources */ = {isa = PBXBuildFile; fileRef = EC3A3AF62FCC017300515F09 /* MainView.swift */; };
 		EC3A3AFC2FCC017300515F09 /* StartView.swift in Sources */ = {isa = PBXBuildFile; fileRef = EC3A3AF92FCC017300515F09 /* StartView.swift */; };
@@ -46,11 +47,6 @@
 		EC8B0BAC2FD06C33007681EC /* JamoType.swift in Sources */ = {isa = PBXBuildFile; fileRef = EC8B0B9B2FD06C33007681EC /* JamoType.swift */; };
 		EC8B0BAD2FD06C33007681EC /* JudgeResult.swift in Sources */ = {isa = PBXBuildFile; fileRef = EC8B0B9C2FD06C33007681EC /* JudgeResult.swift */; };
 		EC8B0BAE2FD06C33007681EC /* ARPreviewPlaceholderView.swift in Sources */ = {isa = PBXBuildFile; fileRef = EC8B0B9E2FD06C33007681EC /* ARPreviewPlaceholderView.swift */; };
-		EC8B0BAF2FD06C33007681EC /* GameView.swift in Sources */ = {isa = PBXBuildFile; fileRef = EC8B0B9F2FD06C33007681EC /* GameView.swift */; };
-		EC8B0BB02FD06C33007681EC /* GameViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = EC8B0BA02FD06C33007681EC /* GameViewModel.swift */; };
-		EC8B0BB12FD06C33007681EC /* JamoPieceView.swift in Sources */ = {isa = PBXBuildFile; fileRef = EC8B0BA12FD06C33007681EC /* JamoPieceView.swift */; };
-		EC8B0BB22FD06C33007681EC /* ResultMessageView.swift in Sources */ = {isa = PBXBuildFile; fileRef = EC8B0BA22FD06C33007681EC /* ResultMessageView.swift */; };
-		EC8B0BB32FD06C33007681EC /* WordBoardView.swift in Sources */ = {isa = PBXBuildFile; fileRef = EC8B0BA32FD06C33007681EC /* WordBoardView.swift */; };
 		EC8BF97C2FC677BA00346926 /* PeerInvitationView.swift in Sources */ = {isa = PBXBuildFile; fileRef = EC8BF97B2FC677BA00346926 /* PeerInvitationView.swift */; };
 		EC8BF97E2FC677C700346926 /* MultipeerConnectivityManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = EC8BF97D2FC677C700346926 /* MultipeerConnectivityManager.swift */; };
 		EC8BF9822FC6874300346926 /* Logger.swift in Sources */ = {isa = PBXBuildFile; fileRef = EC8BF9812FC6874300346926 /* Logger.swift */; };
@@ -63,13 +59,14 @@
 		8E80F1212FC6BC64002F4F65 /* Font.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Font.swift; sourceTree = "<group>"; };
 		8E80F1232FC6BC76002F4F65 /* DungGeunMo.otf */ = {isa = PBXFileReference; lastKnownFileType = file; path = DungGeunMo.otf; sourceTree = "<group>"; };
 		8E80F1262FC6BCF4002F4F65 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		CCBBDE382FD10CFA00988641 /* AlphabetCard.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AlphabetCard.swift; sourceTree = "<group>"; };
+		CCBBDE3A2FD10D5400988641 /* GameViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GameViewModel.swift; sourceTree = "<group>"; };
+		CCBBDE3C2FD1106900988641 /* ToastModifier.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ToastModifier.swift; sourceTree = "<group>"; };
 		CCEDD4902FCD132B00FDAED4 /* word_dictionary.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = word_dictionary.json; sourceTree = "<group>"; };
-		D113FD252FD0FD1300B0E66F /* AlphabetCard.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AlphabetCard.swift; sourceTree = "<group>"; };
 		D113FD262FD0FD1300B0E66F /* AlphabetCardDeck.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AlphabetCardDeck.swift; sourceTree = "<group>"; };
 		D113FD282FD0FD1300B0E66F /* ARPlayingView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ARPlayingView.swift; sourceTree = "<group>"; };
 		D113FD292FD0FD1300B0E66F /* GettingCardEffectOverlay.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GettingCardEffectOverlay.swift; sourceTree = "<group>"; };
 		D113FD2A2FD0FD1300B0E66F /* KoreanAlphabet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KoreanAlphabet.swift; sourceTree = "<group>"; };
-		D113FD312FD1031800B0E66F /* ToastModifier.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ToastModifier.swift; sourceTree = "<group>"; };
 		EC3892D12FC9B58C00BEA589 /* ARManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ARManager.swift; sourceTree = "<group>"; };
 		EC3A3AF62FCC017300515F09 /* MainView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MainView.swift; sourceTree = "<group>"; };
 		EC3A3AF92FCC017300515F09 /* StartView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StartView.swift; sourceTree = "<group>"; };
@@ -100,11 +97,6 @@
 		EC8B0B9B2FD06C33007681EC /* JamoType.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = JamoType.swift; sourceTree = "<group>"; };
 		EC8B0B9C2FD06C33007681EC /* JudgeResult.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = JudgeResult.swift; sourceTree = "<group>"; };
 		EC8B0B9E2FD06C33007681EC /* ARPreviewPlaceholderView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ARPreviewPlaceholderView.swift; sourceTree = "<group>"; };
-		EC8B0B9F2FD06C33007681EC /* GameView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GameView.swift; sourceTree = "<group>"; };
-		EC8B0BA02FD06C33007681EC /* GameViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GameViewModel.swift; sourceTree = "<group>"; };
-		EC8B0BA12FD06C33007681EC /* JamoPieceView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = JamoPieceView.swift; sourceTree = "<group>"; };
-		EC8B0BA22FD06C33007681EC /* ResultMessageView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ResultMessageView.swift; sourceTree = "<group>"; };
-		EC8B0BA32FD06C33007681EC /* WordBoardView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WordBoardView.swift; sourceTree = "<group>"; };
 		EC8BF97B2FC677BA00346926 /* PeerInvitationView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PeerInvitationView.swift; sourceTree = "<group>"; };
 		EC8BF97D2FC677C700346926 /* MultipeerConnectivityManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MultipeerConnectivityManager.swift; sourceTree = "<group>"; };
 		EC8BF9812FC6874300346926 /* Logger.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Logger.swift; sourceTree = "<group>"; };
@@ -133,19 +125,9 @@
 			path = Fonts;
 			sourceTree = "<group>";
 		};
-		D113FD272FD0FD1300B0E66F /* Components */ = {
-			isa = PBXGroup;
-			children = (
-				D113FD252FD0FD1300B0E66F /* AlphabetCard.swift */,
-				D113FD262FD0FD1300B0E66F /* AlphabetCardDeck.swift */,
-			);
-			path = Components;
-			sourceTree = "<group>";
-		};
 		D113FD2B2FD0FD1300B0E66F /* ARPlaying */ = {
 			isa = PBXGroup;
 			children = (
-				D113FD272FD0FD1300B0E66F /* Components */,
 				D113FD282FD0FD1300B0E66F /* ARPlayingView.swift */,
 				D113FD292FD0FD1300B0E66F /* GettingCardEffectOverlay.swift */,
 				D113FD2A2FD0FD1300B0E66F /* KoreanAlphabet.swift */,
@@ -195,7 +177,7 @@
 			children = (
 				EC3BA0ED2FC91D04006CF943 /* PeerInvitationRequestAlert.swift */,
 				EC8B0B872FD06B5D007681EC /* RoomPlanUnsupportedAlert.swift */,
-				D113FD312FD1031800B0E66F /* ToastModifier.swift */,
+				CCBBDE3C2FD1106900988641 /* ToastModifier.swift */,
 			);
 			path = Modifier;
 			sourceTree = "<group>";
@@ -223,6 +205,8 @@
 			isa = PBXGroup;
 			children = (
 				EC6A9B382FC8772100DBE8B5 /* ActionButton.swift */,
+				D113FD262FD0FD1300B0E66F /* AlphabetCardDeck.swift */,
+				CCBBDE382FD10CFA00988641 /* AlphabetCard.swift */,
 			);
 			path = Components;
 			sourceTree = "<group>";
@@ -253,14 +237,10 @@
 		EC8B0BA42FD06C33007681EC /* JamoWordJudge */ = {
 			isa = PBXGroup;
 			children = (
+				CCBBDE3A2FD10D5400988641 /* GameViewModel.swift */,
 				EC8B0B982FD06C33007681EC /* HangulLogic */,
 				EC8B0B9D2FD06C33007681EC /* Models */,
 				EC8B0B9E2FD06C33007681EC /* ARPreviewPlaceholderView.swift */,
-				EC8B0B9F2FD06C33007681EC /* GameView.swift */,
-				EC8B0BA02FD06C33007681EC /* GameViewModel.swift */,
-				EC8B0BA12FD06C33007681EC /* JamoPieceView.swift */,
-				EC8B0BA22FD06C33007681EC /* ResultMessageView.swift */,
-				EC8B0BA32FD06C33007681EC /* WordBoardView.swift */,
 			);
 			path = JamoWordJudge;
 			sourceTree = "<group>";
@@ -442,7 +422,9 @@
 			files = (
 				EC8B0BA52FD06C33007681EC /* DictionaryChecker.swift in Sources */,
 				EC8B0BA62FD06C33007681EC /* HangulComposer.swift in Sources */,
+				CCBBDE392FD10CFA00988641 /* AlphabetCard.swift in Sources */,
 				EC8B0BA72FD06C33007681EC /* HangulData.swift in Sources */,
+				CCBBDE3D2FD1106900988641 /* ToastModifier.swift in Sources */,
 				EC8B0BA82FD06C33007681EC /* SyllableParser.swift in Sources */,
 				EC8B0BA92FD06C33007681EC /* WordBuilder.swift in Sources */,
 				EC8B0BAA2FD06C33007681EC /* GameState.swift in Sources */,
@@ -450,17 +432,11 @@
 				EC8B0BAC2FD06C33007681EC /* JamoType.swift in Sources */,
 				EC8B0BAD2FD06C33007681EC /* JudgeResult.swift in Sources */,
 				EC8B0BAE2FD06C33007681EC /* ARPreviewPlaceholderView.swift in Sources */,
-				EC8B0BAF2FD06C33007681EC /* GameView.swift in Sources */,
-				EC8B0BB02FD06C33007681EC /* GameViewModel.swift in Sources */,
-				EC8B0BB12FD06C33007681EC /* JamoPieceView.swift in Sources */,
-				EC8B0BB22FD06C33007681EC /* ResultMessageView.swift in Sources */,
-				EC8B0BB32FD06C33007681EC /* WordBoardView.swift in Sources */,
 				EC3A3AFC2FCC017300515F09 /* StartView.swift in Sources */,
 				EC8B0B922FD06BBD007681EC /* RoomCaptureManager.swift in Sources */,
 				EC3A3AFD2FCC017300515F09 /* TopView.swift in Sources */,
 				D113FD2C2FD0FD1300B0E66F /* KoreanAlphabet.swift in Sources */,
 				D113FD2D2FD0FD1300B0E66F /* AlphabetCardDeck.swift in Sources */,
-				D113FD2E2FD0FD1300B0E66F /* AlphabetCard.swift in Sources */,
 				D113FD2F2FD0FD1300B0E66F /* GettingCardEffectOverlay.swift in Sources */,
 				D113FD302FD0FD1300B0E66F /* ARPlayingView.swift in Sources */,
 				EC8BF9822FC6874300346926 /* Logger.swift in Sources */,
@@ -477,10 +453,10 @@
 				EC8B0B882FD06B5D007681EC /* RoomPlanUnsupportedAlert.swift in Sources */,
 				EC8B0B8C2FD06B8F007681EC /* RoomPlanViewModel.swift in Sources */,
 				ECFBAE662FBDC74E0091154C /* ThekApp.swift in Sources */,
+				CCBBDE3B2FD10D5B00988641 /* GameViewModel.swift in Sources */,
 				EC6A9B3A2FC8772100DBE8B5 /* ActionButton.swift in Sources */,
 				EC3BA0F12FC97FF7006CF943 /* PeerCardState.swift in Sources */,
 				EC3A3B052FCC017300515F09 /* RoomPlanView.swift in Sources */,
-				D113FD322FD1031800B0E66F /* ToastModifier.swift in Sources */,
 				EC8BF97C2FC677BA00346926 /* PeerInvitationView.swift in Sources */,
 				EC6A9B1F2FC852E100DBE8B5 /* PeerInvitationViewModel.swift in Sources */,
 				EC3BA0EE2FC91D04006CF943 /* PeerInvitationRequestAlert.swift in Sources */,
@@ -622,7 +598,7 @@
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
-				DEVELOPMENT_TEAM = FKWK2PL6YK;
+				DEVELOPMENT_TEAM = 88KQGUY6Q4;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = Thek/Info.plist;
@@ -633,7 +609,7 @@
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
 				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
 				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
-				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
@@ -658,7 +634,7 @@
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
-				DEVELOPMENT_TEAM = FKWK2PL6YK;
+				DEVELOPMENT_TEAM = 88KQGUY6Q4;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = Thek/Info.plist;
@@ -669,7 +645,7 @@
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
 				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
 				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
-				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
