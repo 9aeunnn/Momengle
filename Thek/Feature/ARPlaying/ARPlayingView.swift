@@ -99,6 +99,10 @@ struct ARPlayingView: View {
                         }
                     }
             }
+            
+            if timerManager.isTimesUp {
+                EndView()
+            }
         }
         .ignoresSafeArea()
         .toast(isPresented: $isToastPresented, message: "상자가 너무 멀어요")
