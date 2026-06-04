@@ -49,14 +49,6 @@ final class GameViewModel: ObservableObject {
         updateCurrentWordPreview()
     }
     
-    // 보드 초기화 함수
-//    func resetBoard() {
-//        availablePieces.append(contentsOf: boardPieces)
-//        boardPieces.removeAll()
-//        gameState.currentWord = ""
-//        gameState.resultMessage = ""
-//    }
-    
     // 제출하기 함수
     // 만들어진 단어가 2글자 이상인지 검사
     func submitWord() {

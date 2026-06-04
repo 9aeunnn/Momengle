@@ -11,7 +11,7 @@ import SwiftUI
 struct ThekApp: App {
     var body: some Scene {
         WindowGroup {
-            ARPreviewPlaceholderView(word: "")
+            MainView()
         }
     }
 }
