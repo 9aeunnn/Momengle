@@ -18,7 +18,6 @@
 		D113FD2D2FD0FD1300B0E66F /* AlphabetCardDeck.swift in Sources */ = {isa = PBXBuildFile; fileRef = D113FD262FD0FD1300B0E66F /* AlphabetCardDeck.swift */; };
 		D113FD2F2FD0FD1300B0E66F /* GettingCardEffectOverlay.swift in Sources */ = {isa = PBXBuildFile; fileRef = D113FD292FD0FD1300B0E66F /* GettingCardEffectOverlay.swift */; };
 		D113FD302FD0FD1300B0E66F /* ARPlayingView.swift in Sources */ = {isa = PBXBuildFile; fileRef = D113FD282FD0FD1300B0E66F /* ARPlayingView.swift */; };
-		EC3892D22FC9B58C00BEA589 /* ARManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = EC3892D12FC9B58C00BEA589 /* ARManager.swift */; };
 		EC3A3AF82FCC017300515F09 /* MainView.swift in Sources */ = {isa = PBXBuildFile; fileRef = EC3A3AF62FCC017300515F09 /* MainView.swift */; };
 		EC3A3AFC2FCC017300515F09 /* StartView.swift in Sources */ = {isa = PBXBuildFile; fileRef = EC3A3AF92FCC017300515F09 /* StartView.swift */; };
 		EC3A3AFD2FCC017300515F09 /* GameTopBarView.swift in Sources */ = {isa = PBXBuildFile; fileRef = EC3A3AFA2FCC017300515F09 /* GameTopBarView.swift */; };
@@ -69,7 +68,6 @@
 		D113FD282FD0FD1300B0E66F /* ARPlayingView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ARPlayingView.swift; sourceTree = "<group>"; };
 		D113FD292FD0FD1300B0E66F /* GettingCardEffectOverlay.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GettingCardEffectOverlay.swift; sourceTree = "<group>"; };
 		D113FD2A2FD0FD1300B0E66F /* KoreanAlphabet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KoreanAlphabet.swift; sourceTree = "<group>"; };
-		EC3892D12FC9B58C00BEA589 /* ARManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ARManager.swift; sourceTree = "<group>"; };
 		EC3A3AF62FCC017300515F09 /* MainView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MainView.swift; sourceTree = "<group>"; };
 		EC3A3AF92FCC017300515F09 /* StartView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StartView.swift; sourceTree = "<group>"; };
 		EC3A3AFA2FCC017300515F09 /* GameTopBarView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GameTopBarView.swift; sourceTree = "<group>"; };
@@ -602,7 +600,7 @@
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
-				DEVELOPMENT_TEAM = 4G3DPZ7QWW;
+				DEVELOPMENT_TEAM = 88KQGUY6Q4;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = Thek/Info.plist;
@@ -619,7 +617,7 @@
 					"@executable_path/Frameworks",
 				);
 				MARKETING_VERSION = 1.0;
-				PRODUCT_BUNDLE_IDENTIFIER = com.riolu.Thek;
+				PRODUCT_BUNDLE_IDENTIFIER = com.ganni.Thek;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				STRING_CATALOG_GENERATE_SYMBOLS = YES;
 				SWIFT_APPROACHABLE_CONCURRENCY = YES;
@@ -638,7 +636,7 @@
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
-				DEVELOPMENT_TEAM = 4G3DPZ7QWW;
+				DEVELOPMENT_TEAM = 88KQGUY6Q4;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = Thek/Info.plist;
@@ -655,7 +653,7 @@
 					"@executable_path/Frameworks",
 				);
 				MARKETING_VERSION = 1.0;
-				PRODUCT_BUNDLE_IDENTIFIER = com.riolu.Thek;
+				PRODUCT_BUNDLE_IDENTIFIER = com.ganni.Thek;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				STRING_CATALOG_GENERATE_SYMBOLS = YES;
 				SWIFT_APPROACHABLE_CONCURRENCY = YES;

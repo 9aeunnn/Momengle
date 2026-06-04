@@ -33,7 +33,7 @@ struct JamoPieceView: View {
         Text(piece.text)
             .font(.dunggeunmo(size: 25))
             .frame(width: 54, height: 54)
-            .background(Color.yellow02)
+            .background(Color.primary900)
             .foregroundColor(.black)
             .cornerRadius(12)
             .shadow(radius: 3)
@@ -93,7 +93,7 @@ struct ARPreviewPlaceholderView: View {
                 
                 ZStack {
                     RoundedRectangle(cornerRadius: 24)
-                        .fill(.blue01.opacity(0.85))
+                        .fill(.secondary900.opacity(0.85))
                         .stroke(.black, lineWidth: 1)
                         .frame(height: 230)
                         .padding()
