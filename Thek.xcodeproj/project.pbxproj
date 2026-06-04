@@ -12,6 +12,7 @@
 		CCBBDE392FD10CFA00988641 /* AlphabetCard.swift in Sources */ = {isa = PBXBuildFile; fileRef = CCBBDE382FD10CFA00988641 /* AlphabetCard.swift */; };
 		CCBBDE3B2FD10D5B00988641 /* GameViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = CCBBDE3A2FD10D5400988641 /* GameViewModel.swift */; };
 		CCBBDE3D2FD1106900988641 /* ToastModifier.swift in Sources */ = {isa = PBXBuildFile; fileRef = CCBBDE3C2FD1106900988641 /* ToastModifier.swift */; };
+		CCBBDE3E2FD152A300988641 /* word_dictionary.json in Resources */ = {isa = PBXBuildFile; fileRef = CCEDD4902FCD132B00FDAED4 /* word_dictionary.json */; };
 		CCEDD4912FCD132B00FDAED4 /* word_dictionary.json in Sources */ = {isa = PBXBuildFile; fileRef = CCEDD4902FCD132B00FDAED4 /* word_dictionary.json */; };
 		D113FD2C2FD0FD1300B0E66F /* KoreanAlphabet.swift in Sources */ = {isa = PBXBuildFile; fileRef = D113FD2A2FD0FD1300B0E66F /* KoreanAlphabet.swift */; };
 		D113FD2D2FD0FD1300B0E66F /* AlphabetCardDeck.swift in Sources */ = {isa = PBXBuildFile; fileRef = D113FD262FD0FD1300B0E66F /* AlphabetCardDeck.swift */; };
@@ -408,6 +409,7 @@
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				CCBBDE3E2FD152A300988641 /* word_dictionary.json in Resources */,
 				8E80F1252FC6BC76002F4F65 /* DungGeunMo.otf in Resources */,
 				ECFBAE652FBDC74E0091154C /* Assets.xcassets in Resources */,
 			);

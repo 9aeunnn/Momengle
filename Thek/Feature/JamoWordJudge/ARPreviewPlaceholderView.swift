@@ -60,7 +60,6 @@ struct ARCameraView: UIViewRepresentable {
 
         return arView
     }
-
     func updateUIView(_ uiView: ARView, context: Context) { }
 }
 
@@ -77,7 +76,6 @@ struct ARPreviewPlaceholderView: View {
         count: 5
     )
     
-
     var body: some View {
         ZStack {
             if let capturedImage = arViewModel.capturedImage {
