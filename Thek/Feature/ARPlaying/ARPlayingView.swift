@@ -66,7 +66,7 @@ struct ARPlayingView: View {
             )
             
             VStack {
-                TopButton()
+                GameTopBarView()
                 
                 Spacer()
                 

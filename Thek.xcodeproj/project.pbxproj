@@ -21,7 +21,7 @@
 		EC3892D22FC9B58C00BEA589 /* ARManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = EC3892D12FC9B58C00BEA589 /* ARManager.swift */; };
 		EC3A3AF82FCC017300515F09 /* MainView.swift in Sources */ = {isa = PBXBuildFile; fileRef = EC3A3AF62FCC017300515F09 /* MainView.swift */; };
 		EC3A3AFC2FCC017300515F09 /* StartView.swift in Sources */ = {isa = PBXBuildFile; fileRef = EC3A3AF92FCC017300515F09 /* StartView.swift */; };
-		EC3A3AFD2FCC017300515F09 /* TopView.swift in Sources */ = {isa = PBXBuildFile; fileRef = EC3A3AFA2FCC017300515F09 /* TopView.swift */; };
+		EC3A3AFD2FCC017300515F09 /* GameTopBarView.swift in Sources */ = {isa = PBXBuildFile; fileRef = EC3A3AFA2FCC017300515F09 /* GameTopBarView.swift */; };
 		EC3A3B012FCC017300515F09 /* RatingPlayer.swift in Sources */ = {isa = PBXBuildFile; fileRef = EC3A3AFE2FCC017300515F09 /* RatingPlayer.swift */; };
 		EC3A3B022FCC017300515F09 /* RatingView.swift in Sources */ = {isa = PBXBuildFile; fileRef = EC3A3AFF2FCC017300515F09 /* RatingView.swift */; };
 		EC3A3B052FCC017300515F09 /* RoomPlanView.swift in Sources */ = {isa = PBXBuildFile; fileRef = EC3A3B032FCC017300515F09 /* RoomPlanView.swift */; };
@@ -31,7 +31,9 @@
 		EC6A9B0F2FC7E1E700DBE8B5 /* WaitingInvitationView.swift in Sources */ = {isa = PBXBuildFile; fileRef = EC6A9B0E2FC7E1E700DBE8B5 /* WaitingInvitationView.swift */; };
 		EC6A9B1F2FC852E100DBE8B5 /* PeerInvitationViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = EC6A9B1E2FC852E100DBE8B5 /* PeerInvitationViewModel.swift */; };
 		EC6A9B3A2FC8772100DBE8B5 /* ActionButton.swift in Sources */ = {isa = PBXBuildFile; fileRef = EC6A9B382FC8772100DBE8B5 /* ActionButton.swift */; };
-		EC8B0B862FD06B03007681EC /* PlayerInfo.swift in Sources */ = {isa = PBXBuildFile; fileRef = EC8B0B852FD06B03007681EC /* PlayerInfo.swift */; };
+		EC876F722FD082E900CB74B6 /* PixelBorder.swift in Sources */ = {isa = PBXBuildFile; fileRef = EC876F712FD082E900CB74B6 /* PixelBorder.swift */; };
+		EC876F742FD0830100CB74B6 /* TypingLoadingText.swift in Sources */ = {isa = PBXBuildFile; fileRef = EC876F732FD0830100CB74B6 /* TypingLoadingText.swift */; };
+		EC8B0B862FD06B03007681EC /* PlayerRole.swift in Sources */ = {isa = PBXBuildFile; fileRef = EC8B0B852FD06B03007681EC /* PlayerRole.swift */; };
 		EC8B0B882FD06B5D007681EC /* RoomPlanUnsupportedAlert.swift in Sources */ = {isa = PBXBuildFile; fileRef = EC8B0B872FD06B5D007681EC /* RoomPlanUnsupportedAlert.swift */; };
 		EC8B0B8A2FD06B7E007681EC /* GameSessionMessage.swift in Sources */ = {isa = PBXBuildFile; fileRef = EC8B0B892FD06B7E007681EC /* GameSessionMessage.swift */; };
 		EC8B0B8C2FD06B8F007681EC /* RoomPlanViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = EC8B0B8B2FD06B8F007681EC /* RoomPlanViewModel.swift */; };
@@ -53,7 +55,6 @@
 		EC8BF9822FC6874300346926 /* Logger.swift in Sources */ = {isa = PBXBuildFile; fileRef = EC8BF9812FC6874300346926 /* Logger.swift */; };
 		ECFBAE652FBDC74E0091154C /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = ECFBAE622FBDC74E0091154C /* Assets.xcassets */; };
 		ECFBAE662FBDC74E0091154C /* ThekApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = ECFBAE5D2FBDC74E0091154C /* ThekApp.swift */; };
-		ECFBAE672FBDC74E0091154C /* MainARView.swift in Sources */ = {isa = PBXBuildFile; fileRef = ECFBAE602FBDC74E0091154C /* MainARView.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -71,7 +72,7 @@
 		EC3892D12FC9B58C00BEA589 /* ARManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ARManager.swift; sourceTree = "<group>"; };
 		EC3A3AF62FCC017300515F09 /* MainView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MainView.swift; sourceTree = "<group>"; };
 		EC3A3AF92FCC017300515F09 /* StartView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StartView.swift; sourceTree = "<group>"; };
-		EC3A3AFA2FCC017300515F09 /* TopView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TopView.swift; sourceTree = "<group>"; };
+		EC3A3AFA2FCC017300515F09 /* GameTopBarView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GameTopBarView.swift; sourceTree = "<group>"; };
 		EC3A3AFE2FCC017300515F09 /* RatingPlayer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RatingPlayer.swift; sourceTree = "<group>"; };
 		EC3A3AFF2FCC017300515F09 /* RatingView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RatingView.swift; sourceTree = "<group>"; };
 		EC3A3B032FCC017300515F09 /* RoomPlanView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RoomPlanView.swift; sourceTree = "<group>"; };
@@ -81,7 +82,9 @@
 		EC6A9B0E2FC7E1E700DBE8B5 /* WaitingInvitationView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WaitingInvitationView.swift; sourceTree = "<group>"; };
 		EC6A9B1E2FC852E100DBE8B5 /* PeerInvitationViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PeerInvitationViewModel.swift; sourceTree = "<group>"; };
 		EC6A9B382FC8772100DBE8B5 /* ActionButton.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ActionButton.swift; sourceTree = "<group>"; };
-		EC8B0B852FD06B03007681EC /* PlayerInfo.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PlayerInfo.swift; sourceTree = "<group>"; };
+		EC876F712FD082E900CB74B6 /* PixelBorder.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PixelBorder.swift; sourceTree = "<group>"; };
+		EC876F732FD0830100CB74B6 /* TypingLoadingText.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TypingLoadingText.swift; sourceTree = "<group>"; };
+		EC8B0B852FD06B03007681EC /* PlayerRole.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PlayerRole.swift; sourceTree = "<group>"; };
 		EC8B0B872FD06B5D007681EC /* RoomPlanUnsupportedAlert.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RoomPlanUnsupportedAlert.swift; sourceTree = "<group>"; };
 		EC8B0B892FD06B7E007681EC /* GameSessionMessage.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GameSessionMessage.swift; sourceTree = "<group>"; };
 		EC8B0B8B2FD06B8F007681EC /* RoomPlanViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RoomPlanViewModel.swift; sourceTree = "<group>"; };
@@ -103,7 +106,6 @@
 		EC8BF9812FC6874300346926 /* Logger.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Logger.swift; sourceTree = "<group>"; };
 		ECA8D6012FBC2F080037BA1B /* Thek.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Thek.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		ECFBAE5D2FBDC74E0091154C /* ThekApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ThekApp.swift; sourceTree = "<group>"; };
-		ECFBAE602FBDC74E0091154C /* MainARView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MainARView.swift; sourceTree = "<group>"; };
 		ECFBAE622FBDC74E0091154C /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
@@ -148,7 +150,7 @@
 			isa = PBXGroup;
 			children = (
 				EC3A3AF92FCC017300515F09 /* StartView.swift */,
-				EC3A3AFA2FCC017300515F09 /* TopView.swift */,
+				EC3A3AFA2FCC017300515F09 /* GameTopBarView.swift */,
 			);
 			path = Counting;
 			sourceTree = "<group>";
@@ -179,6 +181,7 @@
 				EC3BA0ED2FC91D04006CF943 /* PeerInvitationRequestAlert.swift */,
 				EC8B0B872FD06B5D007681EC /* RoomPlanUnsupportedAlert.swift */,
 				CCBBDE3C2FD1106900988641 /* ToastModifier.swift */,
+				EC876F712FD082E900CB74B6 /* PixelBorder.swift */,
 			);
 			path = Modifier;
 			sourceTree = "<group>";
@@ -195,7 +198,6 @@
 		EC6A9B1D2FC8529200DBE8B5 /* Manager */ = {
 			isa = PBXGroup;
 			children = (
-				EC3892D12FC9B58C00BEA589 /* ARManager.swift */,
 				EC8BF97D2FC677C700346926 /* MultipeerConnectivityManager.swift */,
 				EC8B0B912FD06BBD007681EC /* RoomCaptureManager.swift */,
 			);
@@ -208,6 +210,7 @@
 				EC6A9B382FC8772100DBE8B5 /* ActionButton.swift */,
 				D113FD262FD0FD1300B0E66F /* AlphabetCardDeck.swift */,
 				CCBBDE382FD10CFA00988641 /* AlphabetCard.swift */,
+				EC876F732FD0830100CB74B6 /* TypingLoadingText.swift */,
 			);
 			path = Components;
 			sourceTree = "<group>";
@@ -252,7 +255,7 @@
 				EC3BA0F02FC97FF7006CF943 /* PeerCardState.swift */,
 				EC8BF97B2FC677BA00346926 /* PeerInvitationView.swift */,
 				EC6A9B1E2FC852E100DBE8B5 /* PeerInvitationViewModel.swift */,
-				EC8B0B852FD06B03007681EC /* PlayerInfo.swift */,
+				EC8B0B852FD06B03007681EC /* PlayerRole.swift */,
 				EC8B0B892FD06B7E007681EC /* GameSessionMessage.swift */,
 			);
 			path = PeerInvitation;
@@ -313,7 +316,6 @@
 				EC8BF97A2FC6771000346926 /* PeerInvitation */,
 				EC3A3B042FCC017300515F09 /* RoomPlan */,
 				EC3A3AF72FCC017300515F09 /* Main */,
-				ECFBAE602FBDC74E0091154C /* MainARView.swift */,
 			);
 			path = Feature;
 			sourceTree = "<group>";
@@ -432,11 +434,13 @@
 				EC8B0BAA2FD06C33007681EC /* GameState.swift in Sources */,
 				EC8B0BAB2FD06C33007681EC /* JamoPiece.swift in Sources */,
 				EC8B0BAC2FD06C33007681EC /* JamoType.swift in Sources */,
+				EC876F742FD0830100CB74B6 /* TypingLoadingText.swift in Sources */,
 				EC8B0BAD2FD06C33007681EC /* JudgeResult.swift in Sources */,
 				EC8B0BAE2FD06C33007681EC /* ARPreviewPlaceholderView.swift in Sources */,
 				EC3A3AFC2FCC017300515F09 /* StartView.swift in Sources */,
 				EC8B0B922FD06BBD007681EC /* RoomCaptureManager.swift in Sources */,
-				EC3A3AFD2FCC017300515F09 /* TopView.swift in Sources */,
+				EC3A3AFD2FCC017300515F09 /* GameTopBarView.swift in Sources */,
+				EC876F722FD082E900CB74B6 /* PixelBorder.swift in Sources */,
 				D113FD2C2FD0FD1300B0E66F /* KoreanAlphabet.swift in Sources */,
 				D113FD2D2FD0FD1300B0E66F /* AlphabetCardDeck.swift in Sources */,
 				D113FD2F2FD0FD1300B0E66F /* GettingCardEffectOverlay.swift in Sources */,
@@ -445,7 +449,6 @@
 				EC3A3B012FCC017300515F09 /* RatingPlayer.swift in Sources */,
 				EC3A3B022FCC017300515F09 /* RatingView.swift in Sources */,
 				EC6A9B0F2FC7E1E700DBE8B5 /* WaitingInvitationView.swift in Sources */,
-				EC3892D22FC9B58C00BEA589 /* ARManager.swift in Sources */,
 				EC8B0B8E2FD06B9E007681EC /* RoomPlanModel.swift in Sources */,
 				EC8B0B902FD06BAD007681EC /* CapturedRoomState.swift in Sources */,
 				EC3BA0F02FC92E55006CF943 /* WaitingInvitationViewModel.swift in Sources */,
@@ -462,9 +465,8 @@
 				EC8BF97C2FC677BA00346926 /* PeerInvitationView.swift in Sources */,
 				EC6A9B1F2FC852E100DBE8B5 /* PeerInvitationViewModel.swift in Sources */,
 				EC3BA0EE2FC91D04006CF943 /* PeerInvitationRequestAlert.swift in Sources */,
-				EC8B0B862FD06B03007681EC /* PlayerInfo.swift in Sources */,
+				EC8B0B862FD06B03007681EC /* PlayerRole.swift in Sources */,
 				EC8BF97E2FC677C700346926 /* MultipeerConnectivityManager.swift in Sources */,
-				ECFBAE672FBDC74E0091154C /* MainARView.swift in Sources */,
 				8E80F1222FC6BC64002F4F65 /* Font.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -600,11 +602,11 @@
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
-				DEVELOPMENT_TEAM = 88KQGUY6Q4;
+				DEVELOPMENT_TEAM = 4G3DPZ7QWW;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = Thek/Info.plist;
-				INFOPLIST_KEY_NSCameraUsageDescription = "3D 오브젝트를 배치하기 위해 카메라 접근이 필요합니다.";
+				INFOPLIST_KEY_NSCameraUsageDescription = "공간 스캔과 게임 진행을 위해 카메라 권한이 필요합니다.";
 				INFOPLIST_KEY_NSLocalNetworkUsageDescription = "주변 기기와 게임 초대를 주고받기 위해 로컬 네트워크를 사용합니다.";
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
@@ -617,7 +619,7 @@
 					"@executable_path/Frameworks",
 				);
 				MARKETING_VERSION = 1.0;
-				PRODUCT_BUNDLE_IDENTIFIER = com.ganni.Thek;
+				PRODUCT_BUNDLE_IDENTIFIER = com.riolu.Thek;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				STRING_CATALOG_GENERATE_SYMBOLS = YES;
 				SWIFT_APPROACHABLE_CONCURRENCY = YES;
@@ -636,11 +638,11 @@
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
-				DEVELOPMENT_TEAM = 88KQGUY6Q4;
+				DEVELOPMENT_TEAM = 4G3DPZ7QWW;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = Thek/Info.plist;
-				INFOPLIST_KEY_NSCameraUsageDescription = "3D 오브젝트를 배치하기 위해 카메라 접근이 필요합니다.";
+				INFOPLIST_KEY_NSCameraUsageDescription = "공간 스캔과 게임 진행을 위해 카메라 권한이 필요합니다.";
 				INFOPLIST_KEY_NSLocalNetworkUsageDescription = "주변 기기와 게임 초대를 주고받기 위해 로컬 네트워크를 사용합니다.";
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
@@ -653,7 +655,7 @@
 					"@executable_path/Frameworks",
 				);
 				MARKETING_VERSION = 1.0;
-				PRODUCT_BUNDLE_IDENTIFIER = com.ganni.Thek;
+				PRODUCT_BUNDLE_IDENTIFIER = com.riolu.Thek;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				STRING_CATALOG_GENERATE_SYMBOLS = YES;
 				SWIFT_APPROACHABLE_CONCURRENCY = YES;
