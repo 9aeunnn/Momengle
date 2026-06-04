@@ -16,10 +16,12 @@ struct PeerInvitationView: View {
     ]
     
     let role: PlayerRole
+    let roomPlanModel: RoomPlanModel?
 
-    init(role: PlayerRole) {
+    init(role: PlayerRole, roomPlanModel: RoomPlanModel? = nil) {
         self.role = role
-        
+        self.roomPlanModel = roomPlanModel
+
         // FIXME: - 더 고민 필요
         /// role을 이용해 PeerInvitationViewModel을 생성하고, 그 객체를 SwiftUI의 @StateObject가 관리하도록 설정하는 코드
         _peerInvitationViewModel = StateObject(
@@ -55,6 +57,12 @@ struct PeerInvitationView: View {
         }
         .onDisappear {
             peerInvitationViewModel.stopBrowsing()
+        }
+        .navigationDestination(isPresented: Binding(
+            get: { peerInvitationViewModel.isGameStarted },
+            set: { _ in }
+        )) {
+            ARPlayingView(role: role, roomPlanModel: roomPlanModel)
         }
     }
 }

@@ -99,3 +99,4 @@ xcuserdata
 
 .DS_Store
 *.xcconfig
+*.xcuserstate

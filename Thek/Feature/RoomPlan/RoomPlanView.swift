@@ -46,7 +46,7 @@ struct RoomPlanView: View {
             roomPlanViewModel.stopSession()
         }
         .navigationDestination(isPresented: $isMoveToPeerInvitation) {
-            PeerInvitationView(role: .host)
+            PeerInvitationView(role: .host, roomPlanModel: roomPlanViewModel.roomPlanModel)
         }
         .alert("안내", isPresented: $roomPlanViewModel.isErrorAlertPresented) {
             Button("확인", role: .cancel) {
