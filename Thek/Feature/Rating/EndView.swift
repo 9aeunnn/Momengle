@@ -8,6 +8,7 @@
 import SwiftUI
 
 struct EndView: View {
+    @Binding var moveToRatingView: Bool
     @State private var scale: CGFloat = 0
     @State private var opacity: Double = 0.3
     
@@ -34,11 +35,17 @@ struct EndView: View {
                 opacity = 1
                 scale = 1
             }
+            DispatchQueue.main.asyncAfter(deadline: .now() + 3) {
+                withAnimation {
+                    moveToRatingView = true
+                }
+            }
         }
         
     }
 }
 
 #Preview {
-    EndView()
+    @Previewable @State var moveToRatingViewPreview: Bool = true
+    EndView(moveToRatingView: $moveToRatingViewPreview)
 }

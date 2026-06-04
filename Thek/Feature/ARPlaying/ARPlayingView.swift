@@ -18,7 +18,7 @@ struct ARPlayingView: View {
     @State private var isToastPresented = false
     
     @State private var timerManager = GameTimerManager()
-    @State private var isEnded = false
+    @State private var moveToRatingView = false
 
     var body: some View {
         ZStack(alignment: .bottom) {
@@ -101,7 +101,12 @@ struct ARPlayingView: View {
             }
             
             if timerManager.isTimesUp {
-                EndView()
+                EndView(moveToRatingView: $moveToRatingView)
+            }
+            
+            if moveToRatingView {
+                // MARK: RatingView로 이동
+                RatingView()
             }
         }
         .ignoresSafeArea()
