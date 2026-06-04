@@ -9,6 +9,7 @@ import SwiftUI
 
 struct PeerInvitationView: View {
     @StateObject private var peerInvitationViewModel: PeerInvitationViewModel
+    @State private var isMoveToARPlaying = false
 
     private let columns = [
         GridItem(.flexible()),
@@ -260,6 +261,7 @@ extension PeerInvitationView {
     private var hostButton: some View {
         Button {
             peerInvitationViewModel.toggleGameStarted()
+            isMoveToARPlaying = true
         } label: {
             ActionButton(
                 title: "게임 시작",
@@ -270,6 +272,9 @@ extension PeerInvitationView {
                 borderColor: .white
             )
             .pixelBorder(borderColor: .red100, outerBorderColor: .red200, pixel: 3)
+        }
+        .navigationDestination(isPresented: $isMoveToARPlaying) {
+            ARPlayingView()
         }
     }
 
