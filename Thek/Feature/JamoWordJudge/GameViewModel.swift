@@ -10,20 +10,6 @@ import Combine
 
 // TODO: - 획득한 자음,모음 데이터로 수정 예정
 final class GameViewModel: ObservableObject {
-//    @Published var availablePieces: [JamoPiece] = [
-//        JamoPiece(text: "ㅌ"),
-//        JamoPiece(text: "ㅓ"),
-//        JamoPiece(text: "ㅁ"),
-//        JamoPiece(text: "ㅂ"),
-//        JamoPiece(text: "ㅡ"),
-//        JamoPiece(text: "ㄹ"),
-//        JamoPiece(text: "ㄹ"),
-//        JamoPiece(text: "ㅓ")
-//    ]
-//    
-//    @Published var boardPieces: [JamoPiece] = []
-//    @Published var gameState = GameState()
-    
     var alphabetCardManager = AlphabetCardManager()
     
     private let dictionaryChecker = WordJsonRepository()
