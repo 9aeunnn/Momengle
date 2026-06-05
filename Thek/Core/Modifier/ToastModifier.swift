@@ -8,17 +8,15 @@
 import SwiftUI
 
 struct ToastModifier: ViewModifier {
-    @Binding var isPresented: Bool
-    let message: String
+    @Binding var message: String?
     let duration: Double = 2.0
     
     func body(content: Content) -> some View {
         ZStack {
             content
             
-            if isPresented {
+            if let message {
                 VStack {
-                    
                     Text(message)
                         .font(.system(size: 17, weight: .medium))
                         .foregroundStyle(.black)
@@ -34,8 +32,8 @@ struct ToastModifier: ViewModifier {
                 .zIndex(1)
                 .onAppear {
                     DispatchQueue.main.asyncAfter(deadline: .now() + self.duration) {
-                        withAnimation(.easeInOut(duration: 0.3)){
-                            self.isPresented.toggle()
+                        withAnimation(.easeInOut(duration: 0.3)) {
+                            self.message = nil
                         }
                     }
                 }
@@ -45,7 +43,7 @@ struct ToastModifier: ViewModifier {
 }
 
 extension View {
-    func toast(isPresented: Binding<Bool>, message: String) -> some View {
-        self.modifier(ToastModifier(isPresented: isPresented, message: message))
+    func toast(message: Binding<String?>) -> some View {
+        self.modifier(ToastModifier(message: message))
     }
 }
