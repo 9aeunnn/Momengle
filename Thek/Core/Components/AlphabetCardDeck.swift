@@ -6,22 +6,23 @@
 //
 
 import SwiftUI
+import Observation
 
 struct AlphabetCardDeck: View {
-    @StateObject private var viewModel = GameViewModel()
-    
+    @Bindable var alphabetCardManager: AlphabetCardManager
+
     private let columns = Array(
         repeating: GridItem(.flexible(), spacing: 12),
         count: 5
     )
-    
+
     var body: some View {
         VStack(alignment: .leading) {
             ScrollView {
                 LazyVGrid(columns: columns, spacing: 12) {
-                    ForEach(viewModel.alphabetCardManager.availablePieces) { piece in
+                    ForEach(alphabetCardManager.availablePieces) { piece in
                         Button {
-                            viewModel.addPieceToBoard(piece)
+                            movePieceToBoard(piece)
                         } label: {
                             AlphabetCard(piece: piece)
                         }
@@ -30,12 +31,25 @@ struct AlphabetCardDeck: View {
                 .padding()
             }
             .frame(height: 230)
-            .pixelBorder(backgroundColor: .primary100.opacity(0.85), borderColor: .primary300, outerBorderColor: .primary800)
+            .pixelBorder(
+                backgroundColor: .primary100.opacity(0.85),
+                borderColor: .primary300,
+                outerBorderColor: .primary800
+            )
             .padding()
+        }
+    }
+
+    private func movePieceToBoard(_ piece: JamoPiece) {
+        alphabetCardManager.boardPieces.append(piece)
+
+        if let index = alphabetCardManager.availablePieces.firstIndex(of: piece) {
+            alphabetCardManager.availablePieces.remove(at: index)
         }
     }
 }
 
 #Preview {
-    AlphabetCardDeck()
+    var alphabetCardManager: AlphabetCardManager = .init()
+    AlphabetCardDeck(alphabetCardManager: alphabetCardManager)
 }
