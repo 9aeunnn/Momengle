@@ -20,6 +20,8 @@ struct ARPlayingView: View {
     @State private var collectedAlphabets: [String] = []
     @State private var isStarted = false
     @State private var isToastPresented = false
+    @State private var timerManager = GameTimerManager()
+    @State private var moveToRatingView = false
 
     // [6.4 Riolu] ARView에 직접 접근하기 위한 Coordinator
     @State private var arCoordinator: ARCoordinator?
@@ -52,7 +54,7 @@ struct ARPlayingView: View {
             .ignoresSafeArea()
 
             VStack {
-                GameTopBarView()
+                GameTopBarView(timerManager: timerManager)
 
                 Spacer()
 
@@ -64,6 +66,10 @@ struct ARPlayingView: View {
 
             if !isStarted {
                 StartView(isStarted: $isStarted)
+                    .onDisappear {
+                        // MARK: Timer 시작
+                        timerManager.startTimer()
+                    }
             }
 
             if showOverlay {
@@ -76,6 +82,16 @@ struct ARPlayingView: View {
                         }
                     }
             }
+            
+            if timerManager.isTimesUp {
+                EndView(moveToRatingView: $moveToRatingView)
+            }
+            
+            if moveToRatingView {
+                RatingView()
+            }
+            
+            
         }
         .ignoresSafeArea()
         .toast(isPresented: $isToastPresented, message: "상자가 너무 멀어요")
