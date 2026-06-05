@@ -16,6 +16,9 @@ struct ARPlayingView: View {
     @State private var collectedAlphabets: [String] = []
     @State private var isStarted = false
     @State private var isToastPresented = false
+    
+    @State private var timerManager = GameTimerManager()
+    @State private var moveToRatingView = false
 
     var body: some View {
         ZStack(alignment: .bottom) {
@@ -41,6 +44,8 @@ struct ARPlayingView: View {
                 SpatialTapGesture()
                     .targetedToAnyEntity()
                     .onEnded { value in
+                        guard isStarted && !timerManager.isTimesUp else { return }
+                        
                         let tappedEntity = value.entity
                         if let modelEntity = tappedEntity as? ModelEntity {
                             if let boxData = modelEntity.components[BoxComponent.self] {
@@ -66,7 +71,7 @@ struct ARPlayingView: View {
             )
             
             VStack {
-                GameTopBarView()
+                GameTopBarView(timerManager: timerManager)
                 
                 Spacer()
                 
@@ -78,6 +83,10 @@ struct ARPlayingView: View {
             
             if !isStarted {
                 StartView(isStarted: $isStarted)
+                    .onDisappear {
+                        // MARK: 타이머 시작
+                        timerManager.startTimer()
+                    }
             }
             
             if showOverlay {
@@ -89,6 +98,15 @@ struct ARPlayingView: View {
                             }
                         }
                     }
+            }
+            
+            if timerManager.isTimesUp {
+                EndView(moveToRatingView: $moveToRatingView)
+            }
+            
+            if moveToRatingView {
+                // MARK: RatingView로 이동
+                RatingView()
             }
         }
         .ignoresSafeArea()

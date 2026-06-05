@@ -27,7 +27,7 @@ struct RatingView: View {
                             backgroundColor: .white,
                             borderColor: .secondary600,
                             outerBorderColor: .secondary800,
-                            pixel: 2
+                            pixel: 4
                         )
                         .frame(height: 450)
 
@@ -120,7 +120,7 @@ struct RatingDetailView: View {
                 .pixelBorder(
                     backgroundColor: player.rank == 1 ? .primary100 : .white,
                     borderColor: player.rank == 1 ? .primary100 : .white,
-                    outerBorderColor: player.rank == 1 ? .primary700 : .secondary700,
+                    outerBorderColor: player.rank == 1 ? .primary700 : .secondary300,
                     pixel: 4
                 )
                 .frame(height: 74)
@@ -133,7 +133,7 @@ struct RatingDetailView: View {
         HStack(spacing: 16) {
             Text("\(player.rank)")
                 .font(.dunggeunmo(size: 55))
-                .foregroundStyle(player.rank == 1 ? .primary700 : .secondary600)
+                .foregroundStyle(player.rank == 1 ? .primary900 : .secondary900)
 
             Text(player.name)
                 .font(.dunggeunmo(size: 22))
