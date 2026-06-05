@@ -2,7 +2,7 @@
 //  GameViewModel.swift
 //  Thek
 //
-//  Created by 김가은 on 6/1/26.
+//  Created by 김가은 on 6/4/26.
 //
 
 import Foundation
@@ -49,14 +49,6 @@ final class GameViewModel: ObservableObject {
         updateCurrentWordPreview()
     }
     
-    // 보드 초기화 함수
-    func resetBoard() {
-        availablePieces.append(contentsOf: boardPieces)
-        boardPieces.removeAll()
-        gameState.currentWord = ""
-        gameState.resultMessage = ""
-    }
-    
     // 제출하기 함수
     // 만들어진 단어가 2글자 이상인지 검사
     func submitWord() {
@@ -64,21 +56,30 @@ final class GameViewModel: ObservableObject {
         
         guard let word = WordBuilder.buildWord(from: jamos) else {
             gameState.resultMessage = "글자가 완성되지 않았어요."
+            gameState.showResultMessage = true
             return
         }
         
         guard word.count >= 2 else {
             gameState.resultMessage = "두 글자 이상만 제출할 수 있어요."
+            gameState.showResultMessage = true
             return
         }
         gameState.currentWord = word
         
         if dictionaryChecker.contains(word) {
-            gameState.score += word.count * 10
-            gameState.resultMessage = "정답! \(word) +\(word.count * 10)점"
+            let earned = word.count * 10
+
+            gameState.earnedScore = earned
+            gameState.score += earned
+
+            gameState.resultMessage = "정답! \(word) +\(earned)점"
+            gameState.showResultMessage = true
+
             boardPieces.removeAll()
         } else {
-            gameState.resultMessage = "오답: \(word)는 사전에 없어요."
+            gameState.resultMessage = "땡! \(word)는 사전에 없어요."
+            gameState.showResultMessage = true
         }
     }
     

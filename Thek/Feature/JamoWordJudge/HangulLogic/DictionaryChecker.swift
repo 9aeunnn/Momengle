@@ -9,11 +9,11 @@ import Foundation
 
 struct DictionaryChecker {
     private var words: Set<String> = []
-
+    
     init(words: [String]) {
         self.words = Set(words)
     }
-
+    
     func contains(_ word: String) -> Bool {
         words.contains(word)
     }
@@ -48,5 +48,4 @@ class WordJsonRepository {
     func contains(_ word: String) -> Bool {
         words.contains(word)
     }
-    
 }

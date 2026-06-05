@@ -8,6 +8,8 @@
 import SwiftUI
 
 struct RatingView: View {
+    @Environment(\.dismiss) private var dismiss
+
     var body: some View {
         ZStack {
             Color.secondary100
@@ -62,6 +64,10 @@ struct RatingView: View {
                     HStack(spacing: 30) {
 
                         Button(action: {
+                            NotificationCenter.default.post(
+                                name: AppNotification.moveToMainView,
+                                object: nil
+                            )
                         }, label: {
                             Text("나가기")
                                 .foregroundStyle(.white)
@@ -76,6 +82,7 @@ struct RatingView: View {
                         })
 
                         Button(action: {
+                            dismiss()
                         }, label: {
                             Text("다시하기")
                                 .foregroundStyle(.white)
