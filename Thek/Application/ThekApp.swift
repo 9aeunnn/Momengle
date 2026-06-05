@@ -7,11 +7,22 @@
 
 import SwiftUI
 
+// FIXME: - 고민 필요
+enum AppNotification {
+    static let moveToMainView = Notification.Name("moveToMainView")
+}
+
 @main
 struct ThekApp: App {
+    @State private var rootID = UUID()
+
     var body: some Scene {
         WindowGroup {
             MainView()
+                .id(rootID)
+                .onReceive(NotificationCenter.default.publisher(for: AppNotification.moveToMainView)) { _ in
+                    rootID = UUID()
+                }
         }
     }
 }

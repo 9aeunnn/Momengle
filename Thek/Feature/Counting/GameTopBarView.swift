@@ -8,6 +8,8 @@
 import SwiftUI
 
 struct GameTopBarView: View {
+    var timerManager: GameTimerManager
+    
     var body: some View {
         HStack {
             HStack(spacing: 25) {
@@ -15,7 +17,7 @@ struct GameTopBarView: View {
                     .foregroundStyle(.white)
                     .frame(width: 36, height: 36)
                 
-                Text("01:26")
+                Text(timerManager.formatTime())
                     .font(.dunggeunmo(size: 24))
                     .bold()
                     .foregroundColor(.black)
@@ -49,6 +51,6 @@ struct GameTopBarView: View {
 
 #Preview {
     ZStack {
-        GameTopBarView()
+        GameTopBarView(timerManager: GameTimerManager())
     }
 }

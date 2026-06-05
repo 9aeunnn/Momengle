@@ -8,7 +8,10 @@
 import Foundation
 
 struct GameState {
-    var score: Int = 0
-    var currentWord: String = ""
-    var resultMessage: String = ""
+        var currentWord: String = ""
+        var score: Int = 0          // 누적 점수
+        var earnedScore: Int = 0    // 방금 얻은 점수
+        
+        var resultMessage: String = ""
+        var showResultMessage: Bool = false
 }

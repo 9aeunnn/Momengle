@@ -47,7 +47,7 @@ struct MainView: View {
                                 isShowingRoomPlanUnsupportedAlert = true
                             }
                         } label: {
-                            Text("병장 참여")
+                            Text("방장 참여")
                                 .font(.custom("DungGeunMo", size: 24))
                                 .foregroundStyle(.black)
                                 .frame(maxWidth: .infinity)
