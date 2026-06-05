@@ -7,8 +7,12 @@
 
 import SwiftUI
 import RealityKit
+import ARKit
+import Combine
 
 // MARK: Main AR View
+
+// MARK: [6.4 Riolu] 작업추가
 struct ARPlayingView: View {
     @State private var cameraAnchor: AnchorEntity?
     @State private var showOverlay = false
@@ -16,79 +20,52 @@ struct ARPlayingView: View {
     @State private var collectedAlphabets: [String] = []
     @State private var isStarted = false
     @State private var isToastPresented = false
-    
-    @State private var timerManager = GameTimerManager()
-    @State private var moveToRatingView = false
+
+    // [6.4 Riolu] ARView에 직접 접근하기 위한 Coordinator
+    @State private var arCoordinator: ARCoordinator?
+
+    let role: PlayerRole
+    let roomPlanModel: RoomPlanModel?
+
+    private let multipeerManager = MultipeerConnectivityManager.shared
 
     var body: some View {
         ZStack(alignment: .bottom) {
-            RealityView { content in
-                content.camera = .spatialTracking
-                
-                let camAnchor = AnchorEntity(.camera)
-                content.add(camAnchor)
-                cameraAnchor = camAnchor
-                
-                for i in 0..<50 {
-                    let size: Float = 0.1
-                    let position: SIMD3<Float> = [Float.random(in: -4.5...4.5), Float.random(in: 0.05...2.0), Float.random(in: -4.5...4.5)]
-                    let color: UIColor = i < 25 ? .blue : .red
-                    let alphabet: String = i < 25 ? KoreanConsonant.randomConsonant() : KoreanVowel.randomVowel()
-                    
-                    let box = BoxComponent(name: "box\(i)", size: size, position: position, color: color, alphabet: alphabet).makeBoxEntity()
-                    
-                    content.add(box)
+            // [6.4 Riolu] RealityView 대신 ARContainerView 사용
+            // - ARSession에 직접 접근해야 WorldMap을 추출/주입할 수 있기 때문
+            ARContainerView(
+                role: role,
+                roomPlanModel: roomPlanModel,
+                cameraAnchor: $cameraAnchor,
+                onBoxTapped: { alphabet in
+                    currentAlphabet = alphabet
+                    collectedAlphabets.append(alphabet)
+                    withAnimation { showOverlay = true }
+                },
+                onTooFar: {
+                    isToastPresented.toggle()
+                },
+                onCoordinatorReady: { coordinator in
+                    arCoordinator = coordinator
                 }
-            }
-            .gesture(
-                SpatialTapGesture()
-                    .targetedToAnyEntity()
-                    .onEnded { value in
-                        guard isStarted && !timerManager.isTimesUp else { return }
-                        
-                        let tappedEntity = value.entity
-                        if let modelEntity = tappedEntity as? ModelEntity {
-                            if let boxData = modelEntity.components[BoxComponent.self] {
-                                // 거리 체크
-                                let cameraWorldPosition = cameraAnchor?.position(relativeTo: nil) ?? .zero
-                                let entityWorldPosition = modelEntity.position(relativeTo: nil)
-                                let distance = simd_distance(cameraWorldPosition, entityWorldPosition)
-                                
-                                if distance < 0.5 {
-                                    currentAlphabet = boxData.alphabet
-                                    modelEntity.removeFromParent()
-                                    collectedAlphabets.append(currentAlphabet)
-                                    
-                                    withAnimation {
-                                        showOverlay = true
-                                    }
-                                } else {
-                                    isToastPresented.toggle()
-                                }
-                            }
-                        }
-                    }
             )
-            
+            .ignoresSafeArea()
+
             VStack {
-                GameTopBarView(timerManager: timerManager)
-                
+                GameTopBarView()
+
                 Spacer()
-                
+
                 AlphabetCardDeck(collectedAlphabets: $collectedAlphabets)
-                    
+
             }
             .padding(.top, 70)
             .padding(.bottom, 35)
-            
+
             if !isStarted {
                 StartView(isStarted: $isStarted)
-                    .onDisappear {
-                        // MARK: 타이머 시작
-                        timerManager.startTimer()
-                    }
             }
-            
+
             if showOverlay {
                 GettingCardEffectOverlay(alphabet: currentAlphabet)
                     .onAppear {
@@ -99,48 +76,307 @@ struct ARPlayingView: View {
                         }
                     }
             }
-            
-            if timerManager.isTimesUp {
-                EndView(moveToRatingView: $moveToRatingView)
-            }
-            
-            if moveToRatingView {
-                // MARK: RatingView로 이동
-                RatingView()
-            }
         }
         .ignoresSafeArea()
         .toast(isPresented: $isToastPresented, message: "상자가 너무 멀어요")
+
+        // [6.4 Riolu] Multipeer로 받은 메시지 감지
+        .onReceive(multipeerManager.$receivedMessage.compactMap { $0 }) { message in
+            handleReceivedMessage(message)
+        }
     }
-    
+
+    // [6.4 Riolu] 수신 메시지 처리
+    private func handleReceivedMessage(_ message: GameSessionMessage) {
+        switch message.type {
+
+        // Guest가 WorldMap을 받으면 → ARSession을 WorldMap 기반으로 재시작
+        case .worldMap:
+            guard role == .guest,
+                  let mapData = message.worldMapData else { return }
+            arCoordinator?.restartSession(with: mapData)
+
+        // Guest가 박스 위치를 받으면 → 받은 위치에 박스 배치
+        case .boxPosition:
+            guard role == .guest,
+                  let positions = message.boxPositions else { return }
+            arCoordinator?.placeBoxes(from: positions)
+
+        default:
+            break
+        }
+    }
 }
 
+// MARK: - ARContainerView (UIViewRepresentable)
+// [6.4 Riolu] ARView를 SwiftUI에서 사용하기 위한 래퍼
+// RealityView는 ARSession에 직접 접근이 불가능하므로 UIViewRepresentable 사용
+
+struct ARContainerView: UIViewRepresentable {
+    let role: PlayerRole
+    let roomPlanModel: RoomPlanModel?
+    @Binding var cameraAnchor: AnchorEntity?
+    let onBoxTapped: (String) -> Void
+    let onTooFar: () -> Void
+    let onCoordinatorReady: (ARCoordinator) -> Void
+
+    func makeCoordinator() -> ARCoordinator {
+        ARCoordinator(
+            role: role,
+            roomPlanModel: roomPlanModel,
+            onBoxTapped: onBoxTapped,
+            onTooFar: onTooFar
+        )
+    }
+
+    func makeUIView(context: Context) -> ARView {
+        let arView = ARView(frame: .zero)
+        context.coordinator.setup(arView: arView)
+
+        // Coordinator 준비 완료 콜백
+        DispatchQueue.main.async {
+            onCoordinatorReady(context.coordinator)
+        }
+
+        return arView
+    }
+
+    func updateUIView(_ uiView: ARView, context: Context) {}
+}
+
+// MARK: - ARCoordinator
+// [6.4 Riolu] ARSession 관리 + WorldMap 공유 + 박스 배치 담당
+
+final class ARCoordinator: NSObject {
+    private var arView: ARView?
+    private let role: PlayerRole
+    private let roomPlanModel: RoomPlanModel?
+    private let onBoxTapped: (String) -> Void
+    private let onTooFar: () -> Void
+    private let multipeerManager = MultipeerConnectivityManager.shared
+
+    // [6.4 Riolu] Guest용: relocalization 완료 전에 박스 위치가 먼저 도착했을 때 임시 저장
+    private var pendingBoxPositions: [BoxPositionData]?
+    // [6.4 Riolu] relocalization 완료 여부
+    private var isRelocalized = false
+
+    init(role: PlayerRole, roomPlanModel: RoomPlanModel?, onBoxTapped: @escaping (String) -> Void, onTooFar: @escaping () -> Void) {
+        self.role = role
+        self.roomPlanModel = roomPlanModel
+        self.onBoxTapped = onBoxTapped
+        self.onTooFar = onTooFar
+    }
+
+    func setup(arView: ARView) {
+        self.arView = arView
+
+        // [6.4 Riolu] ARSession 설정
+        let config = ARWorldTrackingConfiguration()
+        config.planeDetection = [.horizontal]
+        arView.session.run(config)
+        arView.session.delegate = self
+
+        // 탭 제스처 추가
+        let tap = UITapGestureRecognizer(target: self, action: #selector(handleTap(_:)))
+        arView.addGestureRecognizer(tap)
+
+        // [6.4 Riolu] Host라면 ARSession이 충분히 초기화된 후 WorldMap 추출 및 박스 배치
+        if role == .host {
+            DispatchQueue.main.asyncAfter(deadline: .now() + 3.0) { [weak self] in
+                self?.extractAndShareWorldMap()
+            }
+        }
+    }
+
+    // [6.4 Riolu] Host: ARWorldMap 추출 → Multipeer로 전송 → 박스 위치 생성 및 전송
+    private func extractAndShareWorldMap() {
+        arView?.session.getCurrentWorldMap { [weak self] worldMap, error in
+            guard let self, let worldMap else {
+                Log.debug("WorldMap 추출 실패: \(error?.localizedDescription ?? "unknown")")
+                return
+            }
+
+            do {
+                // WorldMap을 Data로 직렬화
+                let mapData = try NSKeyedArchiver.archivedData(
+                    withRootObject: worldMap,
+                    requiringSecureCoding: true
+                )
+
+                // Guest들에게 WorldMap 전송
+                self.multipeerManager.sendWorldMap(mapData)
+
+                // 박스 위치 50개 생성
+                let positions = self.generateBoxPositions()
+
+                // Guest들에게 박스 위치 전송
+                self.multipeerManager.sendBoxPositions(positions)
+
+                // Host 본인도 박스 배치
+                DispatchQueue.main.async {
+                    self.placeBoxes(from: positions)
+                }
+            } catch {
+                Log.debug("WorldMap 직렬화 실패: \(error.localizedDescription)")
+            }
+        }
+    }
+
+    // [6.4 Riolu] Guest: 받은 WorldMap으로 ARSession 재시작
+    // → 같은 공간 특징점 기준으로 원점이 Host와 통일됨
+    func restartSession(with mapData: Data) {
+        do {
+            guard let worldMap = try NSKeyedUnarchiver.unarchivedObject(
+                ofClass: ARWorldMap.self,
+                from: mapData
+            ) else { return }
+
+            let config = ARWorldTrackingConfiguration()
+            config.planeDetection = [.horizontal]
+            // 받은 WorldMap을 초기 맵으로 설정
+            config.initialWorldMap = worldMap
+
+            arView?.session.run(config, options: [.resetTracking, .removeExistingAnchors])
+            Log.debug("WorldMap 기반 ARSession 재시작")
+        } catch {
+            Log.debug("WorldMap 역직렬화 실패: \(error.localizedDescription)")
+        }
+    }
+
+    // [6.4 Riolu] 박스 50개 랜덤 위치 + 알파벳 + 색상 생성
+    // Host가 모든 정보를 생성해서 Guest에게 공유하므로 양쪽이 동일한 박스를 가짐
+    // roomPlanModel이 있으면 스캔된 방 크기 안에서만 생성, 없으면 기본값 사용
+    private func generateBoxPositions() -> [BoxPositionData] {
+        let halfWidth = (roomPlanModel?.width ?? 9.0) / 2.0
+        let halfDepth = (roomPlanModel?.depth ?? 9.0) / 2.0
+
+        return (0..<50).map { i in
+            let isBlue = i < 25
+            let alphabet = isBlue ? KoreanConsonant.randomConsonant() : KoreanVowel.randomVowel()
+            return BoxPositionData(
+                id: i,
+                x: Float.random(in: -halfWidth...halfWidth),
+                y: Float.random(in: 0.3...1.8),
+                z: Float.random(in: -halfDepth...halfDepth),
+                alphabet: alphabet,
+                isBlue: isBlue
+            )
+        }
+    }
+
+    // [6.4 Riolu] 받은 위치 데이터로 ARView에 박스 배치
+    // 알파벳, 색상 모두 BoxPositionData에서 가져오므로 Host와 Guest가 동일
+    func placeBoxes(from positions: [BoxPositionData]) {
+        // [6.4 Riolu] Guest는 relocalization 완료 전에 박스를 배치하면 위치가 틀어짐
+        // → 완료 전이면 저장해두고, 완료되면 그때 배치
+        if role == .guest && !isRelocalized {
+            pendingBoxPositions = positions
+            Log.debug("Relocalization 대기 중 - 박스 위치 임시 저장")
+            return
+        }
+
+        guard let arView else { return }
+
+        for pos in positions {
+            let size: Float = 0.1
+            let position = SIMD3<Float>(pos.x, pos.y, pos.z)
+            let color: UIColor = pos.isBlue ? .blue : .red
+
+            let box = BoxComponent(
+                name: "box\(pos.id)",
+                size: size,
+                position: position,
+                color: color,
+                alphabet: pos.alphabet
+            ).makeBoxEntity()
+
+            let anchor = AnchorEntity(world: position)
+            anchor.addChild(box)
+            arView.scene.addAnchor(anchor)
+        }
+    }
+
+    // [6.4 Riolu] 탭 제스처 처리 - 박스를 탭했을 때 거리 체크 후 수집
+    @objc private func handleTap(_ gesture: UITapGestureRecognizer) {
+        guard let arView else { return }
+
+        let location = gesture.location(in: arView)
+        guard let entity = arView.entity(at: location) as? ModelEntity,
+              let boxData = entity.components[BoxComponent.self] else { return }
+
+        // 카메라와 박스 사이의 거리 체크
+        guard let cameraTransform = arView.session.currentFrame?.camera.transform else { return }
+        let cameraPosition = SIMD3<Float>(
+            cameraTransform.columns.3.x,
+            cameraTransform.columns.3.y,
+            cameraTransform.columns.3.z
+        )
+        let entityPosition = entity.position(relativeTo: nil)
+        let distance = simd_distance(cameraPosition, entityPosition)
+
+        if distance < 0.5 {
+            entity.removeFromParent()
+            onBoxTapped(boxData.alphabet)
+        } else {
+            onTooFar()
+        }
+    }
+}
+
+// MARK: - ARSessionDelegate
+extension ARCoordinator: ARSessionDelegate {
+    func session(_ session: ARSession, didUpdate frame: ARFrame) {}
+
+    // [6.4 Riolu] 트래킹 상태 변화 감지
+    // Guest가 WorldMap 기반으로 ARSession 재시작하면 .limited(.relocalizing) 상태가 됨
+    // → 공간 인식 완료되면 .normal 상태로 바뀜 → 그때 박스 배치
+    func session(_ session: ARSession, cameraDidChangeTrackingState camera: ARCamera) {
+        Log.debug("AR 트래킹 상태: \(camera.trackingState)")
+
+        guard role == .guest else { return }
+
+        if case .normal = camera.trackingState {
+            guard !isRelocalized else { return }
+            isRelocalized = true
+            Log.debug("Relocalization 완료 - 박스 배치 시작")
+
+            // 저장해둔 박스 위치가 있으면 지금 배치
+            if let positions = pendingBoxPositions {
+                DispatchQueue.main.async { [weak self] in
+                    self?.placeBoxes(from: positions)
+                    self?.pendingBoxPositions = nil
+                }
+            }
+        }
+    }
+}
+
+// MARK: - BoxComponent
 struct BoxComponent: Component {
     let name: String
     let size: Float
     let position: SIMD3<Float>
     let color: UIColor
     let alphabet: String
-    
+
     func makeBoxEntity() -> ModelEntity {
         let mesh = MeshResource.generateBox(size: size, cornerRadius: 0.008)
         let material = SimpleMaterial(color: color, isMetallic: false)
         let entity = ModelEntity(mesh: mesh, materials: [material])
         entity.name = name
         entity.position = position
-        
+
         // 터치 인식을 위한 충돌체 설정
         entity.generateCollisionShapes(recursive: false)
         // 터치 입력 수신이 가능하도록 설정
         entity.components.set(InputTargetComponent())
         // 생성된 3D 엔티티의 컴포넌트에 현재 구조체 데이터(self) 저장
         entity.components[BoxComponent.self] = self
-        
+
         return entity
     }
-    
 }
 
-#Preview {
-    ARPlayingView()
-}
+//#Preview {
+//    ARPlayingView(role: .host, roomPlanModel: RoomPlanModel)
+//}

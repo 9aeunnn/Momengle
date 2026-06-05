@@ -239,6 +239,12 @@ final class PeerInvitationViewModel: ObservableObject {
         case .roomStateChanged:
             guard let roomPlayers = message.roomPlayers else { return }
             self.roomPlayers = roomPlayers
+
+        case .boxPosition:
+            break
+
+        case .worldMap:
+            break
         }
     }
 

@@ -140,6 +140,26 @@ final class MultipeerConnectivityManager: NSObject, ObservableObject {
         send(message)
     }
 
+    // ARWorldMap 데이터 보내기
+    func sendWorldMap(_ mapData: Data) {
+        let message = GameSessionMessage(
+            type: .worldMap,
+            displayName: myPeerID.displayName,
+            worldMapData: mapData
+        )
+        send(message)
+    }
+
+    // 박스 위치 목록 보내기
+    func sendBoxPositions(_ positions: [BoxPositionData]) {
+        let message = GameSessionMessage(
+            type: .boxPosition,
+            displayName: myPeerID.displayName,
+            boxPositions: positions
+        )
+        send(message)
+    }
+
     // 세션 내의 네트워크 전송을 담당하는 함수
     private func send(_ message: GameSessionMessage) {
          guard !session.connectedPeers.isEmpty else { return }
