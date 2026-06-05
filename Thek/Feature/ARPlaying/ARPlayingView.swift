@@ -58,7 +58,7 @@ struct ARPlayingView: View {
 
                 Spacer()
 
-                AlphabetCardDeck(collectedAlphabets: $collectedAlphabets)
+                AlphabetCardDeck()
 
             }
             .padding(.top, 70)

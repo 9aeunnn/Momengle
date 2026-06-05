@@ -94,15 +94,14 @@ struct ARPreviewPlaceholderView: View {
                 ZStack {
                     RoundedRectangle(cornerRadius: 24)
                         .fill(.secondary900.opacity(0.85))
-                        .stroke(.black, lineWidth: 1)
                         .frame(height: 230)
-                        .padding()
+                        .pixelBorder(backgroundColor: .secondary100.opacity(0.85), borderColor: .secondary300, outerBorderColor: .secondary800)
                     
                     VStack(spacing: 12) {
                         Text(
-                            viewModel.gameState.currentWord.isEmpty
+                            viewModel.alphabetCardManager.gameState.currentWord.isEmpty
                             ? "단어 조각을 사용해 글자를 만들어보세요"
-                            : viewModel.gameState.currentWord
+                            : viewModel.alphabetCardManager.gameState.currentWord
                         )
                         .font(.dunggeunmo(size: 30))
                         .foregroundStyle(.black)
@@ -141,38 +140,17 @@ struct ARPreviewPlaceholderView: View {
                 }
                 
 // MARK: - 카드덱
-                VStack(alignment: .leading) {
-                    ScrollView {
-                        LazyVGrid(columns: columns, spacing: 12) {
-                            ForEach(viewModel.availablePieces) { piece in
-                                Button {
-                                    viewModel.addPieceToBoard(piece)
-                                } label: {
-                                    JamoPieceView(piece: piece)
-                                }
-                            }
-                        }
-                        .padding()
-                    }
-                    .frame(height: 230)
-                    .background(
-                        RoundedRectangle(cornerRadius: 24)
-                            .fill(.primary900.opacity(0.85))
-                            .stroke(.black, lineWidth: 1)
-                    )
-                    .padding()
-                    .offset(x: 0, y: 10)
-                }
+                AlphabetCardDeck()
             }
-            if viewModel.gameState.showResultMessage {
-                Text(viewModel.gameState.resultMessage)
+            if viewModel.alphabetCardManager.gameState.showResultMessage {
+                Text(viewModel.alphabetCardManager.gameState.resultMessage)
                     .foregroundStyle(.white)
                     .clipShape(RoundedRectangle(cornerRadius: 12))
                     .padding(.vertical, 50)
                     //문구 2초만 보이도록
                     .onAppear {
                         DispatchQueue.main.asyncAfter(deadline: .now() + 2) {
-                            viewModel.gameState.showResultMessage = false
+                            viewModel.alphabetCardManager.gameState.showResultMessage = false
                         }
                     }
             }
