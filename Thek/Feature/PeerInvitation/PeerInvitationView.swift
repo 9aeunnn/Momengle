@@ -282,7 +282,7 @@ extension PeerInvitationView {
             .pixelBorder(borderColor: .red100, outerBorderColor: .red200, pixel: 3)
         }
         .navigationDestination(isPresented: $isMoveToARPlaying) {
-            ARPlayingView()
+            ARPlayingView(role: role, roomPlanModel: roomPlanModel)
         }
     }
 
