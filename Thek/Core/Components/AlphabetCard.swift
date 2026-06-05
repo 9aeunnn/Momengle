@@ -36,7 +36,7 @@ struct AlphabetCard: View {
             .frame(height: 230)
             .background(
                 RoundedRectangle(cornerRadius: 24)
-                    .fill(.yellow01.opacity(0.85))
+                    .fill(.primary900.opacity(0.85))
                     .stroke(.black, lineWidth: 1)
             )
             .padding()
