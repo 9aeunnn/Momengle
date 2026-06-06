@@ -19,7 +19,7 @@ struct ARPlayingView: View {
     @State private var currentAlphabet: String = ""
     @State private var collectedAlphabets: [String] = []
     @State private var isStarted = false
-    @State private var isToastPresented = false
+    @State private var toastMessage: String?
     @State private var timerManager = GameTimerManager()
     @State private var moveToRatingView = false
 
@@ -45,7 +45,7 @@ struct ARPlayingView: View {
                     withAnimation { showOverlay = true }
                 },
                 onTooFar: {
-                    isToastPresented.toggle()
+                    toastMessage = "상자가 너무 멀어요"
                 },
                 onCoordinatorReady: { coordinator in
                     arCoordinator = coordinator
@@ -94,7 +94,7 @@ struct ARPlayingView: View {
             
         }
         .ignoresSafeArea()
-        .toast(isPresented: $isToastPresented, message: "상자가 너무 멀어요")
+        .toast(message: $toastMessage)
 
         // [6.4 Riolu] Multipeer로 받은 메시지 감지
         .onReceive(multipeerManager.$receivedMessage.compactMap { $0 }) { message in

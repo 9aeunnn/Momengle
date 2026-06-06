@@ -36,8 +36,6 @@ struct PeerInvitationView: View {
                 .ignoresSafeArea()
             
             VStack(spacing: 0) {
-                toastMessageView
-                
                 peerCardListView
                     .padding(.horizontal, 20)
                     .padding(.top, 54)
@@ -59,22 +57,12 @@ struct PeerInvitationView: View {
         .onDisappear {
             peerInvitationViewModel.stopBrowsing()
         }
+        .toast(message: $peerInvitationViewModel.toastMessage)
         .navigationDestination(isPresented: Binding(
             get: { peerInvitationViewModel.isGameStarted },
             set: { _ in }
         )) {
             ARPlayingView(role: role, roomPlanModel: roomPlanModel)
-        }
-    }
-}
-
-extension PeerInvitationView {
-    @ViewBuilder
-    private var toastMessageView: some View {
-        if let message = peerInvitationViewModel.toastMessage {
-            Text(message)
-                .font(.dunggeunmo(size: 18))
-                .foregroundStyle(.black)
         }
     }
 }
