@@ -48,7 +48,7 @@ struct PeerInvitationView: View {
                 
                 bottomButton
                     .padding(.horizontal, 42)
-                    .padding(.bottom, 56)
+                    .padding(.bottom, 16)
             }
         }
         .onAppear {
@@ -262,12 +262,14 @@ extension PeerInvitationView {
             ActionButton(
                 title: "게임 시작",
                 titleColor: .white,
-                backgroundColor: peerInvitationViewModel.areAllGuestsReady
-                ? .gray500
-                    : .red200,
+                backgroundColor: peerInvitationViewModel.areAllGuestsReady ? .gray500 : .red200,
                 borderColor: .white
             )
-            .pixelBorder(borderColor: .red100, outerBorderColor: .red200, pixel: 3)
+            .pixelBorder(
+                borderColor: .red100,
+                outerBorderColor: .red200,
+                pixel: 3
+            )
         }
         .navigationDestination(isPresented: $isMoveToARPlaying) {
             ARPlayingView(role: role, roomPlanModel: roomPlanModel)
@@ -281,12 +283,12 @@ extension PeerInvitationView {
             ActionButton(
                 title: peerInvitationViewModel.isReady ? "준비 완료" : "준비 하기",
                 titleColor: .white,
-                backgroundColor: peerInvitationViewModel.isReady ? .secondary700 : .red200,
+                backgroundColor: peerInvitationViewModel.isReady ? .gray500 : .red200,
                 borderColor: .white
             )
             .pixelBorder(
-                borderColor: peerInvitationViewModel.isReady ? .secondary300 : .red100,
-                outerBorderColor: peerInvitationViewModel.isReady ? .secondary900 : .red200,
+                borderColor: peerInvitationViewModel.isReady ? .gray400 : .red100,
+                outerBorderColor: peerInvitationViewModel.isReady ? .gray600 : .red200,
                 pixel: 3
             )
         }
