@@ -18,14 +18,19 @@ struct ToastModifier: ViewModifier {
             if let message {
                 VStack {
                     Text(message)
-                        .font(.system(size: 17, weight: .medium))
+                        .font(.dunggeunmo(size: 17))
                         .foregroundStyle(.black)
                         .padding(.horizontal, 16)
                         .padding(.vertical, 12)
-                        .background(.white.opacity(0.7))
                         .cornerRadius(10)
-                        .transition(.move(edge: .bottom).combined(with: .opacity))
-                    
+                        .transition(.move(edge: .top).combined(with: .opacity))
+                        .pixelBorder(
+                            backgroundColor: .primary100,
+                            borderColor: .primary100,
+                            outerBorderColor: .primary900,
+                            pixel: 3
+                        )
+
                     Spacer()
                 }
                 .padding(.top, 70)
