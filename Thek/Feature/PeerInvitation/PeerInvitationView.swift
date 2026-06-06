@@ -37,9 +37,12 @@ struct PeerInvitationView: View {
                     .ignoresSafeArea()
                 
                 VStack(spacing: 0) {
-                    peerCardListView
-                        .padding(.horizontal, 20)
-                        .padding(.top, 15)
+                    peerCardListView(
+                        cardWidth: geometryReader.size.width * (146.0 / 402.0),
+                        cardHeight: geometryReader.size.width * (146.0 / 402.0) * (175.0 / 146.0)
+                    )
+                    .padding(.horizontal, 20)
+                    .padding(.top, 15)
                     
                     Spacer()
                     
@@ -73,26 +76,39 @@ struct PeerInvitationView: View {
 
 extension PeerInvitationView {
     @ViewBuilder
-    private var peerCardListView: some View {
+    private func peerCardListView(
+        cardWidth: CGFloat,
+        cardHeight: CGFloat
+    ) -> some View {
         LazyVGrid(columns: columns, spacing: 20) {
-            roomPeerCards
+            roomPeerCards(
+                cardWidth: cardWidth,
+                cardHeight: cardHeight
+            )
         }
     }
     
     @ViewBuilder
-    private var roomPeerCards: some View {
+    private func roomPeerCards(
+        cardWidth: CGFloat,
+        cardHeight: CGFloat
+    ) -> some View {
         ForEach(0..<4, id: \.self) { index in
             if index < peerInvitationViewModel.roomPlayers.count {
                 let player = peerInvitationViewModel.roomPlayers[index]
 
                 peerCardView(
                     name: player.name,
-                    state: player.state
+                    state: player.state,
+                    width: cardWidth,
+                    height: cardHeight
                 )
             } else {
                 peerCardView(
                     name: "",
-                    state: .empty
+                    state: .empty,
+                    width: cardWidth,
+                    height: cardHeight
                 )
             }
         }
@@ -100,7 +116,9 @@ extension PeerInvitationView {
 
     private func peerCardView(
         name: String,
-        state: PeerCardState
+        state: PeerCardState,
+        width: CGFloat,
+        height: CGFloat
     ) -> some View {
         ZStack(alignment: .top) {
             VStack(alignment: .center, spacing: 0) {
@@ -125,7 +143,7 @@ extension PeerInvitationView {
                         .foregroundStyle(.black)
                 }
             }
-            .frame(width: 146, height: 175)
+            .frame(width: width, height: height)
             .pixelBorder(
                 backgroundColor: state.backgroundColor,
                 borderColor: state.borderColor,
