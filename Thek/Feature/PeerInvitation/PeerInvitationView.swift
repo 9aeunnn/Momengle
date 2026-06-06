@@ -31,24 +31,28 @@ struct PeerInvitationView: View {
     }
 
     var body: some View {
-        ZStack {
-            Color.secondary100
-                .ignoresSafeArea()
-            
-            VStack(spacing: 0) {
-                peerCardListView
-                    .padding(.horizontal, 20)
-                    .padding(.top, 54)
-                    .padding(.bottom, 24)
+        GeometryReader { geometryReader in
+            ZStack {
+                Color.secondary100
+                    .ignoresSafeArea()
                 
-                peerListView
-                    .padding(.horizontal, 34)
-                
-                Spacer()
-                
-                bottomButton
-                    .padding(.horizontal, 42)
-                    .padding(.bottom, 16)
+                VStack(spacing: 0) {
+                    peerCardListView
+                        .padding(.horizontal, 20)
+                        .padding(.top, 15)
+                    
+                    Spacer()
+                    
+                    peerListView
+                        .padding(.horizontal, 35)
+                        .frame(height: geometryReader.size.height * (203.0 / 724.0))
+                    
+                    Spacer()
+                    
+                    bottomButton
+                        .padding(.horizontal, 35)
+                        .padding(.bottom, 16)
+                }
             }
         }
         .onAppear {
@@ -154,19 +158,24 @@ extension PeerInvitationView {
 extension PeerInvitationView {
     private var peerListView: some View {
         ZStack(alignment: .top) {
-            
             Rectangle()
                 .foregroundStyle(.clear)
-                .pixelBorder(backgroundColor: .white, borderColor: .secondary500, outerBorderColor: .secondary700, pixel: 3)
-            
-            ScrollView {
-                if peerInvitationViewModel.peerItems.isEmpty {
-                    Text("주변 친구를 찾고 있어요..")
-                        .font(.dunggeunmo(size: 18))
-                        .foregroundStyle(.gray)
-                        .frame(maxWidth: .infinity)
-                        .frame(height: 180)
-                } else {
+                .pixelBorder(
+                    backgroundColor: .white,
+                    borderColor: .secondary500,
+                    outerBorderColor: .secondary700,
+                    pixel: 3
+                )
+                .padding(.top, 16)
+
+            if peerInvitationViewModel.peerItems.isEmpty {
+                Text("주변 친구를 찾고 있어요..")
+                    .font(.dunggeunmo(size: 18))
+                    .foregroundStyle(.gray)
+                    .frame(maxWidth: .infinity, maxHeight: .infinity)
+                    .padding(.top, 16)
+            } else {
+                ScrollView {
                     VStack(spacing: 0) {
                         ForEach(
                             Array(peerInvitationViewModel.peerItems.enumerated()),
@@ -178,22 +187,17 @@ extension PeerInvitationView {
                             ) {
                                 peerInvitationViewModel.invitePeer(peer)
                             }
-                            .padding(.horizontal, 20)
+                            .padding(.horizontal, 16)
 
                             if index != peerInvitationViewModel.peerItems.count - 1 {
-                                Divider()
-                                    .overlay(
-                                        Rectangle()
-                                            .stroke(style: StrokeStyle(lineWidth: 1, dash: [3]))
-                                            .foregroundStyle(.secondary600)
-                                    )
-                                    .padding(.horizontal, 8)
+                                dashedDivider
                             }
                         }
                     }
+                    .padding(.top, 10)
                 }
+                .padding(.top, 16)
             }
-            .frame(maxWidth: .infinity, maxHeight: .infinity)
 
             Text("친구 초대")
                 .font(.dunggeunmo(size: 18))
@@ -206,9 +210,19 @@ extension PeerInvitationView {
                     outerBorderColor: .secondary900,
                     pixel: 3
                 )
-                .offset(y: -16)
         }
-        .frame(height: 180)
+    }
+    
+    private var dashedDivider: some View {
+        Rectangle()
+            .frame(height: 1)
+            .foregroundStyle(.clear)
+            .overlay {
+                Rectangle()
+                    .stroke(style: StrokeStyle(lineWidth: 1, dash: [3]))
+                    .foregroundStyle(.secondary600)
+            }
+            .padding(.horizontal, 8)
     }
     
     private struct PeerRowView: View {
