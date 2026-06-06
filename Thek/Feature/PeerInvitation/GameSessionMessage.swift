@@ -14,6 +14,7 @@ struct GameSessionMessage: Codable {
     let roomPlayers: [RoomPlayerItem]?
     let boxPositions: [BoxPositionData]?
     let worldMapData: Data?
+    let removedBoxName: String?
     
     init(
         type: GameSessionMessageType,
@@ -21,7 +22,8 @@ struct GameSessionMessage: Codable {
         isReady: Bool? = nil,
         roomPlayers: [RoomPlayerItem]? = nil,
         boxPositions: [BoxPositionData]? = nil,
-        worldMapData: Data? = nil
+        worldMapData: Data? = nil,
+        removedBoxName: String? = nil
     ) {
         self.type = type
         self.displayName = displayName
@@ -29,6 +31,7 @@ struct GameSessionMessage: Codable {
         self.roomPlayers = roomPlayers
         self.boxPositions = boxPositions
         self.worldMapData = worldMapData
+        self.removedBoxName = removedBoxName
     }
 }
 
@@ -39,6 +42,7 @@ enum GameSessionMessageType: String, Codable {
     case roomStateChanged
     case boxPosition
     case worldMap
+    case boxRemoved
 }
 
 struct BoxPositionData: Codable {

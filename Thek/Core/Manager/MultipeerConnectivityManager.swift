@@ -171,6 +171,16 @@ final class MultipeerConnectivityManager: NSObject, ObservableObject {
              Log.debug("메시지 전송 실패: \(error.localizedDescription)")
          }
      }
+    
+    // 박스 제거 보내기
+    func sendBoxRemoved(_ name: String) {
+        let message = GameSessionMessage(
+            type: .boxRemoved, 
+            displayName: myPeerID.displayName,
+            removedBoxName: name
+        )
+        send(message)
+    }
 }
 
 // MARK: - MCSessionDelegate

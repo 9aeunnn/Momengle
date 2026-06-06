@@ -117,7 +117,12 @@ struct ARPlayingView: View {
             guard role == .guest,
                   let positions = message.boxPositions else { return }
             arCoordinator?.placeBoxes(from: positions)
-
+            
+        // 박스 삭제하면 다 공유하기
+        case .boxRemoved:
+            guard let name = message.removedBoxName else { return }
+            arCoordinator?.RemoveBoxEntity(name)
+            
         default:
             break
         }
@@ -272,7 +277,7 @@ final class ARCoordinator: NSObject {
             return BoxPositionData(
                 id: i,
                 x: Float.random(in: -halfWidth...halfWidth),
-                y: Float.random(in: 0.3...1.8),
+                y: Float.random(in: 0.3...1.0),
                 z: Float.random(in: -halfDepth...halfDepth),
                 alphabet: alphabet,
                 isBlue: isBlue
@@ -311,6 +316,14 @@ final class ARCoordinator: NSObject {
             arView.scene.addAnchor(anchor)
         }
     }
+    
+    func RemoveBoxEntity(_ name: String) {
+        guard let arView else { return }
+        
+        let entity = arView.scene.findEntity(named: name)
+        entity?.removeFromParent()
+        
+    }
 
     // [6.4 Riolu] 탭 제스처 처리 - 박스를 탭했을 때 거리 체크 후 수집
     @objc private func handleTap(_ gesture: UITapGestureRecognizer) {
@@ -333,6 +346,7 @@ final class ARCoordinator: NSObject {
         if distance < 0.5 {
             entity.removeFromParent()
             onBoxTapped(boxData.alphabet)
+            multipeerManager.sendBoxRemoved(entity.name)
         } else {
             onTooFar()
         }
