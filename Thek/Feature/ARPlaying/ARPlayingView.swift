@@ -121,7 +121,7 @@ struct ARPlayingView: View {
         // 박스 삭제하면 다 공유하기
         case .boxRemoved:
             guard let name = message.removedBoxName else { return }
-            arCoordinator?.RemoveBoxEntity(name)
+            arCoordinator?.removeBoxEntity(name)
             
         default:
             break
@@ -317,7 +317,7 @@ final class ARCoordinator: NSObject {
         }
     }
     
-    func RemoveBoxEntity(_ name: String) {
+    func removeBoxEntity(_ name: String) {
         guard let arView else { return }
         
         let entity = arView.scene.findEntity(named: name)
