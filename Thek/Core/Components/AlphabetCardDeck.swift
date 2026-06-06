@@ -6,42 +6,50 @@
 //
 
 import SwiftUI
+import Observation
 
 struct AlphabetCardDeck: View {
-    @Binding var collectedAlphabets: [String]
-    
+    @Bindable var alphabetCardManager: AlphabetCardManager
+
+    private let columns = Array(
+        repeating: GridItem(.flexible(), spacing: 12),
+        count: 5
+    )
+
     var body: some View {
         VStack(alignment: .leading) {
-            ScrollView(.horizontal) {
-                HStack(spacing: 12) {
-                    if collectedAlphabets.isEmpty {
-                        Text("상자를 터치해 자음/모음을 모으세요")
-                            .font(.subheadline)
-                            .foregroundColor(.white)
-                            .padding()
-                    } else {
-                        ForEach(0..<collectedAlphabets.count, id: \.self) { index in
-                            AlphabetCard(alphabet: collectedAlphabets[index]) {
-                                useAlphabet(at: index)
-                            }
+            ScrollView {
+                LazyVGrid(columns: columns, spacing: 12) {
+                    ForEach(alphabetCardManager.availablePieces) { piece in
+                        Button {
+                            movePieceToBoard(piece)
+                        } label: {
+                            AlphabetCard(piece: piece)
                         }
                     }
                 }
                 .padding()
             }
-            .background(.black.opacity(0.3))
-            .cornerRadius(15)
+            .frame(height: 230)
+            .pixelBorder(
+                backgroundColor: .primary100.opacity(0.85),
+                borderColor: .primary300,
+                outerBorderColor: .primary800
+            )
+            .padding()
         }
-        .padding()
     }
-    
-    // 덱에서 알파벳을 꺼내서 사용하는 함수
-    func useAlphabet(at index: Int) {
-        collectedAlphabets.remove(at: index)
+
+    private func movePieceToBoard(_ piece: JamoPiece) {
+        alphabetCardManager.boardPieces.append(piece)
+
+        if let index = alphabetCardManager.availablePieces.firstIndex(of: piece) {
+            alphabetCardManager.availablePieces.remove(at: index)
+        }
     }
 }
 
 #Preview {
-    @Previewable @State var collectedAlphabets: [String] = ["ㅂ", "ㅂ", "ㅂ", "ㅂ", "ㅂ", "ㅂ", ]
-    AlphabetCardDeck(collectedAlphabets: $collectedAlphabets)
+    var alphabetCardManager: AlphabetCardManager = .init()
+    AlphabetCardDeck(alphabetCardManager: alphabetCardManager)
 }

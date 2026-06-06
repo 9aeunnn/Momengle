@@ -10,19 +10,7 @@ import Combine
 
 // TODO: - 획득한 자음,모음 데이터로 수정 예정
 final class GameViewModel: ObservableObject {
-    @Published var availablePieces: [JamoPiece] = [
-        JamoPiece(text: "ㅌ"),
-        JamoPiece(text: "ㅓ"),
-        JamoPiece(text: "ㅁ"),
-        JamoPiece(text: "ㅂ"),
-        JamoPiece(text: "ㅡ"),
-        JamoPiece(text: "ㄹ"),
-        JamoPiece(text: "ㄹ"),
-        JamoPiece(text: "ㅓ")
-    ]
-    
-    @Published var boardPieces: [JamoPiece] = []
-    @Published var gameState = GameState()
+    var alphabetCardManager = AlphabetCardManager()
     
     private let dictionaryChecker = WordJsonRepository()
     
@@ -32,10 +20,10 @@ final class GameViewModel: ObservableObject {
     
     // 선택한 자모 조각을 보드에 추가하는 함수
     func addPieceToBoard(_ piece: JamoPiece) {
-        boardPieces.append(piece)
+        alphabetCardManager.boardPieces.append(piece)
         
-        if let index = availablePieces.firstIndex(of: piece) {
-            availablePieces.remove(at: index)
+        if let index = alphabetCardManager.availablePieces.firstIndex(of: piece) {
+            alphabetCardManager.availablePieces.remove(at: index)
         }
         
         updateCurrentWordPreview()
@@ -44,42 +32,42 @@ final class GameViewModel: ObservableObject {
     // 되돌리기 함수
     // - 조각 제거 후 현재 단어 미리보기 갱신
     func removeLastPieceFromBoard() {
-        guard let last = boardPieces.popLast() else { return }
-        availablePieces.append(last)
+        guard let last = alphabetCardManager.boardPieces.popLast() else { return }
+        alphabetCardManager.availablePieces.append(last)
         updateCurrentWordPreview()
     }
     
     // 제출하기 함수
     // 만들어진 단어가 2글자 이상인지 검사
     func submitWord() {
-        let jamos = boardPieces.map { $0.text }
+        let jamos = alphabetCardManager.boardPieces.map { $0.text }
         
         guard let word = WordBuilder.buildWord(from: jamos) else {
-            gameState.resultMessage = "글자가 완성되지 않았어요."
-            gameState.showResultMessage = true
+            alphabetCardManager.gameState.resultMessage = "글자가 완성되지 않았어요."
+            alphabetCardManager.gameState.showResultMessage = true
             return
         }
         
         guard word.count >= 2 else {
-            gameState.resultMessage = "두 글자 이상만 제출할 수 있어요."
-            gameState.showResultMessage = true
+            alphabetCardManager.gameState.resultMessage = "두 글자 이상만 제출할 수 있어요."
+            alphabetCardManager.gameState.showResultMessage = true
             return
         }
-        gameState.currentWord = word
+        alphabetCardManager.gameState.currentWord = word
         
         if dictionaryChecker.contains(word) {
             let earned = word.count * 10
 
-            gameState.earnedScore = earned
-            gameState.score += earned
+            alphabetCardManager.gameState.earnedScore = earned
+            alphabetCardManager.gameState.score += earned
 
-            gameState.resultMessage = "정답! \(word) +\(earned)점"
-            gameState.showResultMessage = true
+            alphabetCardManager.gameState.resultMessage = "정답! \(word) +\(earned)점"
+            alphabetCardManager.gameState.showResultMessage = true
 
-            boardPieces.removeAll()
+            alphabetCardManager.boardPieces.removeAll()
         } else {
-            gameState.resultMessage = "땡! \(word)는 사전에 없어요."
-            gameState.showResultMessage = true
+            alphabetCardManager.gameState.resultMessage = "땡! \(word)는 사전에 없어요."
+            alphabetCardManager.gameState.showResultMessage = true
         }
     }
     
@@ -87,12 +75,12 @@ final class GameViewModel: ObservableObject {
     // - 단어 조합 가능: 보드에 완성된 단어 표시
     // - 단어 조합 불가능: 보드에 자모를 이어붙인 상태로 표시
     private func updateCurrentWordPreview() {
-        let jamos = boardPieces.map { $0.text }
+        let jamos = alphabetCardManager.boardPieces.map { $0.text }
         
         if let word = WordBuilder.buildWord(from: jamos) {
-            gameState.currentWord = word
+            alphabetCardManager.gameState.currentWord = word
         } else {
-            gameState.currentWord = boardPieces.map { $0.text }.joined()
+            alphabetCardManager.gameState.currentWord = alphabetCardManager.boardPieces.map { $0.text }.joined()
         }
     }
 }

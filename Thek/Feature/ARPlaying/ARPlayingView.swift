@@ -17,11 +17,11 @@ struct ARPlayingView: View {
     @State private var cameraAnchor: AnchorEntity?
     @State private var showOverlay = false
     @State private var currentAlphabet: String = ""
-    @State private var collectedAlphabets: [String] = []
     @State private var isStarted = false
     @State private var isToastPresented = false
     @State private var timerManager = GameTimerManager()
     @State private var moveToRatingView = false
+    @State private var alphabetCardManager = AlphabetCardManager()
 
     // [6.4 Riolu] ARView에 직접 접근하기 위한 Coordinator
     @State private var arCoordinator: ARCoordinator?
@@ -41,7 +41,7 @@ struct ARPlayingView: View {
                 cameraAnchor: $cameraAnchor,
                 onBoxTapped: { alphabet in
                     currentAlphabet = alphabet
-                    collectedAlphabets.append(alphabet)
+                    alphabetCardManager.availablePieces.append(JamoPiece(text: alphabet))
                     withAnimation { showOverlay = true }
                 },
                 onTooFar: {
@@ -58,8 +58,7 @@ struct ARPlayingView: View {
 
                 Spacer()
 
-                AlphabetCardDeck(collectedAlphabets: $collectedAlphabets)
-
+                AlphabetCardDeck(alphabetCardManager: alphabetCardManager)
             }
             .padding(.top, 70)
             .padding(.bottom, 35)
