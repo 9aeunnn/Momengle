@@ -242,6 +242,9 @@ final class PeerInvitationViewModel: ObservableObject {
 
         case .boxPosition:
             break
+            
+        case.scoreUpdate:
+            break
 
         case .worldMap:
             break
