@@ -11,11 +11,12 @@ import RoomPlan
 struct MainView: View {
     @State private var isMoveToRoomPlan = false
     @State private var isShowingRoomPlanUnsupportedAlert = false
+    @State private var isBouncing: Bool = false
     
     private var isRoomPlanSupported: Bool {
         RoomCaptureSession.isSupported
     }
-    @State private var isBouncing: Bool = false
+    
     var body: some View {
         NavigationStack {
             ZStack {
@@ -39,7 +40,6 @@ struct MainView: View {
                     Spacer()
                     
                     VStack(spacing: 51) {
-                        
                         Button {
                             if isRoomPlanSupported {
                                 isMoveToRoomPlan = true
@@ -48,7 +48,7 @@ struct MainView: View {
                             }
                         } label: {
                             Text("방장 참여")
-                                .font(.custom("DungGeunMo", size: 24))
+                                .momengleFont(.h2)
                                 .foregroundStyle(.black)
                                 .frame(maxWidth: .infinity)
                                 .padding(.vertical, 20)
@@ -65,7 +65,7 @@ struct MainView: View {
                             WaitingInvitationView(role: .guest)
                         } label: {
                             Text("팀원 참여")
-                                .font(.custom("DungGeunMo", size: 24))
+                                .momengleFont(.h2)
                                 .foregroundStyle(.black)
                                 .frame(maxWidth: .infinity)
                                 .padding(.vertical, 20)
@@ -95,7 +95,6 @@ struct MainView: View {
         }
     }
 }
-
 
 #Preview {
     MainView()
