@@ -21,7 +21,7 @@ struct ARPlayingView: View {
     @State private var isToastPresented = false
     @State private var timerManager = GameTimerManager()
     @State private var moveToRatingView = false
-    @State private var alphabetCardManager = AlphabetCardManager()
+    @StateObject private var gameViewModel = GameViewModel()
 
     // [6.4 Riolu] ARView에 직접 접근하기 위한 Coordinator
     @State private var arCoordinator: ARCoordinator?
@@ -41,7 +41,7 @@ struct ARPlayingView: View {
                 cameraAnchor: $cameraAnchor,
                 onBoxTapped: { alphabet in
                     currentAlphabet = alphabet
-                    alphabetCardManager.availablePieces.append(JamoPiece(text: alphabet))
+                    gameViewModel.alphabetCardManager.availablePieces.append(JamoPiece(text: alphabet))
                     withAnimation { showOverlay = true }
                 },
                 onTooFar: {
@@ -54,11 +54,11 @@ struct ARPlayingView: View {
             .ignoresSafeArea()
 
             VStack {
-                GameTopBarView(timerManager: timerManager)
+                GameTopBarView(timerManager: timerManager, rank: gameViewModel.myRank)
 
                 Spacer()
 
-                AlphabetCardDeck(alphabetCardManager: alphabetCardManager)
+                AlphabetCardDeck(alphabetCardManager: gameViewModel.alphabetCardManager)
             }
             .padding(.top, 70)
             .padding(.bottom, 35)
@@ -116,6 +116,14 @@ struct ARPlayingView: View {
             guard role == .guest,
                   let positions = message.boxPositions else { return }
             arCoordinator?.placeBoxes(from: positions)
+            
+        case .scoreUpdate:
+            guard let score = message.score else { return }
+            
+            gameViewModel.updatePlayerScore(
+                senderID: message.peerID,
+                score: score
+            )
 
         default:
             break
