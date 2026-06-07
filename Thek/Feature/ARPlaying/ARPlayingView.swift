@@ -68,7 +68,7 @@ struct ARPlayingView: View {
                     .onDisappear {
                         // MARK: Timer 시작
                         timerManager.startTimer()
-                        gameViewModel.registerInitialScore()
+                        gameViewModel.sendInitialScore()
                     }
             }
 
