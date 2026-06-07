@@ -7,10 +7,15 @@
 
 import Foundation
 import Combine
+import MultipeerConnectivity
 
 // TODO: - 획득한 자음,모음 데이터로 수정 예정
 final class GameViewModel: ObservableObject {
+    @Published private(set) var playerScores: [String: Int] = [:]
+    @Published private(set) var myRank: Int = 1
+    
     var alphabetCardManager = AlphabetCardManager()
+    private var multipeerManager = MultipeerConnectivityManager.shared
     
     private let dictionaryChecker = WordJsonRepository()
     
@@ -60,6 +65,8 @@ final class GameViewModel: ObservableObject {
 
             alphabetCardManager.gameState.earnedScore = earned
             alphabetCardManager.gameState.score += earned
+            
+            updateMyScore()
 
             alphabetCardManager.gameState.resultMessage = "정답! \(word) +\(earned)점"
             alphabetCardManager.gameState.showResultMessage = true
@@ -82,5 +89,29 @@ final class GameViewModel: ObservableObject {
         } else {
             alphabetCardManager.gameState.currentWord = alphabetCardManager.boardPieces.map { $0.text }.joined()
         }
+    }
+    
+    // 내 점수를 최신 상태로 반영하고 다른 플레이어들에게 전송하는 함수
+    private func updateMyScore() {
+        let currentScore = alphabetCardManager.gameState.score
+        
+        playerScores[multipeerManager.mySenderID] = currentScore
+        updateMyRank()
+        
+        multipeerManager.sendScore(currentScore)
+    }
+    
+    // 현재 저장된 전체 플레이어 점수를 기준으로 내 랭킹을 계산하는 함수
+    private func updateMyRank() {
+        let myScore = playerScores[multipeerManager.mySenderID] ?? alphabetCardManager.gameState.score
+        let higherScoreCount = playerScores.values.filter { $0 > myScore }.count
+        
+        myRank = higherScoreCount + 1
+    }
+    
+    // 다른 플레이어에게 받은 점수를 반영하는 함수
+    func updatePlayerScore(senderID: String, score: Int) {
+        playerScores[senderID] = score
+        updateMyRank()
     }
 }
