@@ -9,6 +9,8 @@ import SwiftUI
 
 struct RatingView: View {
     @Environment(\.dismiss) private var dismiss
+    
+    let players: [RatingPlayer]
 
     var body: some View {
         ZStack {
@@ -47,7 +49,7 @@ struct RatingView: View {
 
                     VStack(spacing: 12) {
                         Spacer()
-                        ForEach(players, id: \.rank) { player in
+                        ForEach(players) { player in
                             RatingDetailView(player: player)
                         }
 
@@ -106,7 +108,7 @@ struct RatingView: View {
 }
 
 #Preview {
-    RatingView()
+    RatingView(players: [])
 }
 
 

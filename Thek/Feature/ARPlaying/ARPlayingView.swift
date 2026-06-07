@@ -68,6 +68,7 @@ struct ARPlayingView: View {
                     .onDisappear {
                         // MARK: Timer 시작
                         timerManager.startTimer()
+                        gameViewModel.registerInitialScore()
                     }
             }
 
@@ -87,7 +88,7 @@ struct ARPlayingView: View {
             }
             
             if moveToRatingView {
-                RatingView()
+                RatingView(players: gameViewModel.rankingPlayers)
             }
             
             
@@ -122,7 +123,8 @@ struct ARPlayingView: View {
             
             gameViewModel.updatePlayerScore(
                 senderID: message.peerID,
-                score: score
+                score: score,
+                displayName: message.displayName,
             )
 
         default:

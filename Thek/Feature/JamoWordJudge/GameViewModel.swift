@@ -13,6 +13,7 @@ import MultipeerConnectivity
 final class GameViewModel: ObservableObject {
     @Published private(set) var playerScores: [String: Int] = [:]
     @Published private(set) var myRank: Int = 1
+    @Published private(set) var playerNames: [String: String] = [:]
     
     var alphabetCardManager = AlphabetCardManager()
     private var multipeerManager = MultipeerConnectivityManager.shared
@@ -21,6 +22,46 @@ final class GameViewModel: ObservableObject {
     
     init() {
         dictionaryChecker.load()
+        
+        let mySenderID = multipeerManager.mySenderID
+        
+        playerScores[mySenderID] = alphabetCardManager.gameState.score
+        playerNames[mySenderID] = multipeerManager.myPeerID.displayName
+        
+        updateMyRank()
+    }
+    
+    // 최종 결과에서 랭킹을 알려주기 위한 용도 + 동점 처리
+    var rankingPlayers: [RatingPlayer] {
+        let sortedScores = playerScores.sorted { lhs, rhs in
+            lhs.value > rhs.value
+        }
+        
+        var result: [RatingPlayer] = []
+        var previousScore: Int?
+        var currentRank = 0
+        
+        for (index, item) in sortedScores.enumerated() {
+            let senderID = item.key
+            let score = item.value
+            
+            if previousScore != score {
+                currentRank = index + 1
+            }
+            
+            result.append(
+                RatingPlayer(
+                    peerID: senderID,
+                    rank: currentRank,
+                    name: playerNames[senderID] ?? "Unknown",
+                    score: score
+                )
+            )
+            
+            previousScore = score
+        }
+        
+        return result
     }
     
     // 선택한 자모 조각을 보드에 추가하는 함수
@@ -91,11 +132,27 @@ final class GameViewModel: ObservableObject {
         }
     }
     
+    // 게임 시작 시 내 초기 점수와 이름을 등록하고 다른 플레이어에게 공유하는 함수
+    func sendInitialScore() {
+        let currentScore = alphabetCardManager.gameState.score
+        let mySenderID = multipeerManager.mySenderID
+        
+        playerScores[mySenderID] = currentScore
+        playerNames[mySenderID] = multipeerManager.myPeerID.displayName
+        
+        updateMyRank()
+        
+        multipeerManager.sendScore(currentScore)
+    }
+    
     // 내 점수를 최신 상태로 반영하고 다른 플레이어들에게 전송하는 함수
     private func updateMyScore() {
         let currentScore = alphabetCardManager.gameState.score
+        let mySenderID = multipeerManager.mySenderID
         
-        playerScores[multipeerManager.mySenderID] = currentScore
+        playerScores[mySenderID] = currentScore
+        playerNames[mySenderID] = multipeerManager.myPeerID.displayName
+        
         updateMyRank()
         
         multipeerManager.sendScore(currentScore)
@@ -110,8 +167,10 @@ final class GameViewModel: ObservableObject {
     }
     
     // 다른 플레이어에게 받은 점수를 반영하는 함수
-    func updatePlayerScore(senderID: String, score: Int) {
+    func updatePlayerScore(senderID: String, score: Int, displayName: String) {
         playerScores[senderID] = score
+        playerNames[senderID] = displayName
+        
         updateMyRank()
     }
 }
