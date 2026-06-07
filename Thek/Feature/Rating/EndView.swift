@@ -23,7 +23,7 @@ struct EndView: View {
                     .tracking(-4)
                     .scaleEffect(scale)
                     .padding(.bottom, 20)
-                Text("점수를 집계 중입니다...")
+                TypingLoadingText(fullText: "점수를 집계 중입니다")
                     .font(.dunggeunmo(size: 20))
                     .foregroundStyle(Color.primary700)
             }
