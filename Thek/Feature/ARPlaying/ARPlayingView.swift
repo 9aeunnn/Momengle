@@ -76,7 +76,7 @@ struct ARPlayingView: View {
                 if let currentSelectedPiece {
                     GettingCardEffectOverlay(piece: currentSelectedPiece)
                         .onAppear {
-                            DispatchQueue.main.asyncAfter(deadline: .now() + 2.0) {
+                            DispatchQueue.main.asyncAfter(deadline: .now() + 1.0) {
                                 withAnimation {
                                     showOverlay = false
                                 }
