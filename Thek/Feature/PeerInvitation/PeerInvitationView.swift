@@ -123,8 +123,8 @@ extension PeerInvitationView {
         ZStack(alignment: .top) {
             VStack(alignment: .center, spacing: 0) {
                 if state.isEmpty {
-                    Text("참가 대기중..")
-                        .font(.dunggeunmo(size: 18))
+                    Text("참가 대기중...")
+                        .momengleFont(.body1)
                         .foregroundStyle(.black)
                 } else {
                     Image(.gameCharacter)
@@ -138,7 +138,7 @@ extension PeerInvitationView {
                         .padding(.bottom, 22)
 
                     Text(name)
-                        .font(.dunggeunmo(size: 18))
+                        .momengleFont(.body2)
                         .bold()
                         .foregroundStyle(.black)
                 }
@@ -160,7 +160,7 @@ extension PeerInvitationView {
 
     private var hostBadge: some View {
         Text("방장")
-            .font(.dunggeunmo(size: 18))
+            .momengleFont(.h3)
             .foregroundStyle(.white)
             .padding(.horizontal, 12)
             .padding(.vertical, 4)
@@ -187,8 +187,8 @@ extension PeerInvitationView {
                 .padding(.top, 16)
 
             if peerInvitationViewModel.peerItems.isEmpty {
-                Text("주변 친구를 찾고 있어요..")
-                    .font(.dunggeunmo(size: 18))
+                Text("주변 친구를 찾고 있어요...")
+                    .momengleFont(.h3)
                     .foregroundStyle(.gray)
                     .frame(maxWidth: .infinity, maxHeight: .infinity)
                     .padding(.top, 16)
@@ -218,7 +218,7 @@ extension PeerInvitationView {
             }
 
             Text("친구 초대")
-                .font(.dunggeunmo(size: 18))
+                .momengleFont(.h3)
                 .foregroundStyle(.white)
                 .frame(height: 32)
                 .padding(.horizontal, 24)
@@ -251,7 +251,7 @@ extension PeerInvitationView {
         var body: some View {
             HStack(spacing: 0) {
                 Text(name)
-                    .font(.dunggeunmo(size: 18))
+                    .momengleFont(.h3)
                     .foregroundStyle(.black)
 
                 Spacer()
@@ -260,7 +260,7 @@ extension PeerInvitationView {
                     onInvite()
                 }
                 .disabled(isInvited)
-                .font(.dunggeunmo(size: 18))
+                .momengleFont(.h3)
                 .foregroundStyle(.black)
                 .frame(width: 98, height: 32)
                 .pixelBorder(
