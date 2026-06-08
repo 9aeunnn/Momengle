@@ -67,9 +67,15 @@ struct ARCameraView: UIViewRepresentable {
 
 struct ARPreviewPlaceholderView: View {
     let word: String
+    private var gameViewModel = GameViewModel()
 
     @StateObject private var arViewModel = ARCaptureViewModel()
-    @StateObject private var viewModel = GameViewModel()
+    @Bindable var alphabetCardManager: AlphabetCardManager
+    
+    init(word: String, alphabetCardManager: AlphabetCardManager) {
+        self.word = word
+        self.alphabetCardManager = alphabetCardManager
+    }
     
     private let columns = Array(
         repeating: GridItem(.flexible(), spacing: 12),
@@ -94,15 +100,14 @@ struct ARPreviewPlaceholderView: View {
                 ZStack {
                     RoundedRectangle(cornerRadius: 24)
                         .fill(.secondary900.opacity(0.85))
-                        .stroke(.black, lineWidth: 1)
                         .frame(height: 230)
-                        .padding()
+                        .pixelBorder(backgroundColor: .secondary100.opacity(0.85), borderColor: .secondary300, outerBorderColor: .secondary800)
                     
                     VStack(spacing: 12) {
                         Text(
-                            viewModel.gameState.currentWord.isEmpty
+                            alphabetCardManager.gameState.currentWord.isEmpty
                             ? "단어 조각을 사용해 글자를 만들어보세요"
-                            : viewModel.gameState.currentWord
+                            : alphabetCardManager.gameState.currentWord
                         )
                         .font(.dunggeunmo(size: 30))
                         .foregroundStyle(.black)
@@ -114,7 +119,7 @@ struct ARPreviewPlaceholderView: View {
                 
                 HStack{
                     Button {
-                        viewModel.submitWord()
+                        gameViewModel.submitWord()
                     } label: {
                         Text("정답제출")
                             .frame(maxWidth: .infinity)
@@ -127,7 +132,7 @@ struct ARPreviewPlaceholderView: View {
                     }
                     
                     Button {
-                        viewModel.removeLastPieceFromBoard()
+                        gameViewModel.removeLastPieceFromBoard()
                     } label: {
                         Text("되돌리기")
                             .frame(maxWidth: .infinity)
@@ -141,38 +146,17 @@ struct ARPreviewPlaceholderView: View {
                 }
                 
 // MARK: - 카드덱
-                VStack(alignment: .leading) {
-                    ScrollView {
-                        LazyVGrid(columns: columns, spacing: 12) {
-                            ForEach(viewModel.availablePieces) { piece in
-                                Button {
-                                    viewModel.addPieceToBoard(piece)
-                                } label: {
-                                    JamoPieceView(piece: piece)
-                                }
-                            }
-                        }
-                        .padding()
-                    }
-                    .frame(height: 230)
-                    .background(
-                        RoundedRectangle(cornerRadius: 24)
-                            .fill(.primary900.opacity(0.85))
-                            .stroke(.black, lineWidth: 1)
-                    )
-                    .padding()
-                    .offset(x: 0, y: 10)
-                }
+                AlphabetCardDeck(alphabetCardManager: alphabetCardManager)
             }
-            if viewModel.gameState.showResultMessage {
-                Text(viewModel.gameState.resultMessage)
+            if alphabetCardManager.gameState.showResultMessage {
+                Text(alphabetCardManager.gameState.resultMessage)
                     .foregroundStyle(.white)
                     .clipShape(RoundedRectangle(cornerRadius: 12))
                     .padding(.vertical, 50)
                     //문구 2초만 보이도록
                     .onAppear {
                         DispatchQueue.main.asyncAfter(deadline: .now() + 2) {
-                            viewModel.gameState.showResultMessage = false
+                            alphabetCardManager.gameState.showResultMessage = false
                         }
                     }
             }
@@ -182,8 +166,7 @@ struct ARPreviewPlaceholderView: View {
 
 // MARK: - Preview
 
-struct ARPreviewPlaceholderView_Previews: PreviewProvider {
-    static var previews: some View {
-        ARPreviewPlaceholderView(word: "")
-    }
+#Preview {
+    var alphabetCardManager: AlphabetCardManager = .init()
+    ARPreviewPlaceholderView(word: "", alphabetCardManager: alphabetCardManager)
 }

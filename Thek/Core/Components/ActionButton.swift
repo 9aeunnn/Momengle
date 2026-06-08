@@ -30,6 +30,7 @@ struct ActionButton: View {
             .padding(.vertical, 17)
             .font(.dunggeunmo(size: 24))
             .foregroundStyle(titleColor)
+            .frame(height: 60)
             .frame(maxWidth: .infinity)
             .background(backgroundColor)
             .cornerRadius(10)

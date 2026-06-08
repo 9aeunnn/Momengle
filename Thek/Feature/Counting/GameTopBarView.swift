@@ -9,6 +9,7 @@ import SwiftUI
 
 struct GameTopBarView: View {
     var timerManager: GameTimerManager
+    let rank: Int
     
     var body: some View {
         HStack {
@@ -35,7 +36,7 @@ struct GameTopBarView: View {
                     .foregroundColor(.black)
                     
                 
-                Text("1등")
+                Text("\(rank)등")
                     .font(.dunggeunmo(size: 21))
                     .bold()
                     .foregroundColor(.black)
@@ -51,6 +52,6 @@ struct GameTopBarView: View {
 
 #Preview {
     ZStack {
-        GameTopBarView(timerManager: GameTimerManager())
+        GameTopBarView(timerManager: GameTimerManager(), rank: 1)
     }
 }

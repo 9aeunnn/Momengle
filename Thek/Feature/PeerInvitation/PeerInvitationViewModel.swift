@@ -62,10 +62,7 @@ final class PeerInvitationViewModel: ObservableObject {
                 guard let self else { return }
                 
                 if invitedPeers.contains(peer) {
-                    toastMessage =
-                    "\(peer.displayName) 님이 초대를 거절했습니다."
-                    
-                    showToast(toastMessage ?? "상대방이 초대를 거절했습니다.")
+                    showToast("\(peer.displayName) 님이 초대를 거절했습니다.")
                 }
                 
                 invitedPeers.remove(peer)
@@ -115,9 +112,7 @@ final class PeerInvitationViewModel: ObservableObject {
         multipeerConnectivityManager.invitePeer(peer)
         invitedPeers.insert(peer)
         
-        toastMessage = "\(peer.displayName) 님에게 초대를 보냈습니다."
-        
-        showToast(toastMessage ?? "상대방에게 초대를 보냈습니다.")
+        showToast("\(peer.displayName) 님에게 초대를 보냈습니다.")
         
         updatePeerItems(from: multipeerConnectivityManager.foundPeers)
     }
@@ -242,6 +237,9 @@ final class PeerInvitationViewModel: ObservableObject {
 
         case .boxPosition:
             break
+            
+        case.scoreUpdate:
+            break
 
         case .worldMap:
             break
@@ -259,11 +257,5 @@ final class PeerInvitationViewModel: ObservableObject {
     
     private func showToast(_ message: String) {
         toastMessage = message
-
-        DispatchQueue.main.asyncAfter(deadline: .now() + 2) {
-            if self.toastMessage == message {
-                self.toastMessage = nil
-            }
-        }
     }
 }

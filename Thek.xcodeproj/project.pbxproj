@@ -13,6 +13,7 @@
 		CCBBDE3B2FD10D5B00988641 /* GameViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = CCBBDE3A2FD10D5400988641 /* GameViewModel.swift */; };
 		CCBBDE3D2FD1106900988641 /* ToastModifier.swift in Sources */ = {isa = PBXBuildFile; fileRef = CCBBDE3C2FD1106900988641 /* ToastModifier.swift */; };
 		CCBBDE3E2FD152A300988641 /* word_dictionary.json in Resources */ = {isa = PBXBuildFile; fileRef = CCEDD4902FCD132B00FDAED4 /* word_dictionary.json */; };
+		CCBBDE522FD2770A00988641 /* AlphabetCardManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = CCBBDE512FD2770200988641 /* AlphabetCardManager.swift */; };
 		CCEDD4912FCD132B00FDAED4 /* word_dictionary.json in Sources */ = {isa = PBXBuildFile; fileRef = CCEDD4902FCD132B00FDAED4 /* word_dictionary.json */; };
 		D113FD2C2FD0FD1300B0E66F /* KoreanAlphabet.swift in Sources */ = {isa = PBXBuildFile; fileRef = D113FD2A2FD0FD1300B0E66F /* KoreanAlphabet.swift */; };
 		D113FD2D2FD0FD1300B0E66F /* AlphabetCardDeck.swift in Sources */ = {isa = PBXBuildFile; fileRef = D113FD262FD0FD1300B0E66F /* AlphabetCardDeck.swift */; };
@@ -54,6 +55,7 @@
 		EC8BF97C2FC677BA00346926 /* PeerInvitationView.swift in Sources */ = {isa = PBXBuildFile; fileRef = EC8BF97B2FC677BA00346926 /* PeerInvitationView.swift */; };
 		EC8BF97E2FC677C700346926 /* MultipeerConnectivityManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = EC8BF97D2FC677C700346926 /* MultipeerConnectivityManager.swift */; };
 		EC8BF9822FC6874300346926 /* Logger.swift in Sources */ = {isa = PBXBuildFile; fileRef = EC8BF9812FC6874300346926 /* Logger.swift */; };
+		ECFB05582FD595370065191E /* MomengleFont.swift in Sources */ = {isa = PBXBuildFile; fileRef = ECFB05572FD595370065191E /* MomengleFont.swift */; };
 		ECFBAE652FBDC74E0091154C /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = ECFBAE622FBDC74E0091154C /* Assets.xcassets */; };
 		ECFBAE662FBDC74E0091154C /* ThekApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = ECFBAE5D2FBDC74E0091154C /* ThekApp.swift */; };
 /* End PBXBuildFile section */
@@ -65,6 +67,7 @@
 		CCBBDE382FD10CFA00988641 /* AlphabetCard.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AlphabetCard.swift; sourceTree = "<group>"; };
 		CCBBDE3A2FD10D5400988641 /* GameViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GameViewModel.swift; sourceTree = "<group>"; };
 		CCBBDE3C2FD1106900988641 /* ToastModifier.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ToastModifier.swift; sourceTree = "<group>"; };
+		CCBBDE512FD2770200988641 /* AlphabetCardManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AlphabetCardManager.swift; sourceTree = "<group>"; };
 		CCEDD4902FCD132B00FDAED4 /* word_dictionary.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = word_dictionary.json; sourceTree = "<group>"; };
 		D113FD262FD0FD1300B0E66F /* AlphabetCardDeck.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AlphabetCardDeck.swift; sourceTree = "<group>"; };
 		D113FD282FD0FD1300B0E66F /* ARPlayingView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ARPlayingView.swift; sourceTree = "<group>"; };
@@ -107,6 +110,7 @@
 		EC8BF97D2FC677C700346926 /* MultipeerConnectivityManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MultipeerConnectivityManager.swift; sourceTree = "<group>"; };
 		EC8BF9812FC6874300346926 /* Logger.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Logger.swift; sourceTree = "<group>"; };
 		ECA8D6012FBC2F080037BA1B /* Thek.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Thek.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		ECFB05572FD595370065191E /* MomengleFont.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MomengleFont.swift; sourceTree = "<group>"; };
 		ECFBAE5D2FBDC74E0091154C /* ThekApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ThekApp.swift; sourceTree = "<group>"; };
 		ECFBAE622FBDC74E0091154C /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 /* End PBXFileReference section */
@@ -201,6 +205,7 @@
 		EC6A9B1D2FC8529200DBE8B5 /* Manager */ = {
 			isa = PBXGroup;
 			children = (
+				CCBBDE512FD2770200988641 /* AlphabetCardManager.swift */,
 				D113FD402FD15FB600B0E66F /* GameTimerManager.swift */,
 				EC8BF97D2FC677C700346926 /* MultipeerConnectivityManager.swift */,
 				EC8B0B912FD06BBD007681EC /* RoomCaptureManager.swift */,
@@ -269,6 +274,7 @@
 			isa = PBXGroup;
 			children = (
 				EC8BF9812FC6874300346926 /* Logger.swift */,
+				ECFB05572FD595370065191E /* MomengleFont.swift */,
 			);
 			path = Utilities;
 			sourceTree = "<group>";
@@ -435,6 +441,8 @@
 				CCBBDE3D2FD1106900988641 /* ToastModifier.swift in Sources */,
 				EC8B0BA82FD06C33007681EC /* SyllableParser.swift in Sources */,
 				EC8B0BA92FD06C33007681EC /* WordBuilder.swift in Sources */,
+				CCBBDE522FD2770A00988641 /* AlphabetCardManager.swift in Sources */,
+				ECFB05582FD595370065191E /* MomengleFont.swift in Sources */,
 				D113FD412FD15FC700B0E66F /* GameTimerManager.swift in Sources */,
 				EC8B0BAA2FD06C33007681EC /* GameState.swift in Sources */,
 				EC8B0BAB2FD06C33007681EC /* JamoPiece.swift in Sources */,

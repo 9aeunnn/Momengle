@@ -17,11 +17,11 @@ struct ARPlayingView: View {
     @State private var cameraAnchor: AnchorEntity?
     @State private var showOverlay = false
     @State private var currentAlphabet: String = ""
-    @State private var collectedAlphabets: [String] = []
     @State private var isStarted = false
-    @State private var isToastPresented = false
+    @State private var toastMessage: String?
     @State private var timerManager = GameTimerManager()
     @State private var moveToRatingView = false
+    @StateObject private var gameViewModel = GameViewModel()
 
     // [6.4 Riolu] ARView에 직접 접근하기 위한 Coordinator
     @State private var arCoordinator: ARCoordinator?
@@ -41,11 +41,11 @@ struct ARPlayingView: View {
                 cameraAnchor: $cameraAnchor,
                 onBoxTapped: { alphabet in
                     currentAlphabet = alphabet
-                    collectedAlphabets.append(alphabet)
+                    gameViewModel.alphabetCardManager.availablePieces.append(JamoPiece(text: alphabet))
                     withAnimation { showOverlay = true }
                 },
                 onTooFar: {
-                    isToastPresented.toggle()
+                    toastMessage = "상자가 너무 멀어요"
                 },
                 onCoordinatorReady: { coordinator in
                     arCoordinator = coordinator
@@ -54,12 +54,11 @@ struct ARPlayingView: View {
             .ignoresSafeArea()
 
             VStack {
-                GameTopBarView(timerManager: timerManager)
+                GameTopBarView(timerManager: timerManager, rank: gameViewModel.myRank)
 
                 Spacer()
 
-                AlphabetCardDeck(collectedAlphabets: $collectedAlphabets)
-
+                AlphabetCardDeck(alphabetCardManager: gameViewModel.alphabetCardManager)
             }
             .padding(.top, 70)
             .padding(.bottom, 35)
@@ -69,6 +68,7 @@ struct ARPlayingView: View {
                     .onDisappear {
                         // MARK: Timer 시작
                         timerManager.startTimer()
+                        gameViewModel.sendInitialScore()
                     }
             }
 
@@ -88,14 +88,14 @@ struct ARPlayingView: View {
             }
             
             if moveToRatingView {
-                RatingView()
+                RatingView(players: gameViewModel.rankingPlayers)
             }
             
             
         }
         .navigationBarBackButtonHidden(true)
         .ignoresSafeArea()
-        .toast(isPresented: $isToastPresented, message: "상자가 너무 멀어요")
+        .toast(message: $toastMessage)
 
         // [6.4 Riolu] Multipeer로 받은 메시지 감지
         .onReceive(multipeerManager.$receivedMessage.compactMap { $0 }) { message in
@@ -124,6 +124,15 @@ struct ARPlayingView: View {
             guard let name = message.removedBoxName else { return }
             arCoordinator?.removeBoxEntity(name)
             
+        case .scoreUpdate:
+            guard let score = message.score else { return }
+            
+            gameViewModel.updatePlayerScore(
+                senderID: message.peerID,
+                score: score,
+                displayName: message.displayName,
+            )
+          
         default:
             break
         }

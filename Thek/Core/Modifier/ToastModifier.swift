@@ -8,44 +8,43 @@
 import SwiftUI
 
 struct ToastModifier: ViewModifier {
-    @Binding var isPresented: Bool
-    let message: String
+    @Binding var message: String?
     let duration: Double = 2.0
     
     func body(content: Content) -> some View {
-        ZStack {
-            content
-            
-            if isPresented {
-                VStack {
-                    
+        content
+            .overlay(alignment: .top) {
+                if let message {
                     Text(message)
-                        .font(.system(size: 17, weight: .medium))
+                        .font(.dunggeunmo(size: 17))
                         .foregroundStyle(.black)
                         .padding(.horizontal, 16)
                         .padding(.vertical, 12)
-                        .background(.white.opacity(0.7))
                         .cornerRadius(10)
-                        .transition(.move(edge: .bottom).combined(with: .opacity))
-                    
-                    Spacer()
-                }
-                .padding(.top, 70)
-                .zIndex(1)
-                .onAppear {
-                    DispatchQueue.main.asyncAfter(deadline: .now() + self.duration) {
-                        withAnimation(.easeInOut(duration: 0.3)){
-                            self.isPresented.toggle()
+                        .pixelBorder(
+                            backgroundColor: .primary100,
+                            borderColor: .primary100,
+                            outerBorderColor: .primary900,
+                            pixel: 2
+                        )
+                        .padding(.top, 8)
+                        .transition(.move(edge: .top).combined(with: .opacity))
+                        .zIndex(1)
+                        .onAppear {
+                            DispatchQueue.main.asyncAfter(deadline: .now() + self.duration) {
+                                withAnimation(.easeInOut(duration: 0.3)) {
+                                    self.message = nil
+                                }
+                            }
                         }
-                    }
                 }
             }
-        }
+            .animation(.easeInOut(duration: 0.3), value: message)
     }
 }
 
 extension View {
-    func toast(isPresented: Binding<Bool>, message: String) -> some View {
-        self.modifier(ToastModifier(isPresented: isPresented, message: message))
+    func toast(message: Binding<String?>) -> some View {
+        self.modifier(ToastModifier(message: message))
     }
 }

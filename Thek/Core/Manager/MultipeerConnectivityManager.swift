@@ -27,6 +27,12 @@ final class MultipeerConnectivityManager: NSObject, ObservableObject {
     private let advertiser: MCNearbyServiceAdvertiser
     private let browser: MCNearbyServiceBrowser
     
+    private let senderID = UUID().uuidString
+
+    var mySenderID: String {
+        senderID
+    }
+    
     private(set) var myPeerID: MCPeerID
     
     private var invitationHandler: ((Bool, MCSession?) -> Void)?
@@ -111,6 +117,7 @@ final class MultipeerConnectivityManager: NSObject, ObservableObject {
     func sendReadyChanged(isReady: Bool) {
         let message = GameSessionMessage(
             type: .readyChanged,
+            peerID: senderID,
             displayName: myPeerID.displayName,
             isReady: isReady
             )
@@ -121,6 +128,7 @@ final class MultipeerConnectivityManager: NSObject, ObservableObject {
     func sendGameStarted() {
         let message = GameSessionMessage(
             type: .gameStarted,
+            peerID: senderID,
             displayName: myPeerID.displayName,
             isReady: nil
         )
@@ -132,6 +140,7 @@ final class MultipeerConnectivityManager: NSObject, ObservableObject {
     func sendRoomStateChanged(_ players: [RoomPlayerItem]) {
         let message = GameSessionMessage(
             type: .roomStateChanged,
+            peerID: senderID,
             displayName: myPeerID.displayName,
             isReady: nil,
             roomPlayers: players
@@ -144,6 +153,7 @@ final class MultipeerConnectivityManager: NSObject, ObservableObject {
     func sendWorldMap(_ mapData: Data) {
         let message = GameSessionMessage(
             type: .worldMap,
+            peerID: senderID,
             displayName: myPeerID.displayName,
             worldMapData: mapData
         )
@@ -154,6 +164,7 @@ final class MultipeerConnectivityManager: NSObject, ObservableObject {
     func sendBoxPositions(_ positions: [BoxPositionData]) {
         let message = GameSessionMessage(
             type: .boxPosition,
+            peerID: senderID,
             displayName: myPeerID.displayName,
             boxPositions: positions
         )
@@ -178,6 +189,16 @@ final class MultipeerConnectivityManager: NSObject, ObservableObject {
             type: .boxRemoved, 
             displayName: myPeerID.displayName,
             removedBoxName: name
+        )
+        send(message)
+    } 
+  
+    func sendScore(_ score: Int) {
+        let message = GameSessionMessage(
+            type: .scoreUpdate,
+            peerID: senderID,
+            displayName: myPeerID.displayName,
+            score: score
         )
         send(message)
     }
