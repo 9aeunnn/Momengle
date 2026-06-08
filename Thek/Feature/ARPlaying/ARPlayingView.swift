@@ -291,18 +291,26 @@ final class ARCoordinator: NSObject {
         }
 
         guard let arView else { return }
+        
+        guard let consonantBox = try? Entity.load(named: "AlphabetBox_consonant"),
+              let vowelBox = try? Entity.load(named: "AlphabetBox_vowel") else {
+            Log.debug("usdz 파일 로드 실패")
+            return
+        }
 
         for pos in positions {
             let size: Float = 0.1
             let position = SIMD3<Float>(pos.x, pos.y, pos.z)
             let color: UIColor = pos.isBlue ? .blue : .red
+            let selectedTemplate = pos.isBlue ? consonantBox : vowelBox
 
             let box = BoxComponent(
                 name: "box\(pos.id)",
                 size: size,
                 position: position,
                 color: color,
-                alphabet: pos.alphabet
+                alphabet: pos.alphabet,
+                boxTemplete: selectedTemplate
             ).makeBoxEntity()
 
             let anchor = AnchorEntity(world: position)
@@ -316,7 +324,7 @@ final class ARCoordinator: NSObject {
         guard let arView else { return }
 
         let location = gesture.location(in: arView)
-        guard let entity = arView.entity(at: location) as? ModelEntity,
+        guard let entity = arView.entity(at: location),
               let boxData = entity.components[BoxComponent.self] else { return }
 
         // 카메라와 박스 사이의 거리 체크
@@ -373,16 +381,28 @@ struct BoxComponent: Component {
     let position: SIMD3<Float>
     let color: UIColor
     let alphabet: String
+    let boxTemplete: Entity?
 
-    func makeBoxEntity() -> ModelEntity {
-        let mesh = MeshResource.generateBox(size: size, cornerRadius: 0.008)
-        let material = SimpleMaterial(color: color, isMetallic: false)
-        let entity = ModelEntity(mesh: mesh, materials: [material])
+    func makeBoxEntity() -> Entity {
+        let entity: Entity
+        
+        if let templete = boxTemplete {
+            entity = templete.clone(recursive: true)
+            
+            // 자식 노드들을 모두 포함하는 전체 3D 모델의 실제 크기를 계산
+            let bounds = entity.visualBounds(relativeTo: nil)
+            
+            // 계산된 크기를 바탕으로 딱 맞는 박스 형태의 충돌체를 수동으로 주입
+            entity.components.set(CollisionComponent(shapes: [.generateBox(size: bounds.extents)]))
+        } else {
+            let mesh = MeshResource.generateBox(size: size, cornerRadius: 0.008)
+            let material = SimpleMaterial(color: color, isMetallic: false)
+            entity = ModelEntity(mesh: mesh, materials: [material])
+            entity.generateCollisionShapes(recursive: false)
+        }
         entity.name = name
         entity.position = position
 
-        // 터치 인식을 위한 충돌체 설정
-        entity.generateCollisionShapes(recursive: false)
         // 터치 입력 수신이 가능하도록 설정
         entity.components.set(InputTargetComponent())
         // 생성된 3D 엔티티의 컴포넌트에 현재 구조체 데이터(self) 저장
