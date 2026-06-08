@@ -295,7 +295,9 @@ extension PeerInvitationView {
                 title: "게임 시작",
                 titleColor: .white,
                 backgroundColor: peerInvitationViewModel.areAllGuestsReady ? .gray500 : .red200,
-                borderColor: .white
+                innerBorderColor: .white,
+                outerBorderColor: .white,
+                pixelSize: 3
             )
             .pixelBorder(
                 borderColor: .red100,
@@ -316,7 +318,9 @@ extension PeerInvitationView {
                 title: peerInvitationViewModel.isReady ? "준비 완료" : "준비 하기",
                 titleColor: .white,
                 backgroundColor: peerInvitationViewModel.isReady ? .gray500 : .red200,
-                borderColor: .white
+                innerBorderColor: .white,
+                outerBorderColor: .white,
+                pixelSize: 3
             )
             .pixelBorder(
                 borderColor: peerInvitationViewModel.isReady ? .gray400 : .red100,
