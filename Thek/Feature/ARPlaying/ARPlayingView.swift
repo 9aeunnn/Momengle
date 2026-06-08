@@ -337,7 +337,7 @@ final class ARCoordinator: NSObject {
         let entityPosition = entity.position(relativeTo: nil)
         let distance = simd_distance(cameraPosition, entityPosition)
 
-        if distance < 0.5 {
+        if distance < 1 {
             entity.removeFromParent()
             onBoxTapped(boxData.alphabet)
         } else {
