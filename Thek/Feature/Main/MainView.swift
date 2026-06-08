@@ -58,7 +58,7 @@ struct MainView: View {
                         }
                         
                         NavigationLink {
-                            WaitingInvitationView(role: .guest)
+                            WaitingInvitationView()
                         } label: {
                             ActionButton(
                                 title: "팀원 참여",

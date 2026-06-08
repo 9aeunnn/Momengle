@@ -11,8 +11,6 @@ struct WaitingInvitationView: View {
     @StateObject private var waitingInvitationViewModel = WaitingInvitationViewModel()
     @State private var rotate = false
     
-    let role: PlayerRole
-
     var body: some View {
         ZStack {
             Color.secondary300
@@ -47,13 +45,16 @@ struct WaitingInvitationView: View {
 extension WaitingInvitationView {
     private var gameRoomSearchingView: some View {
         ZStack(alignment: .center) {
-            HStack(alignment: .center, spacing: 20)  {
+            HStack(alignment: .center, spacing: 0)  {
                 Image(.gameSearchIcon)
-                    .frame(width: 30)
+                    .resizable()
+                    .scaledToFit()
+                    .frame(width: 50)
                 
                 TypingLoadingText(fullText: "게임방을 찾고 있습니다")
-                .padding(.leading, 12)
+                    .padding(.leading, 12)
             }
+            .padding(.horizontal, 4)
         }
         .frame(maxWidth: .infinity)
         .frame(height: 96)
@@ -128,5 +129,5 @@ extension WaitingInvitationView {
 }
 
 #Preview {
-    WaitingInvitationView(role: .guest)
+    WaitingInvitationView()
 }
