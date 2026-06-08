@@ -10,5 +10,4 @@ import Observation
     var availablePieces: [JamoPiece] = []
     var boardPieces: [JamoPiece] = []
     var gameState = GameState()
-    
 }
