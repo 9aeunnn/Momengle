@@ -16,7 +16,7 @@ import Combine
 struct ARPlayingView: View {
     @State private var cameraAnchor: AnchorEntity?
     @State private var showOverlay = false
-    @State private var currentAlphabet: String = ""
+    @State private var currentSelectedPiece: JamoPiece?
     @State private var isStarted = false
     @State private var isToastPresented = false
     @State private var timerManager = GameTimerManager()
@@ -40,8 +40,9 @@ struct ARPlayingView: View {
                 roomPlanModel: roomPlanModel,
                 cameraAnchor: $cameraAnchor,
                 onBoxTapped: { alphabet in
-                    currentAlphabet = alphabet
-                    alphabetCardManager.availablePieces.append(JamoPiece(text: alphabet))
+                    let selectedPiece = JamoPiece(text: alphabet)
+                    currentSelectedPiece = selectedPiece
+                    alphabetCardManager.availablePieces.append(selectedPiece)
                     withAnimation { showOverlay = true }
                 },
                 onTooFar: {
@@ -72,14 +73,16 @@ struct ARPlayingView: View {
             }
 
             if showOverlay {
-                GettingCardEffectOverlay(alphabet: currentAlphabet)
-                    .onAppear {
-                        DispatchQueue.main.asyncAfter(deadline: .now() + 2.0) {
-                            withAnimation {
-                                showOverlay = false
+                if let currentSelectedPiece {
+                    GettingCardEffectOverlay(piece: currentSelectedPiece)
+                        .onAppear {
+                            DispatchQueue.main.asyncAfter(deadline: .now() + 2.0) {
+                                withAnimation {
+                                    showOverlay = false
+                                }
                             }
                         }
-                    }
+                }
             }
             
             if timerManager.isTimesUp {
