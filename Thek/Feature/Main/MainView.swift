@@ -78,13 +78,12 @@ struct MainView: View {
             .navigationDestination(isPresented: $isMoveToRoomPlan) {
                 RoomPlanView()
             }
-            .frame(maxHeight: .infinity)
-            .ignoresSafeArea()
-            .onAppear(perform: {
-                DispatchQueue.main.asyncAfter(deadline: .now() + 3, execute: {
-                    isBouncing = true
-                })
-            })
+            .onAppear {
+                isBouncing = true
+            }
+            .onDisappear {
+                isBouncing = false
+            }
         }
     }
 }
