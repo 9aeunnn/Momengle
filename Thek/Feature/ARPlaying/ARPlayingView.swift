@@ -93,6 +93,7 @@ struct ARPlayingView: View {
             
             
         }
+        .navigationBarBackButtonHidden(true)
         .ignoresSafeArea()
         .toast(message: $toastMessage)
 
@@ -107,7 +108,7 @@ struct ARPlayingView: View {
         switch message.type {
 
         // Guest가 WorldMap을 받으면 → ARSession을 WorldMap 기반으로 재시작
-        case .worldMap:
+        case .worldMap: 
             guard role == .guest,
                   let mapData = message.worldMapData else { return }
             arCoordinator?.restartSession(with: mapData)
@@ -118,6 +119,11 @@ struct ARPlayingView: View {
                   let positions = message.boxPositions else { return }
             arCoordinator?.placeBoxes(from: positions)
             
+        // 박스 삭제하면 다 공유하기
+        case .boxRemoved:
+            guard let name = message.removedBoxName else { return }
+            arCoordinator?.removeBoxEntity(name)
+            
         case .scoreUpdate:
             guard let score = message.score else { return }
             
@@ -126,7 +132,7 @@ struct ARPlayingView: View {
                 score: score,
                 displayName: message.displayName,
             )
-
+          
         default:
             break
         }
@@ -179,6 +185,7 @@ final class ARCoordinator: NSObject {
     private let onBoxTapped: (String) -> Void
     private let onTooFar: () -> Void
     private let multipeerManager = MultipeerConnectivityManager.shared
+    private var floor: Float? = nil // 바닥 생성
 
     // [6.4 Riolu] Guest용: relocalization 완료 전에 박스 위치가 먼저 도착했을 때 임시 저장
     private var pendingBoxPositions: [BoxPositionData]?
@@ -195,12 +202,14 @@ final class ARCoordinator: NSObject {
     func setup(arView: ARView) {
         self.arView = arView
 
+        
         // [6.4 Riolu] ARSession 설정
         let config = ARWorldTrackingConfiguration()
         config.planeDetection = [.horizontal]
+        config.sceneReconstruction = .mesh
+        arView.environment.sceneUnderstanding.options = .occlusion //오클루젼 설정
         arView.session.run(config)
         arView.session.delegate = self
-
         // 탭 제스처 추가
         let tap = UITapGestureRecognizer(target: self, action: #selector(handleTap(_:)))
         arView.addGestureRecognizer(tap)
@@ -260,7 +269,8 @@ final class ARCoordinator: NSObject {
             config.planeDetection = [.horizontal]
             // 받은 WorldMap을 초기 맵으로 설정
             config.initialWorldMap = worldMap
-
+            
+            config.sceneReconstruction = .mesh
             arView?.session.run(config, options: [.resetTracking, .removeExistingAnchors])
             Log.debug("WorldMap 기반 ARSession 재시작")
         } catch {
@@ -281,7 +291,7 @@ final class ARCoordinator: NSObject {
             return BoxPositionData(
                 id: i,
                 x: Float.random(in: -halfWidth...halfWidth),
-                y: Float.random(in: 0.3...1.8),
+                y: Float.random(in: (floor ?? 0) + 1.0 ... (floor ?? 0) + 2.0),
                 z: Float.random(in: -halfDepth...halfDepth),
                 alphabet: alphabet,
                 isBlue: isBlue
@@ -320,6 +330,14 @@ final class ARCoordinator: NSObject {
             arView.scene.addAnchor(anchor)
         }
     }
+    
+    func removeBoxEntity(_ name: String) {
+        guard let arView else { return }
+        
+        let entity = arView.scene.findEntity(named: name)
+        entity?.removeFromParent()
+        
+    }
 
     // [6.4 Riolu] 탭 제스처 처리 - 박스를 탭했을 때 거리 체크 후 수집
     @objc private func handleTap(_ gesture: UITapGestureRecognizer) {
@@ -342,6 +360,7 @@ final class ARCoordinator: NSObject {
         if distance < 0.5 {
             entity.removeFromParent()
             onBoxTapped(boxData.alphabet)
+            multipeerManager.sendBoxRemoved(entity.name)
         } else {
             onTooFar()
         }
@@ -371,6 +390,17 @@ extension ARCoordinator: ARSessionDelegate {
                     self?.placeBoxes(from: positions)
                     self?.pendingBoxPositions = nil
                 }
+            }
+        }
+    }
+    func session(_ session: ARSession, didAdd anchors: [ARAnchor]) {
+        let planes = anchors.compactMap { $0 as? ARPlaneAnchor }
+            .filter { $0.alignment == .horizontal }
+        
+        for plane in planes {
+            let y = plane.transform.columns.3.y
+            if floor == nil || y < floor! {
+                floor = y
             }
         }
     }

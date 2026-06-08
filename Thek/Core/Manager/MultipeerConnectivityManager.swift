@@ -183,6 +183,16 @@ final class MultipeerConnectivityManager: NSObject, ObservableObject {
          }
      }
     
+    // 박스 제거 보내기
+    func sendBoxRemoved(_ name: String) {
+        let message = GameSessionMessage(
+            type: .boxRemoved, 
+            displayName: myPeerID.displayName,
+            removedBoxName: name
+        )
+        send(message)
+    } 
+  
     func sendScore(_ score: Int) {
         let message = GameSessionMessage(
             type: .scoreUpdate,
@@ -190,7 +200,6 @@ final class MultipeerConnectivityManager: NSObject, ObservableObject {
             displayName: myPeerID.displayName,
             score: score
         )
-        
         send(message)
     }
 }

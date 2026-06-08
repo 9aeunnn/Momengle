@@ -243,6 +243,9 @@ final class PeerInvitationViewModel: ObservableObject {
 
         case .worldMap:
             break
+        
+        case .boxRemoved:
+            break
         }
     }
 
