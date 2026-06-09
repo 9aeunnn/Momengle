@@ -27,16 +27,13 @@ struct RoomPlanView: View {
                         title: "다시하기",
                         titleColor: .white,
                         backgroundColor: .red200,
-                        borderColor: .red200
+                        innerBorderColor: .red100,
+                        outerBorderColor: .red200,
+                        pixelSize: 3,
                     )
                 }
                 .momengleFont(.h2)
                 .frame(maxWidth: .infinity)
-                .pixelBorder(
-                    borderColor: .red100,
-                    outerBorderColor: .red200,
-                    pixel: 3
-                )
                 .padding(.horizontal, 35)
             }
         }
