@@ -12,7 +12,6 @@ struct TypingLoadingText: View {
     let fullText: String
     var typingInterval: TimeInterval = 0.12   // 글자 하나당 간격
     var dotInterval: TimeInterval = 0.5       // 점 하나당 간격
-    var font: Font = .dunggeunmo(size: 28)
 
     @State private var visibleCount = 0   // 보여줄 글자 수
     @State private var dotCount = 0       // 점 개수 (0~3)
@@ -24,7 +23,7 @@ struct TypingLoadingText: View {
         let dots = String(repeating: ".", count: dotCount)
 
         Text(shown + dots)
-            .font(font)
+            .momengleFont(.h3)
             .frame(minWidth: 120, alignment: .leading)
             .onAppear { startTyping() }
     }

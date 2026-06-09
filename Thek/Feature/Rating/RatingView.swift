@@ -17,23 +17,31 @@ struct RatingView: View {
             Color.secondary100
                 .ignoresSafeArea(.all)
 
-            VStack(spacing: 20) {
-                Spacer(minLength: 55)
+            VStack {
 
                 //MARK: 순위표
                 ZStack(alignment: .top) {
-                    //카드 테두리
-                    Rectangle()
-                        .fill(Color.white)
-                        .pixelBorder(
-                            backgroundColor: .white,
-                            borderColor: .secondary600,
-                            outerBorderColor: .secondary800,
-                            pixel: 4
-                        )
-                        .frame(height: 450)
-
-                    //게임 결과 텍스트
+                    VStack(spacing: 16) {
+                        ForEach(players) { player in
+                            RatingDetailView(player: player)
+                        }
+                    }
+                    .padding(.vertical, 33)
+                    .padding(.horizontal, 19)
+                    .frame(height: 410, alignment: .top)
+                    .background {
+                        // 카드 테두리
+                        Rectangle()
+                            .fill(Color.white)
+                            .pixelBorder(
+                                backgroundColor: .white,
+                                borderColor: .secondary600,
+                                outerBorderColor: .secondary800,
+                                pixel: 4
+                            )
+                    }
+                    
+                    // 게임 결과 텍스트
                     Text("게임 결과")
                         .font(.dunggeunmo(size: 19))
                         .foregroundStyle(.white)
@@ -45,17 +53,7 @@ struct RatingView: View {
                             outerBorderColor: .secondary900,
                             pixel: 4
                         )
-                        .offset(y: -19)
-
-                    VStack(spacing: 12) {
-                        Spacer()
-                        ForEach(players) { player in
-                            RatingDetailView(player: player)
-                        }
-
-                        Spacer()
-                    }
-                    .padding()
+                        .offset(y: -15)
                 }
                 .padding(.horizontal, 16)
 
@@ -63,8 +61,7 @@ struct RatingView: View {
 
                 //MARK: 하단 버튼
                 VStack {
-                    HStack(spacing: 30) {
-
+                    HStack(spacing: 20) {
                         Button(action: {
                             NotificationCenter.default.post(
                                 name: AppNotification.moveToMainView,
@@ -73,8 +70,8 @@ struct RatingView: View {
                         }, label: {
                             Text("나가기")
                                 .foregroundStyle(.white)
-                                .font(.dunggeunmo(size: 24))
-                                .frame(width: 156, height: 61)
+                                .momengleFont(.h2)
+                                .frame(maxWidth: .infinity, maxHeight: 61)
                                 .pixelBorder(
                                     backgroundColor: .secondary700,
                                     borderColor: .secondary700,
@@ -88,8 +85,8 @@ struct RatingView: View {
                         }, label: {
                             Text("다시하기")
                                 .foregroundStyle(.white)
-                                .font(.dunggeunmo(size: 24))
-                                .frame(width: 156, height: 61)
+                                .momengleFont(.h2)
+                                .frame(maxWidth: .infinity, maxHeight: 61)
                                 .pixelBorder(
                                     backgroundColor: .primary700,
                                     borderColor: .primary700,
@@ -98,17 +95,16 @@ struct RatingView: View {
                                 )
                         })
                     }
-
-                    Spacer()
                 }
+                .padding(.horizontal, 35)
             }
-            .padding(.top, 19)
+            .padding(.vertical, 43)
         }
     }
 }
 
 #Preview {
-    RatingView(players: [])
+    RatingView(players: [RatingPlayer(peerID: "100",rank: 1, name: "Player One", score: 1111)])
 }
 
 
