@@ -26,7 +26,7 @@ struct GameSessionMessage: Codable {
         roomPlayers: [RoomPlayerItem]? = nil,
         boxPositions: [BoxPositionData]? = nil,
         worldMapData: Data? = nil,
-        removedBoxName: String? = nil
+        removedBoxName: String? = nil,
         score: Int? = nil
     ) {
         self.type = type

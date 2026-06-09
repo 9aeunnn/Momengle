@@ -186,7 +186,8 @@ final class MultipeerConnectivityManager: NSObject, ObservableObject {
     // 박스 제거 보내기
     func sendBoxRemoved(_ name: String) {
         let message = GameSessionMessage(
-            type: .boxRemoved, 
+            type: .boxRemoved,
+            peerID: senderID,
             displayName: myPeerID.displayName,
             removedBoxName: name
         )
