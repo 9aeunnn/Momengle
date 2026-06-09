@@ -66,14 +66,10 @@ struct ARCameraView: UIViewRepresentable {
 // MARK: - AR Preview View
 
 struct ARPreviewPlaceholderView: View {
-    let word: String
-//    private var gameViewModel = GameViewModel()
-
     @StateObject private var arViewModel = ARCaptureViewModel()
     @ObservedObject var gameViewModel: GameViewModel
     
-    init(word: String, gameViewModel: GameViewModel) {
-        self.word = word
+    init(gameViewModel: GameViewModel) {
         self.gameViewModel = gameViewModel
     }
     
@@ -167,7 +163,6 @@ struct ARPreviewPlaceholderView: View {
 // MARK: - Preview
 
 #Preview {
-    var alphabetCardManager: AlphabetCardManager = .init()
     var gameViewModel: GameViewModel = .init()
-    ARPreviewPlaceholderView(word: "", gameViewModel: gameViewModel)
+    ARPreviewPlaceholderView(gameViewModel: gameViewModel)
 }

@@ -104,7 +104,7 @@ struct ARPlayingView: View {
             }
             
             if isAnswerZonePresented {
-                ARPreviewPlaceholderView(word: "", gameViewModel: gameViewModel)
+                ARPreviewPlaceholderView(gameViewModel: gameViewModel)
             }
             
             
