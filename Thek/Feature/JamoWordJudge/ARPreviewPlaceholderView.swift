@@ -70,7 +70,7 @@ struct ARPreviewPlaceholderView: View {
 //    private var gameViewModel = GameViewModel()
 
     @StateObject private var arViewModel = ARCaptureViewModel()
-    var gameViewModel: GameViewModel
+    @ObservedObject var gameViewModel: GameViewModel
     
     init(word: String, gameViewModel: GameViewModel) {
         self.word = word
