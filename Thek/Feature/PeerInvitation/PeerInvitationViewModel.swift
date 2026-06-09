@@ -9,9 +9,10 @@ import Combine
 import MultipeerConnectivity
 
 struct PeerItem: Identifiable, Hashable {
-    let id: String
+    let peerID: MCPeerID
     let name: String
     let isInvited: Bool
+    var id: MCPeerID { peerID }
 }
 
 struct RoomPlayerItem: Identifiable, Hashable, Codable {
@@ -36,7 +37,6 @@ final class PeerInvitationViewModel: ObservableObject {
     }
 
     private var invitedPeers: Set<MCPeerID> = []
-    private var peerIDByID: [String: MCPeerID] = [:]
     private var readyPeerIDs: Set<String> = []
 
     private let multipeerConnectivityManager = MultipeerConnectivityManager.shared
@@ -105,7 +105,7 @@ final class PeerInvitationViewModel: ObservableObject {
     }
 
     func invitePeer(_ item: PeerItem) {
-        guard let peer = peerIDByID[item.id] else { return }
+        let peer = item.peerID
         guard !invitedPeers.contains(peer) else { return }
 
         Log.debug("\(peer.displayName) 초대")
@@ -133,13 +133,9 @@ final class PeerInvitationViewModel: ObservableObject {
     }
 
     private func updatePeerItems(from peers: [MCPeerID]) {
-        peerIDByID = Dictionary(
-            uniqueKeysWithValues: peers.map { ($0.displayName, $0) }
-        )
-
         peerItems = peers.map {
             PeerItem(
-                id: $0.displayName,
+                peerID: $0,
                 name: $0.displayName,
                 isInvited: invitedPeers.contains($0)
             )
