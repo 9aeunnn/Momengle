@@ -102,23 +102,14 @@ struct ARPlayingView: View {
                 RatingView()
             }
             
+            if isAnswerZonePresented {
+                ARPreviewPlaceholderView(word: "", gameViewModel: gameViewModel)
+            }
+            
             
         }
         .ignoresSafeArea()
         .toast(isPresented: $isToastPresented, message: "상자가 너무 멀어요")
-        .sheet(isPresented: $isAnswerZonePresented) {
-            ARPreviewPlaceholderView(word: "", gameViewModel: gameViewModel)
-//            Color.white.opacity(0.5)
-//                .ignoresSafeArea()
-//                .overlay(alignment: .center) {
-//                    VStack {
-//                        Text("정답존")
-//                            .font(.dunggeunmo(size: 28))
-//                            .bold()
-//                            .foregroundColor(.black)
-//                    }
-//                }
-        }
 
         // [6.4 Riolu] Multipeer로 받은 메시지 감지
         .onReceive(multipeerManager.$receivedMessage.compactMap { $0 }) { message in
