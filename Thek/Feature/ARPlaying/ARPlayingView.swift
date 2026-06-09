@@ -213,7 +213,13 @@ final class ARCoordinator: NSObject {
     
     private var onAnswerZoneTapped: () -> Void
 
-    init(role: PlayerRole, roomPlanModel: RoomPlanModel?, onBoxTapped: @escaping (String) -> Void, onTooFar: @escaping () -> Void, onAnswerZoneTapped: @escaping () -> Void) {
+    init(
+        role: PlayerRole,
+        roomPlanModel: RoomPlanModel?,
+        onBoxTapped: @escaping (String) -> Void,
+        onTooFar: @escaping () -> Void,
+        onAnswerZoneTapped: @escaping () -> Void
+    ) {
         self.role = role
         self.roomPlanModel = roomPlanModel
         self.onBoxTapped = onBoxTapped
