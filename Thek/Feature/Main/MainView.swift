@@ -19,70 +19,72 @@ struct MainView: View {
     
     var body: some View {
         NavigationStack {
-            ZStack {
-                Image(.mainBackground)
-                    .resizable()
-                    .scaledToFill()
-                    .ignoresSafeArea()
-                
-                VStack(alignment: .center, spacing: 0) {
-                    Image(.appLogo)
+            GeometryReader { geometry in
+                ZStack {
+                    Image(.mainBackground)
                         .resizable()
-                        .scaledToFit()
-                        .offset(y: isBouncing ? 15 : -15)
-                        .animation(
-                            Animation
-                                .easeInOut(duration: 2)
-                                .repeatForever()
-                            , value: isBouncing
-                        )
+                        .scaledToFill()
+                        .ignoresSafeArea()
                     
-                    Spacer()
-                    
-                    VStack(spacing: 52) {
-                        Button {
-                            if isRoomPlanSupported {
-                                isMoveToRoomPlan = true
-                            } else {
-                                isShowingRoomPlanUnsupportedAlert = true
+                    VStack(alignment: .center, spacing: 0) {
+                        Image(.appLogo)
+                            .resizable()
+                            .scaledToFit()
+                            .frame(maxWidth: geometry.size.width)
+                            .offset(y: isBouncing ? 15 : -15)
+                            .onAppear {
+                                guard !isBouncing else { return }
+
+                                withAnimation(
+                                    .easeInOut(duration: 2)
+                                    .repeatForever(autoreverses: true)
+                                ) {
+                                    isBouncing = true
+                                }
                             }
-                        } label: {
-                            ActionButton(
-                                title: "방장 참여",
-                                titleColor: .black,
-                                backgroundColor: .primary900,
-                                innerBorderColor: .primary100.opacity(0.7),
-                                outerBorderColor: .gray800,
-                                pixelSize: 4
-                            )
-                        }
+                            .padding(.top, 66)
                         
-                        NavigationLink {
-                            WaitingInvitationView()
-                        } label: {
-                            ActionButton(
-                                title: "팀원 참여",
-                                titleColor: .black,
-                                backgroundColor: .secondary700,
-                                innerBorderColor: .secondary300.opacity(0.7),
-                                outerBorderColor: .gray800,
-                                pixelSize: 4
-                            )
+                        Spacer()
+                        
+                        VStack(spacing: 52) {
+                            Button {
+                                if isRoomPlanSupported {
+                                    isMoveToRoomPlan = true
+                                } else {
+                                    isShowingRoomPlanUnsupportedAlert = true
+                                }
+                            } label: {
+                                ActionButton(
+                                    title: "방장 참여",
+                                    titleColor: .black,
+                                    backgroundColor: .primary900,
+                                    innerBorderColor: .primary100.opacity(0.7),
+                                    outerBorderColor: .gray800,
+                                    pixelSize: 4
+                                )
+                            }
+                            
+                            NavigationLink {
+                                WaitingInvitationView()
+                            } label: {
+                                ActionButton(
+                                    title: "팀원 참여",
+                                    titleColor: .black,
+                                    backgroundColor: .secondary700,
+                                    innerBorderColor: .secondary300.opacity(0.7),
+                                    outerBorderColor: .gray800,
+                                    pixelSize: 4
+                                )
+                            }
                         }
+                        .padding(.horizontal, 42)
+                        .padding(.bottom, max(geometry.safeAreaInsets.bottom, 140))
                     }
-                    .padding(.horizontal, 42)
                 }
-                .padding(.vertical, 100)
             }
             .roomPlanUnsupportedAlert(isPresented: $isShowingRoomPlanUnsupportedAlert)
             .navigationDestination(isPresented: $isMoveToRoomPlan) {
                 RoomPlanView()
-            }
-            .onAppear {
-                isBouncing = true
-            }
-            .onDisappear {
-                isBouncing = false
             }
         }
     }
