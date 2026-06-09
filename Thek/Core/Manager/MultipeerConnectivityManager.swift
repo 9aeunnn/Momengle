@@ -160,13 +160,14 @@ final class MultipeerConnectivityManager: NSObject, ObservableObject {
         send(message)
     }
 
-    // 박스 위치 목록 보내기
-    func sendBoxPositions(_ positions: [BoxPositionData]) {
+    // 박스+정답존 위치 목록 보내기
+    func sendScenePositions(_ positions: ([BoxPositionData], AnswerZonePositionData)) {
         let message = GameSessionMessage(
-            type: .boxPosition,
+            type: .objectPositions,
             peerID: senderID,
             displayName: myPeerID.displayName,
-            boxPositions: positions
+            boxPositions: positions.0,
+            answerZonePosition: positions.1,
         )
         send(message)
     }

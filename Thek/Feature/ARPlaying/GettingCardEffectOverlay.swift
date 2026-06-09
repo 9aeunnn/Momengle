@@ -8,19 +8,18 @@
 import SwiftUI
 
 struct GettingCardEffectOverlay: View {
-    let alphabet: String
+    let piece: JamoPiece
     
     var body: some View {
         Color.white.opacity(0.5)
             .ignoresSafeArea()
             .overlay(alignment: .center) {
                 VStack {
-                    Text(alphabet)
-                        .font(Font.system(size: 100))
-                        .bold()
-                        .foregroundColor(.blue)
-                    Text("'\(alphabet)'을 획득하셨습니다!")
-                        .font(.title)
+                    AlphabetCard(piece: piece)
+                        .scaleEffect(2.5)
+                        .padding(.bottom, 80)
+                    Text("'\(piece.text)'을 획득하셨습니다!")
+                        .font(.dunggeunmo(size: 28))
                         .bold()
                         .foregroundColor(.black)
                 }
@@ -30,6 +29,6 @@ struct GettingCardEffectOverlay: View {
 }
 
 #Preview {
-    GettingCardEffectOverlay(alphabet: "ㅏ")
+    GettingCardEffectOverlay(piece: JamoPiece(text: "ㅏ"))
 }
 

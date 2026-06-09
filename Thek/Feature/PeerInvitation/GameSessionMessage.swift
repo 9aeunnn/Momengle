@@ -14,6 +14,7 @@ struct GameSessionMessage: Codable {
     let isReady: Bool?
     let roomPlayers: [RoomPlayerItem]?
     let boxPositions: [BoxPositionData]?
+    let answerZonePosition: AnswerZonePositionData?
     let worldMapData: Data?
     let removedBoxName: String?
     let score: Int?
@@ -25,6 +26,7 @@ struct GameSessionMessage: Codable {
         isReady: Bool? = nil,
         roomPlayers: [RoomPlayerItem]? = nil,
         boxPositions: [BoxPositionData]? = nil,
+        answerZonePosition: AnswerZonePositionData? = nil,
         worldMapData: Data? = nil,
         removedBoxName: String? = nil,
         score: Int? = nil
@@ -35,6 +37,7 @@ struct GameSessionMessage: Codable {
         self.isReady = isReady
         self.roomPlayers = roomPlayers
         self.boxPositions = boxPositions
+        self.answerZonePosition = answerZonePosition
         self.worldMapData = worldMapData
         self.removedBoxName = removedBoxName
         self.score = score
@@ -46,7 +49,7 @@ enum GameSessionMessageType: String, Codable {
     case readyChanged
     case gameStarted
     case roomStateChanged
-    case boxPosition
+    case objectPositions
     case worldMap
     case boxRemoved
     case scoreUpdate
@@ -59,4 +62,10 @@ struct BoxPositionData: Codable {
     let z: Float
     let alphabet: String  // Host가 생성한 알파벳을 그대로 공유
     let isBlue: Bool      // true면 파란색, false면 빨간색
+}
+
+struct AnswerZonePositionData: Codable {
+    let x: Float
+    let y: Float
+    let z: Float
 }

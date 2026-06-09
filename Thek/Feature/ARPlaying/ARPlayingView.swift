@@ -16,15 +16,21 @@ import Combine
 struct ARPlayingView: View {
     @State private var cameraAnchor: AnchorEntity?
     @State private var showOverlay = false
-    @State private var currentAlphabet: String = ""
+    @State private var currentSelectedPiece: JamoPiece?
     @State private var isStarted = false
     @State private var toastMessage: String?
     @State private var timerManager = GameTimerManager()
     @State private var moveToRatingView = false
-    @StateObject private var gameViewModel = GameViewModel()
 
     // [6.4 Riolu] ARView에 직접 접근하기 위한 Coordinator
     @State private var arCoordinator: ARCoordinator?
+    
+    // ARPreviewPlaceholderView open 변수
+    @State private var isAnswerZonePresented = false
+    
+    // 전체 게임 흐름(단어 조합, 사전 검사, 점수 계산 등)을 관리하는 뷰모델
+    // - 데이터 유실을 막기 위해 상위 뷰에서 한 번만 생성
+    @StateObject private var gameViewModel = GameViewModel()
 
     let role: PlayerRole
     let roomPlanModel: RoomPlanModel?
@@ -40,8 +46,9 @@ struct ARPlayingView: View {
                 roomPlanModel: roomPlanModel,
                 cameraAnchor: $cameraAnchor,
                 onBoxTapped: { alphabet in
-                    currentAlphabet = alphabet
-                    gameViewModel.alphabetCardManager.availablePieces.append(JamoPiece(text: alphabet))
+                    let selectedPiece = JamoPiece(text: alphabet)
+                    currentSelectedPiece = selectedPiece
+                    gameViewModel.alphabetCardManager.availablePieces.append(selectedPiece)
                     withAnimation { showOverlay = true }
                 },
                 onTooFar: {
@@ -49,6 +56,9 @@ struct ARPlayingView: View {
                 },
                 onCoordinatorReady: { coordinator in
                     arCoordinator = coordinator
+                },
+                onAnswerZoneTapped: {
+                    isAnswerZonePresented.toggle()
                 }
             )
             .ignoresSafeArea()
@@ -73,14 +83,16 @@ struct ARPlayingView: View {
             }
 
             if showOverlay {
-                GettingCardEffectOverlay(alphabet: currentAlphabet)
-                    .onAppear {
-                        DispatchQueue.main.asyncAfter(deadline: .now() + 2.0) {
-                            withAnimation {
-                                showOverlay = false
+                if let currentSelectedPiece {
+                    GettingCardEffectOverlay(piece: currentSelectedPiece)
+                        .onAppear {
+                            DispatchQueue.main.asyncAfter(deadline: .now() + 1.0) {
+                                withAnimation {
+                                    showOverlay = false
+                                }
                             }
                         }
-                    }
+                }
             }
             
             if timerManager.isTimesUp {
@@ -89,6 +101,10 @@ struct ARPlayingView: View {
             
             if moveToRatingView {
                 RatingView(players: gameViewModel.rankingPlayers)
+            }
+            
+            if isAnswerZonePresented {
+                ARPreviewPlaceholderView(gameViewModel: gameViewModel)
             }
             
             
@@ -113,11 +129,12 @@ struct ARPlayingView: View {
                   let mapData = message.worldMapData else { return }
             arCoordinator?.restartSession(with: mapData)
 
-        // Guest가 박스 위치를 받으면 → 받은 위치에 박스 배치
-        case .boxPosition:
+        // Guest가 박스+정답판 위치를 받으면 → 받은 위치에 박스+정답판 배치
+        case .objectPositions:
             guard role == .guest,
-                  let positions = message.boxPositions else { return }
-            arCoordinator?.placeBoxes(from: positions)
+                    let boxPositions = message.boxPositions,
+                  let answerZonePosition = message.answerZonePosition else { return }
+            arCoordinator?.placeObjects(from: (boxPositions, answerZonePosition))
             
         // 박스 삭제하면 다 공유하기
         case .boxRemoved:
@@ -150,13 +167,15 @@ struct ARContainerView: UIViewRepresentable {
     let onBoxTapped: (String) -> Void
     let onTooFar: () -> Void
     let onCoordinatorReady: (ARCoordinator) -> Void
+    let onAnswerZoneTapped: () -> Void
 
     func makeCoordinator() -> ARCoordinator {
         ARCoordinator(
             role: role,
             roomPlanModel: roomPlanModel,
             onBoxTapped: onBoxTapped,
-            onTooFar: onTooFar
+            onTooFar: onTooFar,
+            onAnswerZoneTapped: onAnswerZoneTapped
         )
     }
 
@@ -188,15 +207,24 @@ final class ARCoordinator: NSObject {
     private var floor: Float? = nil // 바닥 생성
 
     // [6.4 Riolu] Guest용: relocalization 완료 전에 박스 위치가 먼저 도착했을 때 임시 저장
-    private var pendingBoxPositions: [BoxPositionData]?
+    private var pendingObjectPositions: ([BoxPositionData], AnswerZonePositionData)?
     // [6.4 Riolu] relocalization 완료 여부
     private var isRelocalized = false
+    
+    private var onAnswerZoneTapped: () -> Void
 
-    init(role: PlayerRole, roomPlanModel: RoomPlanModel?, onBoxTapped: @escaping (String) -> Void, onTooFar: @escaping () -> Void) {
+    init(
+        role: PlayerRole,
+        roomPlanModel: RoomPlanModel?,
+        onBoxTapped: @escaping (String) -> Void,
+        onTooFar: @escaping () -> Void,
+        onAnswerZoneTapped: @escaping () -> Void
+    ) {
         self.role = role
         self.roomPlanModel = roomPlanModel
         self.onBoxTapped = onBoxTapped
         self.onTooFar = onTooFar
+        self.onAnswerZoneTapped = onAnswerZoneTapped
     }
 
     func setup(arView: ARView) {
@@ -240,15 +268,15 @@ final class ARCoordinator: NSObject {
                 // Guest들에게 WorldMap 전송
                 self.multipeerManager.sendWorldMap(mapData)
 
-                // 박스 위치 50개 생성
-                let positions = self.generateBoxPositions()
+                // 박스 위치 50개 + 정답존 위치 생성
+                let positions = self.generateScenePositions()
 
                 // Guest들에게 박스 위치 전송
-                self.multipeerManager.sendBoxPositions(positions)
+                self.multipeerManager.sendScenePositions(positions)
 
                 // Host 본인도 박스 배치
                 DispatchQueue.main.async {
-                    self.placeBoxes(from: positions)
+                    self.placeObjects(from: positions)
                 }
             } catch {
                 Log.debug("WorldMap 직렬화 실패: \(error.localizedDescription)")
@@ -278,14 +306,14 @@ final class ARCoordinator: NSObject {
         }
     }
 
-    // [6.4 Riolu] 박스 50개 랜덤 위치 + 알파벳 + 색상 생성
+    // [6.4 Riolu] 박스 50개 랜덤 위치 + 알파벳 + 색상 생성 + 정답존 위치
     // Host가 모든 정보를 생성해서 Guest에게 공유하므로 양쪽이 동일한 박스를 가짐
     // roomPlanModel이 있으면 스캔된 방 크기 안에서만 생성, 없으면 기본값 사용
-    private func generateBoxPositions() -> [BoxPositionData] {
+    private func generateScenePositions() -> (boxes: [BoxPositionData], answerZone: AnswerZonePositionData) {
         let halfWidth = (roomPlanModel?.width ?? 9.0) / 2.0
         let halfDepth = (roomPlanModel?.depth ?? 9.0) / 2.0
-
-        return (0..<50).map { i in
+        
+        let boxes = (0..<50).map { i in
             let isBlue = i < 25
             let alphabet = isBlue ? KoreanConsonant.randomConsonant() : KoreanVowel.randomVowel()
             return BoxPositionData(
@@ -297,38 +325,70 @@ final class ARCoordinator: NSObject {
                 isBlue: isBlue
             )
         }
+
+        let answerZone = AnswerZonePositionData(
+            x: Float.random(in:  -halfWidth...halfWidth),
+            y: Float.random(in:  -1.0...1.0),
+            z: Float.random(in:  -halfDepth...halfDepth),
+        )
+        
+        return (boxes, answerZone)
     }
 
-    // [6.4 Riolu] 받은 위치 데이터로 ARView에 박스 배치
+    // [6.4 Riolu] 받은 위치 데이터로 ARView에 박스+정답존 배치
     // 알파벳, 색상 모두 BoxPositionData에서 가져오므로 Host와 Guest가 동일
-    func placeBoxes(from positions: [BoxPositionData]) {
+    func placeObjects(from positions: ([BoxPositionData], AnswerZonePositionData)) {
         // [6.4 Riolu] Guest는 relocalization 완료 전에 박스를 배치하면 위치가 틀어짐
         // → 완료 전이면 저장해두고, 완료되면 그때 배치
         if role == .guest && !isRelocalized {
-            pendingBoxPositions = positions
-            Log.debug("Relocalization 대기 중 - 박스 위치 임시 저장")
+            pendingObjectPositions = positions
+            
+            Log.debug("Relocalization 대기 중 - 박스&정답존 위치 임시 저장")
             return
         }
 
         guard let arView else { return }
+        
+        guard let consonantBoxTemplete = try? Entity.load(named: "AlphabetBox_consonant"),
+              let vowelBoxTemplete = try? Entity.load(named: "AlphabetBox_vowel"),
+              let answerZoneTemplete = try? Entity.load(named: "AnswerZone") else {
+            Log.debug("usdz 파일 로드 실패")
+            return
+        }
 
-        for pos in positions {
+        // 상자 엔티티 50개 배치
+        for pos in positions.0 {
             let size: Float = 0.1
             let position = SIMD3<Float>(pos.x, pos.y, pos.z)
             let color: UIColor = pos.isBlue ? .blue : .red
+            let selectedTemplate = pos.isBlue ? consonantBoxTemplete : vowelBoxTemplete
 
             let box = BoxComponent(
                 name: "box\(pos.id)",
                 size: size,
                 position: position,
                 color: color,
-                alphabet: pos.alphabet
+                alphabet: pos.alphabet,
+                boxTemplete: selectedTemplate
             ).makeBoxEntity()
 
-            let anchor = AnchorEntity(world: position)
-            anchor.addChild(box)
-            arView.scene.addAnchor(anchor)
+            let boxAnchor = AnchorEntity(world: position)
+            boxAnchor.addChild(box)
+            arView.scene.addAnchor(boxAnchor)
         }
+        
+        // 정답존 엔티티 배치
+        let answerZone = answerZoneTemplete.clone(recursive: true)
+        let bounds = answerZone.visualBounds(relativeTo: nil)
+        let answerZonePosition = SIMD3<Float>(positions.1.x, positions.1.y, positions.1.z)
+        answerZone.position = answerZonePosition
+        answerZone.components.set(CollisionComponent(shapes: [.generateBox(size: bounds.extents)]))
+        answerZone.components.set(InputTargetComponent())
+        
+        let answerZoneAnchor = AnchorEntity(world: answerZonePosition)
+        answerZoneAnchor.addChild(answerZone)
+        arView.scene.addAnchor(answerZoneAnchor)
+        
     }
     
     func removeBoxEntity(_ name: String) {
@@ -344,25 +404,28 @@ final class ARCoordinator: NSObject {
         guard let arView else { return }
 
         let location = gesture.location(in: arView)
-        guard let entity = arView.entity(at: location) as? ModelEntity,
-              let boxData = entity.components[BoxComponent.self] else { return }
-
-        // 카메라와 박스 사이의 거리 체크
-        guard let cameraTransform = arView.session.currentFrame?.camera.transform else { return }
-        let cameraPosition = SIMD3<Float>(
-            cameraTransform.columns.3.x,
-            cameraTransform.columns.3.y,
-            cameraTransform.columns.3.z
-        )
-        let entityPosition = entity.position(relativeTo: nil)
-        let distance = simd_distance(cameraPosition, entityPosition)
-
-        if distance < 0.5 {
-            entity.removeFromParent()
-            onBoxTapped(boxData.alphabet)
-            multipeerManager.sendBoxRemoved(entity.name)
+        guard let entity = arView.entity(at: location) else { return }
+        
+        if let boxData = entity.components[BoxComponent.self] {
+            // 카메라와 박스 사이의 거리 체크
+            guard let cameraTransform = arView.session.currentFrame?.camera.transform else { return }
+            let cameraPosition = SIMD3<Float>(
+                cameraTransform.columns.3.x,
+                cameraTransform.columns.3.y,
+                cameraTransform.columns.3.z
+            )
+            let entityPosition = entity.position(relativeTo: nil)
+            let distance = simd_distance(cameraPosition, entityPosition)
+            
+            if distance < 1 {
+                entity.removeFromParent()
+                onBoxTapped(boxData.alphabet)
+                multipeerManager.sendBoxRemoved(entity.name)
+            } else {
+                onTooFar()
+            }
         } else {
-            onTooFar()
+            onAnswerZoneTapped()
         }
     }
 }
@@ -385,10 +448,10 @@ extension ARCoordinator: ARSessionDelegate {
             Log.debug("Relocalization 완료 - 박스 배치 시작")
 
             // 저장해둔 박스 위치가 있으면 지금 배치
-            if let positions = pendingBoxPositions {
+            if let positions = pendingObjectPositions {
                 DispatchQueue.main.async { [weak self] in
-                    self?.placeBoxes(from: positions)
-                    self?.pendingBoxPositions = nil
+                    self?.placeObjects(from: positions)
+                    self?.pendingObjectPositions = nil
                 }
             }
         }
@@ -413,16 +476,28 @@ struct BoxComponent: Component {
     let position: SIMD3<Float>
     let color: UIColor
     let alphabet: String
+    let boxTemplete: Entity?
 
-    func makeBoxEntity() -> ModelEntity {
-        let mesh = MeshResource.generateBox(size: size, cornerRadius: 0.008)
-        let material = SimpleMaterial(color: color, isMetallic: false)
-        let entity = ModelEntity(mesh: mesh, materials: [material])
+    func makeBoxEntity() -> Entity {
+        let entity: Entity
+        
+        if let templete = boxTemplete {
+            entity = templete.clone(recursive: true)
+            
+            // 자식 노드들을 모두 포함하는 전체 3D 모델의 실제 크기를 계산
+            let bounds = entity.visualBounds(relativeTo: nil)
+            
+            // 계산된 크기를 바탕으로 딱 맞는 박스 형태의 충돌체를 수동으로 주입
+            entity.components.set(CollisionComponent(shapes: [.generateBox(size: bounds.extents)]))
+        } else {
+            let mesh = MeshResource.generateBox(size: size, cornerRadius: 0.008)
+            let material = SimpleMaterial(color: color, isMetallic: false)
+            entity = ModelEntity(mesh: mesh, materials: [material])
+            entity.generateCollisionShapes(recursive: false)
+        }
         entity.name = name
         entity.position = position
 
-        // 터치 인식을 위한 충돌체 설정
-        entity.generateCollisionShapes(recursive: false)
         // 터치 입력 수신이 가능하도록 설정
         entity.components.set(InputTargetComponent())
         // 생성된 3D 엔티티의 컴포넌트에 현재 구조체 데이터(self) 저장

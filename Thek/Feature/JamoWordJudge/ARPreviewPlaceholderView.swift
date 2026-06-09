@@ -66,15 +66,11 @@ struct ARCameraView: UIViewRepresentable {
 // MARK: - AR Preview View
 
 struct ARPreviewPlaceholderView: View {
-    let word: String
-    private var gameViewModel = GameViewModel()
-
     @StateObject private var arViewModel = ARCaptureViewModel()
-    @Bindable var alphabetCardManager: AlphabetCardManager
+    @ObservedObject var gameViewModel: GameViewModel
     
-    init(word: String, alphabetCardManager: AlphabetCardManager) {
-        self.word = word
-        self.alphabetCardManager = alphabetCardManager
+    init(gameViewModel: GameViewModel) {
+        self.gameViewModel = gameViewModel
     }
     
     private let columns = Array(
@@ -105,9 +101,9 @@ struct ARPreviewPlaceholderView: View {
                     
                     VStack(spacing: 12) {
                         Text(
-                            alphabetCardManager.gameState.currentWord.isEmpty
+                            gameViewModel.alphabetCardManager.gameState.currentWord.isEmpty
                             ? "단어 조각을 사용해 글자를 만들어보세요"
-                            : alphabetCardManager.gameState.currentWord
+                            : gameViewModel.alphabetCardManager.gameState.currentWord
                         )
                         .font(.dunggeunmo(size: 30))
                         .foregroundStyle(.black)
@@ -146,17 +142,17 @@ struct ARPreviewPlaceholderView: View {
                 }
                 
 // MARK: - 카드덱
-                AlphabetCardDeck(alphabetCardManager: alphabetCardManager)
+                AlphabetCardDeck(alphabetCardManager: gameViewModel.alphabetCardManager)
             }
-            if alphabetCardManager.gameState.showResultMessage {
-                Text(alphabetCardManager.gameState.resultMessage)
+            if gameViewModel.alphabetCardManager.gameState.showResultMessage {
+                Text(gameViewModel.alphabetCardManager.gameState.resultMessage)
                     .foregroundStyle(.white)
                     .clipShape(RoundedRectangle(cornerRadius: 12))
                     .padding(.vertical, 50)
                     //문구 2초만 보이도록
                     .onAppear {
                         DispatchQueue.main.asyncAfter(deadline: .now() + 2) {
-                            alphabetCardManager.gameState.showResultMessage = false
+                            gameViewModel.alphabetCardManager.gameState.showResultMessage = false
                         }
                     }
             }
@@ -167,6 +163,6 @@ struct ARPreviewPlaceholderView: View {
 // MARK: - Preview
 
 #Preview {
-    var alphabetCardManager: AlphabetCardManager = .init()
-    ARPreviewPlaceholderView(word: "", alphabetCardManager: alphabetCardManager)
+    var gameViewModel: GameViewModel = .init()
+    ARPreviewPlaceholderView(gameViewModel: gameViewModel)
 }

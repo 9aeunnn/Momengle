@@ -15,7 +15,7 @@ final class GameViewModel: ObservableObject {
     @Published private(set) var myRank: Int = 1
     @Published private(set) var playerNames: [String: String] = [:]
     
-    var alphabetCardManager = AlphabetCardManager()
+    @Published var alphabetCardManager = AlphabetCardManager()
     private var multipeerManager = MultipeerConnectivityManager.shared
     
     private let dictionaryChecker = WordJsonRepository()
