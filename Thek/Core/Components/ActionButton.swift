@@ -10,33 +10,43 @@ import SwiftUI
 struct ActionButton: View {
     let title: String
     let titleColor: Color
+    
     let backgroundColor: Color
-    let borderColor: Color
-
+    
+    let innerBorderColor: Color
+    let outerBorderColor: Color
+    
+    let pixelSize: CGFloat
+    
     init(
         title: String,
         titleColor: Color = .black,
         backgroundColor: Color,
-        borderColor: Color
+        innerBorderColor: Color,
+        outerBorderColor: Color,
+        pixelSize: CGFloat
     ) {
         self.title = title
         self.titleColor = titleColor
         self.backgroundColor = backgroundColor
-        self.borderColor = borderColor
+        self.innerBorderColor = innerBorderColor
+        self.outerBorderColor = outerBorderColor
+        self.pixelSize = pixelSize
     }
     
     var body: some View {
         Text(title)
-            .padding(.vertical, 17)
-            .font(.dunggeunmo(size: 24))
+            .momengleFont(.h2)
             .foregroundStyle(titleColor)
             .frame(maxWidth: .infinity)
+            .frame(height: 60)
             .background(backgroundColor)
             .cornerRadius(10)
-            .overlay {
-                RoundedRectangle(cornerRadius: 10)
-                    .stroke(borderColor, lineWidth: 2)
-            }
+            .pixelBorder(
+                borderColor: innerBorderColor,
+                outerBorderColor: outerBorderColor,
+                pixel: pixelSize
+            )
     }
 }
 
@@ -45,6 +55,8 @@ struct ActionButton: View {
         title: "방장 참여",
         titleColor: .black,
         backgroundColor: .green200,
-        borderColor: .green100
+        innerBorderColor: .primary300,
+        outerBorderColor: .red,
+        pixelSize: 3
     )
 }

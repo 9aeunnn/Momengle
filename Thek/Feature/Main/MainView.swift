@@ -11,21 +11,22 @@ import RoomPlan
 struct MainView: View {
     @State private var isMoveToRoomPlan = false
     @State private var isShowingRoomPlanUnsupportedAlert = false
+    @State private var isBouncing: Bool = false
     
     private var isRoomPlanSupported: Bool {
         RoomCaptureSession.isSupported
     }
-    @State private var isBouncing: Bool = false
+    
     var body: some View {
         NavigationStack {
             ZStack {
-                Image("MainBackground")
+                Image(.mainBackground)
                     .resizable()
                     .scaledToFill()
                     .ignoresSafeArea()
                 
-                VStack(alignment: .center) {
-                    Image("AppLogo")
+                VStack(alignment: .center, spacing: 0) {
+                    Image(.appLogo)
                         .resizable()
                         .scaledToFit()
                         .offset(y: isBouncing ? 15 : -15)
@@ -38,8 +39,7 @@ struct MainView: View {
                     
                     Spacer()
                     
-                    VStack(spacing: 51) {
-                        
+                    VStack(spacing: 52) {
                         Button {
                             if isRoomPlanSupported {
                                 isMoveToRoomPlan = true
@@ -47,55 +47,46 @@ struct MainView: View {
                                 isShowingRoomPlanUnsupportedAlert = true
                             }
                         } label: {
-                            Text("방장 참여")
-                                .font(.custom("DungGeunMo", size: 24))
-                                .foregroundStyle(.black)
-                                .frame(maxWidth: .infinity)
-                                .padding(.vertical, 20)
-                                .pixelBorder(
-                                    backgroundColor: .primary900,
-                                    borderColor: .primary100.opacity(0.7),
-                                    outerBorderColor: .gray800,
-                                    pixel: 4
-                                )
-                            
+                            ActionButton(
+                                title: "방장 참여",
+                                titleColor: .black,
+                                backgroundColor: .primary900,
+                                innerBorderColor: .primary100.opacity(0.7),
+                                outerBorderColor: .gray800,
+                                pixelSize: 4
+                            )
                         }
                         
                         NavigationLink {
-                            WaitingInvitationView(role: .guest)
+                            WaitingInvitationView()
                         } label: {
-                            Text("팀원 참여")
-                                .font(.custom("DungGeunMo", size: 24))
-                                .foregroundStyle(.black)
-                                .frame(maxWidth: .infinity)
-                                .padding(.vertical, 20)
-                                .pixelBorder(
-                                    backgroundColor: .secondary700,
-                                    borderColor: .secondary300.opacity(0.7),
-                                    outerBorderColor: .gray800,
-                                    pixel: 4
-                                )
+                            ActionButton(
+                                title: "팀원 참여",
+                                titleColor: .black,
+                                backgroundColor: .secondary700,
+                                innerBorderColor: .secondary300.opacity(0.7),
+                                outerBorderColor: .gray800,
+                                pixelSize: 4
+                            )
                         }
                     }
                     .padding(.horizontal, 42)
                 }
-                .padding(.vertical, 88)
+                .padding(.vertical, 100)
             }
             .roomPlanUnsupportedAlert(isPresented: $isShowingRoomPlanUnsupportedAlert)
             .navigationDestination(isPresented: $isMoveToRoomPlan) {
                 RoomPlanView()
             }
-            .frame(maxHeight: .infinity)
-            .ignoresSafeArea()
-            .onAppear(perform: {
-                DispatchQueue.main.asyncAfter(deadline: .now() + 3, execute: {
-                    isBouncing = true
-                })
-            })
+            .onAppear {
+                isBouncing = true
+            }
+            .onDisappear {
+                isBouncing = false
+            }
         }
     }
 }
-
 
 #Preview {
     MainView()

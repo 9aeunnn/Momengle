@@ -14,16 +14,27 @@ struct RoomPlanView: View {
     @StateObject private var roomPlanViewModel = RoomPlanViewModel()
     @State private var isMoveToPeerInvitation = false
     
-    
     var body: some View {
         ZStack(alignment: .bottom) {
             RoomCaptureManager(roomPlanViewModel: roomPlanViewModel)
                 .ignoresSafeArea()
             
             if roomPlanViewModel.isScanFinished {
-                Button("다시하기") {
+                Button {
                     roomPlanViewModel.retrySession()
+                } label: {
+                    ActionButton(
+                        title: "다시하기",
+                        titleColor: .white,
+                        backgroundColor: .red200,
+                        innerBorderColor: .red100,
+                        outerBorderColor: .red200,
+                        pixelSize: 3,
+                    )
                 }
+                .momengleFont(.h2)
+                .frame(maxWidth: .infinity)
+                .padding(.horizontal, 35)
             }
         }
         .toolbar {

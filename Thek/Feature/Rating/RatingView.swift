@@ -9,29 +9,44 @@ import SwiftUI
 
 struct RatingView: View {
     @Environment(\.dismiss) private var dismiss
+    
+    let players: [RatingPlayer]
+    
+    @State private var isCardVisible = false
+    @State private var visiblePlayerIDs: Set<String> = []
 
     var body: some View {
         ZStack {
             Color.secondary100
                 .ignoresSafeArea(.all)
 
-            VStack(spacing: 20) {
-                Spacer(minLength: 55)
-
-                //MARK: 순위표
+            VStack {
                 ZStack(alignment: .top) {
-                    //카드 테두리
-                    Rectangle()
-                        .fill(Color.white)
-                        .pixelBorder(
-                            backgroundColor: .white,
-                            borderColor: .secondary600,
-                            outerBorderColor: .secondary800,
-                            pixel: 4
-                        )
-                        .frame(height: 450)
-
-                    //게임 결과 텍스트
+                    VStack(spacing: 16) {
+                        ForEach(players) { player in
+                            RatingDetailView(player: player)
+                                .opacity(visiblePlayerIDs.contains(player.id) ? 1 : 0)
+                                .offset(y: visiblePlayerIDs.contains(player.id) ? 0 : 20)
+                                .scaleEffect(visiblePlayerIDs.contains(player.id) ? 1 : 0.95)
+                        }
+                    }
+                    .padding(.vertical, 33)
+                    .padding(.horizontal, 19)
+                    .frame(height: 410, alignment: .top)
+                    .background {
+                        Rectangle()
+                            .fill(Color.white)
+                            .pixelBorder(
+                                backgroundColor: .white,
+                                borderColor: .secondary600,
+                                outerBorderColor: .secondary800,
+                                pixel: 4
+                            )
+                    }
+                    .opacity(isCardVisible ? 1 : 0)
+                    .offset(y: isCardVisible ? 0 : 30)
+                    .scaleEffect(isCardVisible ? 1 : 0.96)
+                    
                     Text("게임 결과")
                         .font(.dunggeunmo(size: 19))
                         .foregroundStyle(.white)
@@ -43,26 +58,15 @@ struct RatingView: View {
                             outerBorderColor: .secondary900,
                             pixel: 4
                         )
-                        .offset(y: -19)
-
-                    VStack(spacing: 12) {
-                        Spacer()
-                        ForEach(players, id: \.rank) { player in
-                            RatingDetailView(player: player)
-                        }
-
-                        Spacer()
-                    }
-                    .padding()
+                        .offset(y: isCardVisible ? -15 : -5)
+                        .opacity(isCardVisible ? 1 : 0)
                 }
                 .padding(.horizontal, 16)
 
                 Spacer()
 
-                //MARK: 하단 버튼
                 VStack {
-                    HStack(spacing: 30) {
-
+                    HStack(spacing: 20) {
                         Button(action: {
                             NotificationCenter.default.post(
                                 name: AppNotification.moveToMainView,
@@ -71,8 +75,8 @@ struct RatingView: View {
                         }, label: {
                             Text("나가기")
                                 .foregroundStyle(.white)
-                                .font(.dunggeunmo(size: 24))
-                                .frame(width: 156, height: 61)
+                                .momengleFont(.h2)
+                                .frame(maxWidth: .infinity, maxHeight: 61)
                                 .pixelBorder(
                                     backgroundColor: .secondary700,
                                     borderColor: .secondary700,
@@ -86,8 +90,8 @@ struct RatingView: View {
                         }, label: {
                             Text("다시하기")
                                 .foregroundStyle(.white)
-                                .font(.dunggeunmo(size: 24))
-                                .frame(width: 156, height: 61)
+                                .momengleFont(.h2)
+                                .frame(maxWidth: .infinity, maxHeight: 61)
                                 .pixelBorder(
                                     backgroundColor: .primary700,
                                     borderColor: .primary700,
@@ -96,17 +100,51 @@ struct RatingView: View {
                                 )
                         })
                     }
-
-                    Spacer()
                 }
+                .padding(.horizontal, 35)
             }
-            .padding(.top, 19)
+            .padding(.vertical, 43)
+        }
+        .task {
+            await startRankingAnimation()
+        }
+    }
+    
+    @MainActor
+    private func startRankingAnimation() async {
+        let backgroundDelay = 0.25
+        let cardDelay = 0.12
+        
+        // 애니메이션 초기 상태
+        visiblePlayerIDs = []
+        isCardVisible = false
+        
+        // 순위표 카드 등장
+        withAnimation(.spring(response: 0.45, dampingFraction: 0.75)) {
+            isCardVisible = true
+        }
+        
+        // 배경 등장 후 순위 카드 순서대로 등장
+        try? await Task.sleep(for: .seconds(backgroundDelay))
+        
+        for player in players {
+            guard !Task.isCancelled else { return }
+            
+            withAnimation(.spring(response: 0.4, dampingFraction: 0.75)) {
+                _ = visiblePlayerIDs.insert(player.id)
+            }
+            
+            try? await Task.sleep(for: .seconds(cardDelay))
         }
     }
 }
 
 #Preview {
-    RatingView()
+    RatingView(players: [
+        RatingPlayer(peerID: "100", rank: 1, name: "Player One", score: 1111),
+        RatingPlayer(peerID: "101", rank: 2, name: "Player Two", score: 950),
+        RatingPlayer(peerID: "102", rank: 3, name: "Player Three", score: 700)
+    ])
 }
 
 

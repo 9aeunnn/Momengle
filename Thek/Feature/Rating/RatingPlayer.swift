@@ -7,16 +7,13 @@
 
 import Foundation
 
-struct RatingPlayer {
+struct RatingPlayer: Identifiable {
+    let peerID: String
     let rank: Int
     let name: String
-    let score: Int 
+    let score: Int
+    
+    var id: String {
+        peerID
+    }
 }
-
-
-let players: [RatingPlayer] = [
-    RatingPlayer(rank: 1, name: "Player One", score: 1111),
-    RatingPlayer(rank: 2, name: "Player One", score: 1111),
-    RatingPlayer(rank: 3, name: "Player One", score: 1111),
-    RatingPlayer(rank: 4, name: "Player One", score: 1111)
-]
