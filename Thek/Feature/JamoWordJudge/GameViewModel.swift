@@ -6,10 +6,10 @@
 //
 
 import Foundation
-import Combine
+import Observation
 
-// TODO: - 획득한 자음,모음 데이터로 수정 예정
-final class GameViewModel: ObservableObject {
+@Observable
+final class GameViewModel {
     var alphabetCardManager = AlphabetCardManager()
     
     private let dictionaryChecker = WordJsonRepository()
