@@ -49,8 +49,6 @@ struct GameTopBarView: View {
             }
         }
         .frame(width: 350, height: 40)
-        
-//        .pixelBorder(backgroundColor: .primary100.opacity(0.85), borderColor: .primary100, outerBorderColor: .primary900, pixel: 2)
         .padding(.top, 15)
         .padding(.horizontal, 12)
         
