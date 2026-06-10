@@ -65,43 +65,25 @@ struct RatingView: View {
 
                 Spacer()
 
-                VStack {
-                    HStack(spacing: 20) {
-                        Button(action: {
-                            NotificationCenter.default.post(
-                                name: AppNotification.moveToMainView,
-                                object: nil
-                            )
-                        }, label: {
-                            Text("나가기")
-                                .foregroundStyle(.white)
-                                .momengleFont(.h2)
-                                .frame(maxWidth: .infinity, maxHeight: 61)
-                                .pixelBorder(
-                                    backgroundColor: .secondary700,
-                                    borderColor: .secondary700,
-                                    outerBorderColor: .secondary900,
-                                    pixel: 4
-                                )
-                        })
+                Button(action: {
+                    NotificationCenter.default.post(
+                        name: AppNotification.moveToMainView,
+                        object: nil
+                    )
+                }, label: {
+                    Text("나가기")
+                        .foregroundStyle(.white)
+                        .momengleFont(.h2)
+                        .frame(maxWidth: .infinity, maxHeight: 61)
+                        .background(.red200)
+                        .pixelBorder(
+                            borderColor: .red100,
+                            outerBorderColor: .red200,
+                            pixel: 3
+                        )
+                })
+                .padding(.horizontal, 16)
 
-                        Button(action: {
-                            dismiss()
-                        }, label: {
-                            Text("다시하기")
-                                .foregroundStyle(.white)
-                                .momengleFont(.h2)
-                                .frame(maxWidth: .infinity, maxHeight: 61)
-                                .pixelBorder(
-                                    backgroundColor: .primary700,
-                                    borderColor: .primary700,
-                                    outerBorderColor: .primary900,
-                                    pixel: 4
-                                )
-                        })
-                    }
-                }
-                .padding(.horizontal, 35)
             }
             .padding(.vertical, 43)
         }
