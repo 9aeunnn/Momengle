@@ -11,6 +11,8 @@ import Observation
 @MainActor
 @Observable
 final class ToastManager {
+    static let shared = ToastManager()
+    
     private(set) var message: String?
     private(set) var isPresented = false
     
