@@ -64,8 +64,8 @@ struct ARPlayingView: View {
             .ignoresSafeArea()
 
             VStack {
-                GameTopBarView(timerManager: timerManager, rank: gameViewModel.myRank)
-
+                GameTopBarView(timerManager: timerManager, rank: gameViewModel.myRank, score: gameViewModel.alphabetCardManager.gameState.score)
+                .offset(y: -20)
                 Spacer()
 
                 AlphabetCardDeck(alphabetCardManager: gameViewModel.alphabetCardManager)

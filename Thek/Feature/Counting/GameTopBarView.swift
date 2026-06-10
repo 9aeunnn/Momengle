@@ -10,48 +10,54 @@ import SwiftUI
 struct GameTopBarView: View {
     var timerManager: GameTimerManager
     let rank: Int
+    let score: Int
     
     var body: some View {
-        HStack {
-            HStack(spacing: 25) {
-                Image("Clock")
-                    .foregroundStyle(.white)
-                    .frame(width: 36, height: 36)
-                
-                Text(timerManager.formatTime())
-                    .font(.dunggeunmo(size: 24))
-                    .bold()
-                    .foregroundColor(.black)
-                    .offset(x: -16)
-            }
-            .frame(width: 125, height: 48)
-            .pixelBorder(backgroundColor: .secondary100, borderColor: .secondary100, outerBorderColor: .secondary900,  pixel: 3)
-            
-            Spacer()
-            
-            HStack(spacing: 13) {
-                Text("현재")
-                    .font(.dunggeunmo(size: 21))
-                    .bold()
-                    .foregroundColor(.black)
-                    
-                
+        HStack(spacing: 35) {
+            // 이미지랑 텍스트 사이 간격을 좁히기 위해서 HStack 사용
+            HStack(spacing: 5) {
+                Image("Rank")
+                    .resizable()
+                    .scaledToFit()
+                    .frame(width: 20, height: 20)
                 Text("\(rank)등")
-                    .font(.dunggeunmo(size: 21))
+                    .font(.dunggeunmo(size: 20))
                     .bold()
-                    .foregroundColor(.black)
+                    .foregroundColor(.gray800)
             }
-            .frame(width: 125, height: 48)
-            .pixelBorder(backgroundColor: .primary100, borderColor: .primary100, outerBorderColor: .primary900, pixel: 3)
+            
+            HStack(spacing: 5) {
+                Image("Timer")
+                    .resizable()
+                    .scaledToFit()
+                    .frame(width: 20, height: 20)
+                Text(timerManager.formatTime())
+                    .font(.dunggeunmo(size: 20))
+                    .bold()
+                    .foregroundColor(.gray800)
+            }
+            
+            HStack(spacing: 5) {
+                Image("Score")
+                    .resizable()
+                    .scaledToFit()
+                    .frame(width: 20, height: 20)
+                Text("\(score.formatted())점")
+                    .font(.dunggeunmo(size: 20))
+                    .bold()
+                    .foregroundColor(.gray800)
+            }
         }
+        .frame(width: 350, height: 40)
         .padding(.top, 15)
         .padding(.horizontal, 12)
+        
     }
 }
 
 
 #Preview {
     ZStack {
-        GameTopBarView(timerManager: GameTimerManager(), rank: 1)
+        GameTopBarView(timerManager: GameTimerManager(), rank: 1, score: 100)
     }
 }
