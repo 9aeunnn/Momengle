@@ -68,7 +68,7 @@ struct ARPlayingView: View {
                 .offset(y: -20)
                 Spacer()
 
-                AlphabetCardDeck(alphabetCardManager: gameViewModel.alphabetCardManager)
+                AlphabetCardDeck(alphabetCardManager: gameViewModel.alphabetCardManager, isCardClickable: false)
             }
 
             if !isStarted {
@@ -83,13 +83,6 @@ struct ARPlayingView: View {
             if showOverlay {
                 if let currentSelectedPiece {
                     GettingCardEffectOverlay(piece: currentSelectedPiece)
-                        .onAppear {
-                            DispatchQueue.main.asyncAfter(deadline: .now() + 1.0) {
-                                withAnimation {
-                                    showOverlay = false
-                                }
-                            }
-                        }
                 }
             }
             
@@ -108,8 +101,29 @@ struct ARPlayingView: View {
         .onReceive(multipeerManager.$receivedMessage.compactMap { $0 }) { message in
             handleReceivedMessage(message)
         }
+        
+        .onChange(of: currentSelectedPiece) { oldValue, newValue in
+            // 새로운 카드가 선택되었을 때만 작동 (newValue 사용)
+            guard newValue != nil else { return }
+            
+            withAnimation {
+                showOverlay = true
+            }
+            
+            Task {
+                try? await Task.sleep(nanoseconds: 1_000_000_000) // 1초
+                
+                await MainActor.run {
+                    withAnimation {
+                        showOverlay = false
+                        currentSelectedPiece = nil
+                    }
+                }
+            }
+
         .navigationDestination(isPresented: $isAnswerZonePresented) {
             ARPreviewPlaceholderView(gameViewModel: gameViewModel)
+
         }
     }
 
@@ -313,7 +327,7 @@ final class ARCoordinator: NSObject {
             return BoxPositionData(
                 id: i,
                 x: Float.random(in: -halfWidth...halfWidth),
-                y: Float.random(in: (floor ?? 0) + 1.0 ... (floor ?? 0) + 2.0),
+                y: Float.random(in: (floor ?? 0) - 0.5 ... (floor ?? 0) + 1.5),
                 z: Float.random(in: -halfDepth...halfDepth),
                 alphabet: alphabet,
                 isBlue: isBlue

@@ -152,8 +152,9 @@ struct ARPreviewPlaceholderView: View {
                 }
                 
                 // MARK: - 카드덱
-                AlphabetCardDeck(alphabetCardManager: gameViewModel.alphabetCardManager)
-                    .padding(.bottom, 35)
+                AlphabetCardDeck(alphabetCardManager: gameViewModel.alphabetCardManager, isCardClickable: true)
+                  .padding(.bottom, 35)
+
             }
         }
         .ignoresSafeArea()
