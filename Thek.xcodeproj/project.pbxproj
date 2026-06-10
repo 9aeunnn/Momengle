@@ -50,7 +50,6 @@
 		EC8B0BA72FD06C33007681EC /* HangulData.swift in Sources */ = {isa = PBXBuildFile; fileRef = EC8B0B952FD06C33007681EC /* HangulData.swift */; };
 		EC8B0BA82FD06C33007681EC /* SyllableParser.swift in Sources */ = {isa = PBXBuildFile; fileRef = EC8B0B962FD06C33007681EC /* SyllableParser.swift */; };
 		EC8B0BA92FD06C33007681EC /* WordBuilder.swift in Sources */ = {isa = PBXBuildFile; fileRef = EC8B0B972FD06C33007681EC /* WordBuilder.swift */; };
-		EC8B0BAA2FD06C33007681EC /* GameState.swift in Sources */ = {isa = PBXBuildFile; fileRef = EC8B0B992FD06C33007681EC /* GameState.swift */; };
 		EC8B0BAB2FD06C33007681EC /* JamoPiece.swift in Sources */ = {isa = PBXBuildFile; fileRef = EC8B0B9A2FD06C33007681EC /* JamoPiece.swift */; };
 		EC8B0BAC2FD06C33007681EC /* JamoType.swift in Sources */ = {isa = PBXBuildFile; fileRef = EC8B0B9B2FD06C33007681EC /* JamoType.swift */; };
 		EC8B0BAD2FD06C33007681EC /* JudgeResult.swift in Sources */ = {isa = PBXBuildFile; fileRef = EC8B0B9C2FD06C33007681EC /* JudgeResult.swift */; };
@@ -107,7 +106,6 @@
 		EC8B0B952FD06C33007681EC /* HangulData.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HangulData.swift; sourceTree = "<group>"; };
 		EC8B0B962FD06C33007681EC /* SyllableParser.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SyllableParser.swift; sourceTree = "<group>"; };
 		EC8B0B972FD06C33007681EC /* WordBuilder.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WordBuilder.swift; sourceTree = "<group>"; };
-		EC8B0B992FD06C33007681EC /* GameState.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GameState.swift; sourceTree = "<group>"; };
 		EC8B0B9A2FD06C33007681EC /* JamoPiece.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = JamoPiece.swift; sourceTree = "<group>"; };
 		EC8B0B9B2FD06C33007681EC /* JamoType.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = JamoType.swift; sourceTree = "<group>"; };
 		EC8B0B9C2FD06C33007681EC /* JudgeResult.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = JudgeResult.swift; sourceTree = "<group>"; };
@@ -245,7 +243,6 @@
 		EC8B0B9D2FD06C33007681EC /* Models */ = {
 			isa = PBXGroup;
 			children = (
-				EC8B0B992FD06C33007681EC /* GameState.swift */,
 				EC8B0B9A2FD06C33007681EC /* JamoPiece.swift */,
 				EC8B0B9B2FD06C33007681EC /* JamoType.swift */,
 				EC8B0B9C2FD06C33007681EC /* JudgeResult.swift */,
@@ -456,7 +453,6 @@
 				CCBBDE522FD2770A00988641 /* AlphabetCardManager.swift in Sources */,
 				ECFB05582FD595370065191E /* MomengleFont.swift in Sources */,
 				D113FD412FD15FC700B0E66F /* GameTimerManager.swift in Sources */,
-				EC8B0BAA2FD06C33007681EC /* GameState.swift in Sources */,
 				EC8B0BAB2FD06C33007681EC /* JamoPiece.swift in Sources */,
 				EC8B0BAC2FD06C33007681EC /* JamoType.swift in Sources */,
 				EC876F742FD0830100CB74B6 /* TypingLoadingText.swift in Sources */,
