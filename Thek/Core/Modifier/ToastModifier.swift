@@ -8,7 +8,7 @@
 import SwiftUI
 
 struct ToastModifier: ViewModifier {
-    @Environment(ToastManager.self) private var toastManager
+    @State private var toastManager = ToastManager.shared
     
     func body(content: Content) -> some View {
         content

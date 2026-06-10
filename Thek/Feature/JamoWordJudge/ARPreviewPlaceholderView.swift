@@ -66,8 +66,6 @@ struct ARCameraView: UIViewRepresentable {
 // MARK: - AR Preview View
 
 struct ARPreviewPlaceholderView: View {
-    @Environment(ToastManager.self) private var toastManager
-    
     @State private var timerManager = GameTimerManager.shared
     @StateObject private var arViewModel = ARCaptureViewModel()
     @ObservedObject var gameViewModel: GameViewModel
@@ -163,7 +161,7 @@ struct ARPreviewPlaceholderView: View {
         ) { _, newValue in
             guard newValue else { return }
             
-            toastManager.show(gameViewModel.alphabetCardManager.resultMessage)
+            ToastManager.shared.show(gameViewModel.alphabetCardManager.resultMessage)
             
             gameViewModel.alphabetCardManager.showResultMessage = false
         }

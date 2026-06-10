@@ -14,8 +14,6 @@ import Combine
 
 // MARK: [6.4 Riolu] 작업추가
 struct ARPlayingView: View {
-    @Environment(ToastManager.self) private var toastManager
-    
     @State private var cameraAnchor: AnchorEntity?
     @State private var showOverlay = false
     @State private var currentSelectedPiece: JamoPiece?
@@ -53,7 +51,7 @@ struct ARPlayingView: View {
                     withAnimation { showOverlay = true }
                 },
                 onTooFar: {
-                    toastManager.show("상자가 너무 멀어요")
+                    ToastManager.shared.show("상자가 너무 멀어요")
                 },
                 onCoordinatorReady: { coordinator in
                     arCoordinator = coordinator
