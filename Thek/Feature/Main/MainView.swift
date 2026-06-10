@@ -57,9 +57,9 @@ struct MainView: View {
                                 ActionButton(
                                     title: "방장 참여",
                                     titleColor: .black,
-                                    backgroundColor: .primary900,
-                                    innerBorderColor: .primary100.opacity(0.7),
-                                    outerBorderColor: .gray800,
+                                    backgroundColor: .primary700,
+                                    innerBorderColor: .primary300,
+                                    outerBorderColor: .primary900,
                                     pixelSize: 4
                                 )
                             }
@@ -71,8 +71,8 @@ struct MainView: View {
                                     title: "팀원 참여",
                                     titleColor: .black,
                                     backgroundColor: .secondary700,
-                                    innerBorderColor: .secondary300.opacity(0.7),
-                                    outerBorderColor: .gray800,
+                                    innerBorderColor: .secondary300,
+                                    outerBorderColor: .secondary900,
                                     pixelSize: 4
                                 )
                             }
