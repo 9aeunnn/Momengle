@@ -297,15 +297,10 @@ extension PeerInvitationView {
             ActionButton(
                 title: "게임 시작",
                 titleColor: .white,
-                backgroundColor: peerInvitationViewModel.areAllGuestsReady ? .gray500 : .red200,
-                innerBorderColor: .white,
-                outerBorderColor: .white,
+                backgroundColor: peerInvitationViewModel.areAllGuestsReady ? .red200 : .gray500,
+                innerBorderColor: peerInvitationViewModel.areAllGuestsReady ? .red100 : .gray400,
+                outerBorderColor: peerInvitationViewModel.areAllGuestsReady ? .red200 : .gray500,
                 pixelSize: 3
-            )
-            .pixelBorder(
-                borderColor: .red100,
-                outerBorderColor: .red200,
-                pixel: 3
             )
         }
         .navigationDestination(isPresented: $isMoveToARPlaying) {
@@ -321,14 +316,9 @@ extension PeerInvitationView {
                 title: peerInvitationViewModel.isReady ? "준비 완료" : "준비 하기",
                 titleColor: .white,
                 backgroundColor: peerInvitationViewModel.isReady ? .gray500 : .red200,
-                innerBorderColor: .white,
-                outerBorderColor: .white,
-                pixelSize: 3
-            )
-            .pixelBorder(
-                borderColor: peerInvitationViewModel.isReady ? .gray400 : .red100,
+                innerBorderColor: peerInvitationViewModel.isReady ? .gray400 : .red100,
                 outerBorderColor: peerInvitationViewModel.isReady ? .gray600 : .red200,
-                pixel: 3
+                pixelSize: 3
             )
         }
     }
