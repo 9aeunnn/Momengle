@@ -5,8 +5,10 @@
 > 친구들과 함께하는 상황에서
 Spatial Computing(iOS) 기술로 공간 상의 흩어진 자음, 모음을 모아 더 많은 단어를 조합하는 사람이 우승하는 게임 앱
 
-![Static Badge](https://img.shields.io/badge/Swift%205.0)
-![Static Badge](https://img.shields.io/badge/Xcode%2026.4)
+![Swift](https://img.shields.io/badge/Swift-5.0-orange)
+![iOS](https://img.shields.io/badge/iOS-18.0-lightgrey)
+![Xcode](https://img.shields.io/badge/Xcode-26.4-blue)
+
 
 ---
 
