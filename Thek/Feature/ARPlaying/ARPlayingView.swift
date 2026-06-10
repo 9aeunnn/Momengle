@@ -85,13 +85,6 @@ struct ARPlayingView: View {
             if showOverlay {
                 if let currentSelectedPiece {
                     GettingCardEffectOverlay(piece: currentSelectedPiece)
-                        .onAppear {
-                            DispatchQueue.main.asyncAfter(deadline: .now() + 1.0) {
-                                withAnimation {
-                                    showOverlay = false
-                                }
-                            }
-                        }
                 }
             }
             
@@ -116,6 +109,26 @@ struct ARPlayingView: View {
         // [6.4 Riolu] Multipeer로 받은 메시지 감지
         .onReceive(multipeerManager.$receivedMessage.compactMap { $0 }) { message in
             handleReceivedMessage(message)
+        }
+        
+        .onChange(of: currentSelectedPiece) { oldValue, newValue in
+            // 새로운 카드가 선택되었을 때만 작동 (newValue 사용)
+            guard newValue != nil else { return }
+            
+            withAnimation {
+                showOverlay = true
+            }
+            
+            Task {
+                try? await Task.sleep(nanoseconds: 1_000_000_000) // 1초
+                
+                await MainActor.run {
+                    withAnimation {
+                        showOverlay = false
+                        currentSelectedPiece = nil
+                    }
+                }
+            }
         }
     }
 
