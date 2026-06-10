@@ -30,13 +30,6 @@ struct ToastModifier: ViewModifier {
                         .padding(.top, 8)
                         .transition(.move(edge: .top).combined(with: .opacity))
                         .zIndex(1)
-//                        .onAppear {
-//                            DispatchQueue.main.asyncAfter(deadline: .now() + self.duration) {
-//                                withAnimation(.easeInOut(duration: 0.3)) {
-//                                    self.message = nil
-//                                }
-//                            }
-//                        }
                 }
             }
             .animation(.easeInOut(duration: 0.3), value: toastManager.isPresented)
