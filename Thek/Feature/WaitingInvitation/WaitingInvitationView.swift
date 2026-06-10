@@ -29,7 +29,7 @@ struct WaitingInvitationView: View {
         .navigationDestination(
             isPresented: $waitingInvitationViewModel.shouldNavigateToGameRoom
         ) {
-            PeerInvitationView(role: .guest)
+            PeerInvitationView(playerRole: .guest)
         }
         .onAppear {
             rotate = true
