@@ -16,17 +16,20 @@ struct PeerInvitationView: View {
         GridItem(.flexible())
     ]
     
-    let role: PlayerRole
-    let roomPlanModel: RoomPlanModel?
+    private let playerRole: PlayerRole
+    private let roomPlanModel: RoomPlanModel?
 
-    init(role: PlayerRole, roomPlanModel: RoomPlanModel? = nil) {
-        self.role = role
+    init(
+        playerRole: PlayerRole,
+        roomPlanModel: RoomPlanModel? = nil
+    ) {
+        self.playerRole = playerRole
         self.roomPlanModel = roomPlanModel
 
         // FIXME: - 더 고민 필요
         /// role을 이용해 PeerInvitationViewModel을 생성하고, 그 객체를 SwiftUI의 @StateObject가 관리하도록 설정하는 코드
         _peerInvitationViewModel = StateObject(
-            wrappedValue: PeerInvitationViewModel(role: role)
+            wrappedValue: PeerInvitationViewModel(role: playerRole)
         )
     }
 
@@ -69,7 +72,7 @@ struct PeerInvitationView: View {
             get: { peerInvitationViewModel.isGameStarted },
             set: { _ in }
         )) {
-            ARPlayingView(role: role, roomPlanModel: roomPlanModel)
+            ARPlayingView(role: playerRole, roomPlanModel: roomPlanModel)
         }
     }
 }
@@ -279,7 +282,7 @@ extension PeerInvitationView {
     
     @ViewBuilder
     private var bottomButton: some View {
-        if role == .host {
+        if playerRole == .host {
             hostButton
         } else {
             guestReadyButton
@@ -306,7 +309,7 @@ extension PeerInvitationView {
             )
         }
         .navigationDestination(isPresented: $isMoveToARPlaying) {
-            ARPlayingView(role: role, roomPlanModel: roomPlanModel)
+            ARPlayingView(role: playerRole, roomPlanModel: roomPlanModel)
         }
     }
 
@@ -332,5 +335,5 @@ extension PeerInvitationView {
 }
 
 #Preview {
-    PeerInvitationView(role: .host)
+    PeerInvitationView(playerRole: .host)
 }
