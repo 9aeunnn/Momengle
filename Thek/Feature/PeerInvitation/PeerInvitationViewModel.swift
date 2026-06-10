@@ -29,6 +29,7 @@ final class PeerInvitationViewModel: ObservableObject {
     @Published private(set) var peerItems: [PeerItem] = []
     @Published private(set) var isReady = false
     @Published private(set) var isGameStarted = false
+    @Published private(set) var shouldDismissRoom = false
 
     var areAllGuestsReady: Bool {
         let guests = roomPlayers.filter { $0.role == .guest }
@@ -38,6 +39,7 @@ final class PeerInvitationViewModel: ObservableObject {
 
     private var invitedPeers: Set<MCPeerID> = []
     private var readyPeerIDs: Set<String> = []
+    private var hasLeftRoom = false
 
     private let multipeerConnectivityManager = MultipeerConnectivityManager.shared
     private var cancellables = Set<AnyCancellable>()
@@ -116,9 +118,16 @@ final class PeerInvitationViewModel: ObservableObject {
     }
 
     func disconnectIfNeededForLeavingRoom() {
-        guard role == .guest else { return }
         guard !isGameStarted else { return }
+        guard !hasLeftRoom else { return }
 
+        hasLeftRoom = true
+
+        if role == .host {
+            multipeerConnectivityManager.closeRoomAndDisconnect()
+            return
+        }
+        
         multipeerConnectivityManager.leaveRoomAndRestartAdvertising()
     }
 
@@ -269,6 +278,14 @@ final class PeerInvitationViewModel: ObservableObject {
             roomPlayers.removeAll { $0.id == message.displayName }
             updateRoomPlayers(from: multipeerConnectivityManager.connectedPeers)
             sendRoomStateIfHost()
+
+        case .roomClosed:
+            guard role == .guest else { return }
+
+            hasLeftRoom = true
+            multipeerConnectivityManager.disconnectSession()
+            multipeerConnectivityManager.startAdvertising()
+            shouldDismissRoom = true
         }
     }
 

@@ -105,6 +105,14 @@ final class MultipeerConnectivityManager: NSObject, ObservableObject {
         }
     }
 
+    func closeRoomAndDisconnect() {
+        sendRoomClosed()
+
+        DispatchQueue.main.asyncAfter(deadline: .now() + 0.3) { [weak self] in
+            self?.disconnectSession()
+        }
+    }
+
     func removeConnectedPeer(displayName: String) {
         connectedPeers.removeAll { $0.displayName == displayName }
     }
@@ -231,6 +239,15 @@ final class MultipeerConnectivityManager: NSObject, ObservableObject {
     func sendRoomLeft() {
         let message = GameSessionMessage(
             type: .roomLeft,
+            peerID: senderID,
+            displayName: myPeerID.displayName
+        )
+        send(message)
+    }
+
+    func sendRoomClosed() {
+        let message = GameSessionMessage(
+            type: .roomClosed,
             peerID: senderID,
             displayName: myPeerID.displayName
         )

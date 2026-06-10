@@ -8,6 +8,7 @@
 import SwiftUI
 
 struct PeerInvitationView: View {
+    @Environment(\.dismiss) private var dismiss
     @StateObject private var peerInvitationViewModel: PeerInvitationViewModel
     @State private var isMoveToARPlaying = false
 
@@ -67,6 +68,11 @@ struct PeerInvitationView: View {
         .onDisappear {
             peerInvitationViewModel.disconnectIfNeededForLeavingRoom()
             peerInvitationViewModel.stopBrowsing()
+        }
+        .onChange(of: peerInvitationViewModel.shouldDismissRoom) { _, shouldDismissRoom in
+            guard shouldDismissRoom else { return }
+
+            dismiss()
         }
         .toast(message: $peerInvitationViewModel.toastMessage)
         .navigationDestination(isPresented: Binding(
