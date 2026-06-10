@@ -6,19 +6,19 @@ import Combine
 // MARK: - AR 캡처 ViewModel
 final class ARCaptureViewModel: ObservableObject {
     @Published var capturedImage: UIImage?
-
+    
     weak var arView: ARView?
-
+    
     func capture() {
         guard let arView else { return }
-
+        
         arView.snapshot(saveToHDR: false) { image in
             DispatchQueue.main.async {
                 self.capturedImage = image
             }
         }
     }
-
+    
     func resetCapture() {
         capturedImage = nil
     }
@@ -28,7 +28,7 @@ final class ARCaptureViewModel: ObservableObject {
 
 struct JamoPieceView: View {
     let piece: JamoPiece
-
+    
     var body: some View {
         Text(piece.text)
             .font(.dunggeunmo(size: 25))
@@ -48,16 +48,16 @@ struct JamoPieceView: View {
 
 struct ARCameraView: UIViewRepresentable {
     @ObservedObject var viewModel: ARCaptureViewModel
-
+    
     func makeUIView(context: Context) -> ARView {
         let arView = ARView(frame: .zero)
-
+        
         let config = ARWorldTrackingConfiguration()
         config.planeDetection = [.horizontal, .vertical]
-
+        
         arView.session.run(config)
         viewModel.arView = arView
-
+        
         return arView
     }
     func updateUIView(_ uiView: ARView, context: Context) { }
@@ -83,18 +83,18 @@ struct ARPreviewPlaceholderView: View {
     var body: some View {
         ZStack {
             if let capturedImage = arViewModel.capturedImage {
-                            Image(uiImage: capturedImage)
-                                .resizable()
-                                .scaledToFill()
-                                .ignoresSafeArea()
-                        } else {
-                            ARCameraView(viewModel: arViewModel)
-                                .ignoresSafeArea()
-                        }
+                Image(uiImage: capturedImage)
+                    .resizable()
+                    .scaledToFill()
+                    .ignoresSafeArea()
+            } else {
+                ARCameraView(viewModel: arViewModel)
+                    .ignoresSafeArea()
+            }
             
             Color.white.opacity(0.5)
             GameTopBarView(timerManager: timerManager, rank: gameViewModel.myRank, score: gameViewModel.alphabetCardManager.score)
-            .offset(y: -360)
+                .offset(y: -360)
             Spacer()
             VStack {
                 Spacer()
@@ -125,7 +125,7 @@ struct ARPreviewPlaceholderView: View {
                     } label: {
                         Text("정답제출")
                             .padding(15)
-                        .font(.dunggeunmo(size: 17))
+                            .font(.dunggeunmo(size: 17))
                             .foregroundStyle(.black)
                     }
                     .pixelBorder(
@@ -133,14 +133,14 @@ struct ARPreviewPlaceholderView: View {
                         borderColor: .primary500,
                         outerBorderColor: .primary700,
                         pixel: 3
-                        )
+                    )
                     
                     Button {
                         gameViewModel.removeLastPieceFromBoard()
                     } label: {
                         Text("되돌리기")
                             .padding(15)
-                        .font(.dunggeunmo(size: 17))
+                            .font(.dunggeunmo(size: 17))
                             .foregroundStyle(.black)
                     }
                     .pixelBorder(
@@ -148,10 +148,10 @@ struct ARPreviewPlaceholderView: View {
                         borderColor: .red100,
                         outerBorderColor: .red200,
                         pixel: 3
-                        )
+                    )
                 }
                 
-// MARK: - 카드덱
+                // MARK: - 카드덱
                 AlphabetCardDeck(alphabetCardManager: gameViewModel.alphabetCardManager)
                     .padding(.bottom, 35)
             }
@@ -163,7 +163,7 @@ struct ARPreviewPlaceholderView: View {
         ) { _, newValue in
             if newValue {
                 toastMessage = gameViewModel.alphabetCardManager.resultMessage
-
+                
                 gameViewModel.alphabetCardManager.showResultMessage = false
             }
         }
@@ -174,7 +174,7 @@ struct ARPreviewPlaceholderView: View {
 
 #Preview {
     let gameViewModel = GameViewModel()
-
+    
     gameViewModel.alphabetCardManager.availablePieces = [
         JamoPiece(text: "ㅎ"),
         JamoPiece(text: "ㅏ"),
@@ -182,7 +182,7 @@ struct ARPreviewPlaceholderView: View {
         JamoPiece(text: "ㄱ"),
         JamoPiece(text: "ㅛ")
     ]
-
+    
     return ARPreviewPlaceholderView(
         gameViewModel: gameViewModel
     )
