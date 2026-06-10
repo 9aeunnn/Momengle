@@ -291,6 +291,8 @@ extension PeerInvitationView {
     
     private var hostButton: some View {
         Button {
+            guard peerInvitationViewModel.areAllGuestsReady else { return }
+
             peerInvitationViewModel.toggleGameStarted()
             isMoveToARPlaying = true
         } label: {
@@ -303,6 +305,7 @@ extension PeerInvitationView {
                 pixelSize: 3
             )
         }
+        .disabled(!peerInvitationViewModel.areAllGuestsReady)
         .navigationDestination(isPresented: $isMoveToARPlaying) {
             ARPlayingView(role: playerRole, roomPlanModel: roomPlanModel)
         }
