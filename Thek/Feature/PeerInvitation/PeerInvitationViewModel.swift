@@ -66,6 +66,17 @@ final class PeerInvitationViewModel: ObservableObject {
                 }
                 
                 invitedPeers.remove(peer)
+                readyPeerIDs.remove(peer.displayName)
+                
+                if role == .host {
+                    multipeerConnectivityManager.removeConnectedPeer(
+                        displayName: peer.displayName
+                    )
+                    roomPlayers.removeAll { $0.id == peer.displayName }
+                    updateRoomPlayers(from: multipeerConnectivityManager.connectedPeers)
+                    sendRoomStateIfHost()
+                }
+                
                 updatePeerItems(
                     from: multipeerConnectivityManager.foundPeers
                 )
@@ -102,6 +113,13 @@ final class PeerInvitationViewModel: ObservableObject {
 
     func stopBrowsing() {
         multipeerConnectivityManager.stopBrowsing()
+    }
+
+    func disconnectIfNeededForLeavingRoom() {
+        guard role == .guest else { return }
+        guard !isGameStarted else { return }
+
+        multipeerConnectivityManager.leaveRoomAndRestartAdvertising()
     }
 
     func invitePeer(_ item: PeerItem) {
@@ -242,6 +260,15 @@ final class PeerInvitationViewModel: ObservableObject {
         
         case .boxRemoved:
             break
+
+        case .roomLeft:
+            multipeerConnectivityManager.removeConnectedPeer(
+                displayName: message.displayName
+            )
+            readyPeerIDs.remove(message.displayName)
+            roomPlayers.removeAll { $0.id == message.displayName }
+            updateRoomPlayers(from: multipeerConnectivityManager.connectedPeers)
+            sendRoomStateIfHost()
         }
     }
 

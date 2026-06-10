@@ -49,6 +49,7 @@ enum GameSessionMessageType: String, Codable {
     case readyChanged
     case gameStarted
     case roomStateChanged
+    case roomLeft
     case objectPositions
     case worldMap
     case boxRemoved

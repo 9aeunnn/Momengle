@@ -65,6 +65,7 @@ struct PeerInvitationView: View {
             peerInvitationViewModel.startBrowsing()
         }
         .onDisappear {
+            peerInvitationViewModel.disconnectIfNeededForLeavingRoom()
             peerInvitationViewModel.stopBrowsing()
         }
         .toast(message: $peerInvitationViewModel.toastMessage)
@@ -269,7 +270,7 @@ extension PeerInvitationView {
                 .pixelBorder(
                     backgroundColor: isInvited ? .gray500 : .primary300,
                     borderColor: isInvited ? .gray400 : .primary100,
-                    outerBorderColor: isInvited ? .gray600 : .primary700,
+                    outerBorderColor: isInvited ? .gray500 : .primary700,
                     pixel: 3
                 )
             }
@@ -320,7 +321,7 @@ extension PeerInvitationView {
                 titleColor: .white,
                 backgroundColor: peerInvitationViewModel.isReady ? .gray500 : .red200,
                 innerBorderColor: peerInvitationViewModel.isReady ? .gray400 : .red100,
-                outerBorderColor: peerInvitationViewModel.isReady ? .gray600 : .red200,
+                outerBorderColor: peerInvitationViewModel.isReady ? .gray500 : .red200,
                 pixelSize: 3
             )
         }
