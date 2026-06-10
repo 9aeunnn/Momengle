@@ -19,7 +19,7 @@ struct ARPlayingView: View {
     @State private var currentSelectedPiece: JamoPiece?
     @State private var isStarted = false
     @State private var toastMessage: String?
-    @State private var timerManager = GameTimerManager()
+    @State private var timerManager = GameTimerManager.shared
     @State private var moveToRatingView = false
 
     // [6.4 Riolu] ARView에 직접 접근하기 위한 Coordinator
@@ -70,8 +70,6 @@ struct ARPlayingView: View {
 
                 AlphabetCardDeck(alphabetCardManager: gameViewModel.alphabetCardManager)
             }
-            .padding(.top, 70)
-            .padding(.bottom, 35)
 
             if !isStarted {
                 StartView(isStarted: $isStarted)
@@ -103,19 +101,22 @@ struct ARPlayingView: View {
                 RatingView(players: gameViewModel.rankingPlayers)
             }
             
-            if isAnswerZonePresented {
-                ARPreviewPlaceholderView(gameViewModel: gameViewModel)
-            }
+//            if isAnswerZonePresented {
+//                ARPreviewPlaceholderView(gameViewModel: gameViewModel)
+//            }
             
             
         }
         .navigationBarBackButtonHidden(true)
-        .ignoresSafeArea()
+//        .ignoresSafeArea()
         .toast(message: $toastMessage)
 
         // [6.4 Riolu] Multipeer로 받은 메시지 감지
         .onReceive(multipeerManager.$receivedMessage.compactMap { $0 }) { message in
             handleReceivedMessage(message)
+        }
+        .navigationDestination(isPresented: $isAnswerZonePresented) {
+            ARPreviewPlaceholderView(gameViewModel: gameViewModel)
         }
     }
 

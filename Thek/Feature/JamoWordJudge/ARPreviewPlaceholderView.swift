@@ -67,6 +67,7 @@ struct ARCameraView: UIViewRepresentable {
 
 struct ARPreviewPlaceholderView: View {
     @State private var toastMessage: String?
+    @State private var timerManager = GameTimerManager.shared
     @StateObject private var arViewModel = ARCaptureViewModel()
     @ObservedObject var gameViewModel: GameViewModel
     
@@ -81,7 +82,20 @@ struct ARPreviewPlaceholderView: View {
     
     var body: some View {
         ZStack {
+            if let capturedImage = arViewModel.capturedImage {
+                            Image(uiImage: capturedImage)
+                                .resizable()
+                                .scaledToFill()
+                                .ignoresSafeArea()
+                        } else {
+                            ARCameraView(viewModel: arViewModel)
+                                .ignoresSafeArea()
+                        }
+            
             Color.white.opacity(0.5)
+            GameTopBarView(timerManager: timerManager, rank: gameViewModel.myRank, score: gameViewModel.alphabetCardManager.score)
+            .offset(y: -360)
+            Spacer()
             VStack {
                 Spacer()
                 ZStack {
@@ -139,8 +153,10 @@ struct ARPreviewPlaceholderView: View {
                 
 // MARK: - 카드덱
                 AlphabetCardDeck(alphabetCardManager: gameViewModel.alphabetCardManager)
+                    .padding(.bottom, 35)
             }
         }
+        .ignoresSafeArea()
         .toast(message: $toastMessage)
         .onChange(
             of: gameViewModel.alphabetCardManager.showResultMessage

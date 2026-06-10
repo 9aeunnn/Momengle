@@ -10,7 +10,9 @@ import Observation
 
 @Observable
 final class GameTimerManager {
-    var timeRemaining: Int = 180
+    static let shared = GameTimerManager()
+    
+    private var timeRemaining: Int = 180
     var isTimesUp: Bool = false
     
     private var timer: Timer?

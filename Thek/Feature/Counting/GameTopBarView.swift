@@ -8,7 +8,7 @@
 import SwiftUI
 
 struct GameTopBarView: View {
-    var timerManager: GameTimerManager
+    var timerManager = GameTimerManager.shared
     let rank: Int
     let score: Int
     
@@ -51,7 +51,6 @@ struct GameTopBarView: View {
         .frame(width: 350, height: 40)
         .padding(.top, 15)
         .padding(.horizontal, 12)
-        
     }
 }
 
