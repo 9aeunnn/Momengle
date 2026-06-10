@@ -142,7 +142,7 @@ struct ARPreviewPlaceholderView: View {
                 }
                 
 // MARK: - 카드덱
-                AlphabetCardDeck(alphabetCardManager: gameViewModel.alphabetCardManager)
+                AlphabetCardDeck(alphabetCardManager: gameViewModel.alphabetCardManager, isCardClickable: true)
             }
             if gameViewModel.alphabetCardManager.gameState.showResultMessage {
                 Text(gameViewModel.alphabetCardManager.gameState.resultMessage)

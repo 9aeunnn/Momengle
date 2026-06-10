@@ -68,7 +68,7 @@ struct ARPlayingView: View {
                 .offset(y: -20)
                 Spacer()
 
-                AlphabetCardDeck(alphabetCardManager: gameViewModel.alphabetCardManager)
+                AlphabetCardDeck(alphabetCardManager: gameViewModel.alphabetCardManager, isCardClickable: false)
             }
             .padding(.top, 70)
             .padding(.bottom, 35)
@@ -332,7 +332,7 @@ final class ARCoordinator: NSObject {
             return BoxPositionData(
                 id: i,
                 x: Float.random(in: -halfWidth...halfWidth),
-                y: Float.random(in: (floor ?? 0) + 1.0 ... (floor ?? 0) + 2.0),
+                y: Float.random(in: (floor ?? 0) - 0.5 ... (floor ?? 0) + 1.5),
                 z: Float.random(in: -halfDepth...halfDepth),
                 alphabet: alphabet,
                 isBlue: isBlue

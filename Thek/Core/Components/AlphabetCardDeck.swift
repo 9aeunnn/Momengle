@@ -10,6 +10,7 @@ import Observation
 
 struct AlphabetCardDeck: View {
     @Bindable var alphabetCardManager: AlphabetCardManager
+    var isCardClickable: Bool
 
     private let columns = Array(
         repeating: GridItem(.flexible(), spacing: 12),
@@ -26,6 +27,7 @@ struct AlphabetCardDeck: View {
                         } label: {
                             AlphabetCard(piece: piece)
                         }
+                        .disabled(!isCardClickable)
                     }
                 }
                 .padding()
@@ -51,5 +53,5 @@ struct AlphabetCardDeck: View {
 
 #Preview {
     var alphabetCardManager: AlphabetCardManager = .init()
-    AlphabetCardDeck(alphabetCardManager: alphabetCardManager)
+    AlphabetCardDeck(alphabetCardManager: alphabetCardManager, isCardClickable: false)
 }
