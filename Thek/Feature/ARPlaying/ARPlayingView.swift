@@ -100,15 +100,8 @@ struct ARPlayingView: View {
             if moveToRatingView {
                 RatingView(players: gameViewModel.rankingPlayers)
             }
-            
-//            if isAnswerZonePresented {
-//                ARPreviewPlaceholderView(gameViewModel: gameViewModel)
-//            }
-            
-            
         }
         .navigationBarBackButtonHidden(true)
-//        .ignoresSafeArea()
         .toast(message: $toastMessage)
 
         // [6.4 Riolu] Multipeer로 받은 메시지 감지
