@@ -86,6 +86,37 @@ final class MultipeerConnectivityManager: NSObject, ObservableObject {
         browser.stopBrowsingForPeers()
     }
 
+    func disconnectSession() {
+        session.disconnect()
+        connectedPeers.removeAll()
+        incomingInvitationPeer = nil
+        notConnectedPeer = nil
+        isReady = false
+        isGameStarted = false
+        receivedMessage = nil
+    }
+
+    func leaveRoomAndRestartAdvertising() {
+        sendRoomLeft()
+
+        DispatchQueue.main.asyncAfter(deadline: .now() + 0.3) { [weak self] in
+            self?.disconnectSession()
+            self?.startAdvertising()
+        }
+    }
+
+    func closeRoomAndDisconnect() {
+        sendRoomClosed()
+
+        DispatchQueue.main.asyncAfter(deadline: .now() + 0.3) { [weak self] in
+            self?.disconnectSession()
+        }
+    }
+
+    func removeConnectedPeer(displayName: String) {
+        connectedPeers.removeAll { $0.displayName == displayName }
+    }
+
     func invitePeer(_ peerID: MCPeerID) {
         Log.debug("\(peerID.displayName)에게 초대 전송")
                 
@@ -201,6 +232,24 @@ final class MultipeerConnectivityManager: NSObject, ObservableObject {
             peerID: senderID,
             displayName: myPeerID.displayName,
             score: score
+        )
+        send(message)
+    }
+
+    func sendRoomLeft() {
+        let message = GameSessionMessage(
+            type: .roomLeft,
+            peerID: senderID,
+            displayName: myPeerID.displayName
+        )
+        send(message)
+    }
+
+    func sendRoomClosed() {
+        let message = GameSessionMessage(
+            type: .roomClosed,
+            peerID: senderID,
+            displayName: myPeerID.displayName
         )
         send(message)
     }

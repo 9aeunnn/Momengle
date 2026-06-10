@@ -1,13 +1,14 @@
-# 🚀 프로젝트 이름
+# Momengle
 
 ![배너 이미지 또는 로고](링크)
 
 > 친구들과 함께하는 상황에서
 Spatial Computing(iOS) 기술로 공간 상의 흩어진 자음, 모음을 모아 더 많은 단어를 조합하는 사람이 우승하는 게임 앱
 
-[![Swift](https://img.shields.io/badge/Swift-5.9-orange.svg)]()
-[![Xcode](https://img.shields.io/badge/Xcode-15.0-blue.svg)]()
-[![License](https://img.shields.io/badge/license-MIT-green.svg)]()
+![Swift](https://img.shields.io/badge/Swift-5.0-orange)
+![iOS](https://img.shields.io/badge/iOS-18.0-lightgrey)
+![Xcode](https://img.shields.io/badge/Xcode-26.4-blue)
+
 
 ---
 
