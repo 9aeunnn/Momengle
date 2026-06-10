@@ -6,19 +6,19 @@ import Combine
 // MARK: - AR 캡처 ViewModel
 final class ARCaptureViewModel: ObservableObject {
     @Published var capturedImage: UIImage?
-
+    
     weak var arView: ARView?
-
+    
     func capture() {
         guard let arView else { return }
-
+        
         arView.snapshot(saveToHDR: false) { image in
             DispatchQueue.main.async {
                 self.capturedImage = image
             }
         }
     }
-
+    
     func resetCapture() {
         capturedImage = nil
     }
@@ -28,7 +28,7 @@ final class ARCaptureViewModel: ObservableObject {
 
 struct JamoPieceView: View {
     let piece: JamoPiece
-
+    
     var body: some View {
         Text(piece.text)
             .font(.dunggeunmo(size: 25))
@@ -48,16 +48,16 @@ struct JamoPieceView: View {
 
 struct ARCameraView: UIViewRepresentable {
     @ObservedObject var viewModel: ARCaptureViewModel
-
+    
     func makeUIView(context: Context) -> ARView {
         let arView = ARView(frame: .zero)
-
+        
         let config = ARWorldTrackingConfiguration()
         config.planeDetection = [.horizontal, .vertical]
-
+        
         arView.session.run(config)
         viewModel.arView = arView
-
+        
         return arView
     }
     func updateUIView(_ uiView: ARView, context: Context) { }
@@ -66,6 +66,8 @@ struct ARCameraView: UIViewRepresentable {
 // MARK: - AR Preview View
 
 struct ARPreviewPlaceholderView: View {
+    @State private var toastMessage: String?
+    @State private var timerManager = GameTimerManager.shared
     @StateObject private var arViewModel = ARCaptureViewModel()
     @ObservedObject var gameViewModel: GameViewModel
     
@@ -89,21 +91,25 @@ struct ARPreviewPlaceholderView: View {
                 ARCameraView(viewModel: arViewModel)
                     .ignoresSafeArea()
             }
-
+            
+            Color.white.opacity(0.5)
+            GameTopBarView(timerManager: timerManager, rank: gameViewModel.myRank, score: gameViewModel.alphabetCardManager.score)
+                .offset(y: -360)
+            Spacer()
             VStack {
                 Spacer()
-                
                 ZStack {
                     RoundedRectangle(cornerRadius: 24)
-                        .fill(.secondary900.opacity(0.85))
+                        .fill(.secondary700.opacity(0.85))
                         .frame(height: 230)
                         .pixelBorder(backgroundColor: .secondary100.opacity(0.85), borderColor: .secondary300, outerBorderColor: .secondary800)
+                        .padding()
                     
                     VStack(spacing: 12) {
                         Text(
-                            gameViewModel.alphabetCardManager.gameState.currentWord.isEmpty
+                            gameViewModel.alphabetCardManager.currentWord.isEmpty
                             ? "단어 조각을 사용해 글자를 만들어보세요"
-                            : gameViewModel.alphabetCardManager.gameState.currentWord
+                            : gameViewModel.alphabetCardManager.currentWord
                         )
                         .font(.dunggeunmo(size: 30))
                         .foregroundStyle(.black)
@@ -113,48 +119,52 @@ struct ARPreviewPlaceholderView: View {
                 .offset(x:0, y: -100)
                 
                 
-                HStack{
+                HStack(spacing: 15){
                     Button {
                         gameViewModel.submitWord()
                     } label: {
                         Text("정답제출")
-                            .frame(maxWidth: .infinity)
-                            .padding()
-                            .background(.primary700)
-                        .font(.dunggeunmo(size: 15))
+                            .padding(15)
+                            .font(.dunggeunmo(size: 17))
                             .foregroundStyle(.black)
-                            .frame(width: 98, height: 32)
-                            .clipShape(RoundedRectangle(cornerRadius: 6))
                     }
+                    .pixelBorder(
+                        backgroundColor: .primary700,
+                        borderColor: .primary500,
+                        outerBorderColor: .primary700,
+                        pixel: 3
+                    )
                     
                     Button {
                         gameViewModel.removeLastPieceFromBoard()
                     } label: {
                         Text("되돌리기")
-                            .frame(maxWidth: .infinity)
-                            .padding()
-                            .background(.primary900)
-                        .font(.dunggeunmo(size: 15))
+                            .padding(15)
+                            .font(.dunggeunmo(size: 17))
                             .foregroundStyle(.black)
-                            .frame(width: 98, height: 32)
-                            .clipShape(RoundedRectangle(cornerRadius: 6))
                     }
+                    .pixelBorder(
+                        backgroundColor: .red200,
+                        borderColor: .red100,
+                        outerBorderColor: .red200,
+                        pixel: 3
+                    )
                 }
                 
-// MARK: - 카드덱
+                // MARK: - 카드덱
                 AlphabetCardDeck(alphabetCardManager: gameViewModel.alphabetCardManager)
+                    .padding(.bottom, 35)
             }
-            if gameViewModel.alphabetCardManager.gameState.showResultMessage {
-                Text(gameViewModel.alphabetCardManager.gameState.resultMessage)
-                    .foregroundStyle(.white)
-                    .clipShape(RoundedRectangle(cornerRadius: 12))
-                    .padding(.vertical, 50)
-                    //문구 2초만 보이도록
-                    .onAppear {
-                        DispatchQueue.main.asyncAfter(deadline: .now() + 2) {
-                            gameViewModel.alphabetCardManager.gameState.showResultMessage = false
-                        }
-                    }
+        }
+        .ignoresSafeArea()
+        .toast(message: $toastMessage)
+        .onChange(
+            of: gameViewModel.alphabetCardManager.showResultMessage
+        ) { _, newValue in
+            if newValue {
+                toastMessage = gameViewModel.alphabetCardManager.resultMessage
+                
+                gameViewModel.alphabetCardManager.showResultMessage = false
             }
         }
     }
@@ -163,6 +173,17 @@ struct ARPreviewPlaceholderView: View {
 // MARK: - Preview
 
 #Preview {
-    var gameViewModel: GameViewModel = .init()
-    ARPreviewPlaceholderView(gameViewModel: gameViewModel)
+    let gameViewModel = GameViewModel()
+    
+    gameViewModel.alphabetCardManager.availablePieces = [
+        JamoPiece(text: "ㅎ"),
+        JamoPiece(text: "ㅏ"),
+        JamoPiece(text: "ㄱ"),
+        JamoPiece(text: "ㄱ"),
+        JamoPiece(text: "ㅛ")
+    ]
+    
+    return ARPreviewPlaceholderView(
+        gameViewModel: gameViewModel
+    )
 }

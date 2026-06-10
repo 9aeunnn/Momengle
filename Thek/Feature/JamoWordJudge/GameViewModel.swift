@@ -25,7 +25,7 @@ final class GameViewModel: ObservableObject {
         
         let mySenderID = multipeerManager.mySenderID
         
-        playerScores[mySenderID] = alphabetCardManager.gameState.score
+        playerScores[mySenderID] = alphabetCardManager.score
         playerNames[mySenderID] = multipeerManager.myPeerID.displayName
         
         updateMyRank()
@@ -89,33 +89,33 @@ final class GameViewModel: ObservableObject {
         let jamos = alphabetCardManager.boardPieces.map { $0.text }
         
         guard let word = WordBuilder.buildWord(from: jamos) else {
-            alphabetCardManager.gameState.resultMessage = "글자가 완성되지 않았어요."
-            alphabetCardManager.gameState.showResultMessage = true
+            alphabetCardManager.resultMessage = "글자가 완성되지 않았어요."
+            alphabetCardManager.showResultMessage = true
             return
         }
         
         guard word.count >= 2 else {
-            alphabetCardManager.gameState.resultMessage = "두 글자 이상만 제출할 수 있어요."
-            alphabetCardManager.gameState.showResultMessage = true
+            alphabetCardManager.resultMessage = "두 글자 이상만 제출할 수 있어요."
+            alphabetCardManager.showResultMessage = true
             return
         }
-        alphabetCardManager.gameState.currentWord = word
+        alphabetCardManager.currentWord = word
         
         if dictionaryChecker.contains(word) {
             let earned = word.count * 10
 
-            alphabetCardManager.gameState.earnedScore = earned
-            alphabetCardManager.gameState.score += earned
+            alphabetCardManager.earnedScore = earned
+            alphabetCardManager.score += earned
             
             updateMyScore()
 
-            alphabetCardManager.gameState.resultMessage = "정답! \(word) +\(earned)점"
-            alphabetCardManager.gameState.showResultMessage = true
+            alphabetCardManager.resultMessage = "정답! \(word) +\(earned)점"
+            alphabetCardManager.showResultMessage = true
 
             alphabetCardManager.boardPieces.removeAll()
         } else {
-            alphabetCardManager.gameState.resultMessage = "땡! \(word)는 사전에 없어요."
-            alphabetCardManager.gameState.showResultMessage = true
+            alphabetCardManager.resultMessage = "땡! \(word)는 사전에 없어요."
+            alphabetCardManager.showResultMessage = true
         }
     }
     
@@ -126,15 +126,15 @@ final class GameViewModel: ObservableObject {
         let jamos = alphabetCardManager.boardPieces.map { $0.text }
         
         if let word = WordBuilder.buildWord(from: jamos) {
-            alphabetCardManager.gameState.currentWord = word
+            alphabetCardManager.currentWord = word
         } else {
-            alphabetCardManager.gameState.currentWord = alphabetCardManager.boardPieces.map { $0.text }.joined()
+            alphabetCardManager.currentWord = alphabetCardManager.boardPieces.map { $0.text }.joined()
         }
     }
     
     // 게임 시작 시 내 초기 점수와 이름을 등록하고 다른 플레이어에게 공유하는 함수
     func sendInitialScore() {
-        let currentScore = alphabetCardManager.gameState.score
+        let currentScore = alphabetCardManager.score
         let mySenderID = multipeerManager.mySenderID
         
         playerScores[mySenderID] = currentScore
@@ -147,7 +147,7 @@ final class GameViewModel: ObservableObject {
     
     // 내 점수를 최신 상태로 반영하고 다른 플레이어들에게 전송하는 함수
     private func updateMyScore() {
-        let currentScore = alphabetCardManager.gameState.score
+        let currentScore = alphabetCardManager.score
         let mySenderID = multipeerManager.mySenderID
         
         playerScores[mySenderID] = currentScore
@@ -160,7 +160,7 @@ final class GameViewModel: ObservableObject {
     
     // 현재 저장된 전체 플레이어 점수를 기준으로 내 랭킹을 계산하는 함수
     private func updateMyRank() {
-        let myScore = playerScores[multipeerManager.mySenderID] ?? alphabetCardManager.gameState.score
+        let myScore = playerScores[multipeerManager.mySenderID] ?? alphabetCardManager.score
         let higherScoreCount = playerScores.values.filter { $0 > myScore }.count
         
         myRank = higherScoreCount + 1
