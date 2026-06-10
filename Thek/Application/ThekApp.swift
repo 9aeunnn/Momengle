@@ -15,10 +15,13 @@ enum AppNotification {
 @main
 struct ThekApp: App {
     @State private var rootID = UUID()
-
+    @State private var toastManager = ToastManager()
+    
     var body: some Scene {
         WindowGroup {
             MainView()
+                .toast()
+                .environment(toastManager)
                 .id(rootID)
                 .onReceive(NotificationCenter.default.publisher(for: AppNotification.moveToMainView)) { _ in
                     rootID = UUID()
