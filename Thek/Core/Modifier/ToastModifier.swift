@@ -8,13 +8,13 @@
 import SwiftUI
 
 struct ToastModifier: ViewModifier {
-    @Binding var message: String?
-    let duration: Double = 2.0
+    @State private var toastManager = ToastManager.shared
     
     func body(content: Content) -> some View {
         content
             .overlay(alignment: .top) {
-                if let message {
+                if toastManager.isPresented,
+                   let message = toastManager.message {
                     Text(message)
                         .font(.dunggeunmo(size: 17))
                         .foregroundStyle(.black)
@@ -30,21 +30,14 @@ struct ToastModifier: ViewModifier {
                         .padding(.top, 8)
                         .transition(.move(edge: .top).combined(with: .opacity))
                         .zIndex(1)
-                        .onAppear {
-                            DispatchQueue.main.asyncAfter(deadline: .now() + self.duration) {
-                                withAnimation(.easeInOut(duration: 0.3)) {
-                                    self.message = nil
-                                }
-                            }
-                        }
                 }
             }
-            .animation(.easeInOut(duration: 0.3), value: message)
+            .animation(.easeInOut(duration: 0.3), value: toastManager.isPresented)
     }
 }
 
 extension View {
-    func toast(message: Binding<String?>) -> some View {
-        self.modifier(ToastModifier(message: message))
+    func toast() -> some View {
+        self.modifier(ToastModifier())
     }
 }

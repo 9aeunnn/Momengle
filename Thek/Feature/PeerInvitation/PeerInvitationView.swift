@@ -9,6 +9,7 @@ import SwiftUI
 
 struct PeerInvitationView: View {
     @Environment(\.dismiss) private var dismiss
+    
     @StateObject private var peerInvitationViewModel: PeerInvitationViewModel
     @State private var isMoveToARPlaying = false
 
@@ -74,7 +75,11 @@ struct PeerInvitationView: View {
 
             dismiss()
         }
-        .toast(message: $peerInvitationViewModel.toastMessage)
+        .onChange(of: peerInvitationViewModel.toastMessage) { _, message in
+            guard let message else { return }
+            
+            ToastManager.shared.show(message)
+        }
         .navigationDestination(isPresented: Binding(
             get: { peerInvitationViewModel.isGameStarted },
             set: { _ in }

@@ -18,7 +18,6 @@ struct ARPlayingView: View {
     @State private var showOverlay = false
     @State private var currentSelectedPiece: JamoPiece?
     @State private var isStarted = false
-    @State private var toastMessage: String?
     @State private var timerManager = GameTimerManager.shared
     @State private var moveToRatingView = false
 
@@ -52,7 +51,7 @@ struct ARPlayingView: View {
                     withAnimation { showOverlay = true }
                 },
                 onTooFar: {
-                    toastMessage = "상자가 너무 멀어요"
+                    ToastManager.shared.show("상자가 너무 멀어요")
                 },
                 onCoordinatorReady: { coordinator in
                     arCoordinator = coordinator
@@ -95,7 +94,6 @@ struct ARPlayingView: View {
             }
         }
         .navigationBarBackButtonHidden(true)
-        .toast(message: $toastMessage)
 
         // [6.4 Riolu] Multipeer로 받은 메시지 감지
         .onReceive(multipeerManager.$receivedMessage.compactMap { $0 }) { message in

@@ -66,7 +66,6 @@ struct ARCameraView: UIViewRepresentable {
 // MARK: - AR Preview View
 
 struct ARPreviewPlaceholderView: View {
-    @State private var toastMessage: String?
     @State private var timerManager = GameTimerManager.shared
     @StateObject private var arViewModel = ARCaptureViewModel()
     @ObservedObject var gameViewModel: GameViewModel
@@ -158,15 +157,14 @@ struct ARPreviewPlaceholderView: View {
             }
         }
         .ignoresSafeArea()
-        .toast(message: $toastMessage)
         .onChange(
             of: gameViewModel.alphabetCardManager.showResultMessage
         ) { _, newValue in
-            if newValue {
-                toastMessage = gameViewModel.alphabetCardManager.resultMessage
-                
-                gameViewModel.alphabetCardManager.showResultMessage = false
-            }
+            guard newValue else { return }
+            
+            ToastManager.shared.show(gameViewModel.alphabetCardManager.resultMessage)
+            
+            gameViewModel.alphabetCardManager.showResultMessage = false
         }
     }
 }

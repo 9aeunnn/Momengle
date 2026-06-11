@@ -9,6 +9,7 @@
 /* Begin PBXBuildFile section */
 		8E80F1222FC6BC64002F4F65 /* Font.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8E80F1212FC6BC64002F4F65 /* Font.swift */; };
 		8E80F1252FC6BC76002F4F65 /* DungGeunMo.otf in Resources */ = {isa = PBXBuildFile; fileRef = 8E80F1232FC6BC76002F4F65 /* DungGeunMo.otf */; };
+		8EF6C1882FD9BF2000347D90 /* ToastManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8EF6C1872FD9BF2000347D90 /* ToastManager.swift */; };
 		CCBBDE392FD10CFA00988641 /* AlphabetCard.swift in Sources */ = {isa = PBXBuildFile; fileRef = CCBBDE382FD10CFA00988641 /* AlphabetCard.swift */; };
 		CCBBDE3B2FD10D5B00988641 /* GameViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = CCBBDE3A2FD10D5400988641 /* GameViewModel.swift */; };
 		CCBBDE3D2FD1106900988641 /* ToastModifier.swift in Sources */ = {isa = PBXBuildFile; fileRef = CCBBDE3C2FD1106900988641 /* ToastModifier.swift */; };
@@ -66,6 +67,7 @@
 		8E80F1212FC6BC64002F4F65 /* Font.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Font.swift; sourceTree = "<group>"; };
 		8E80F1232FC6BC76002F4F65 /* DungGeunMo.otf */ = {isa = PBXFileReference; lastKnownFileType = file; path = DungGeunMo.otf; sourceTree = "<group>"; };
 		8E80F1262FC6BCF4002F4F65 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		8EF6C1872FD9BF2000347D90 /* ToastManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ToastManager.swift; sourceTree = "<group>"; };
 		CCBBDE382FD10CFA00988641 /* AlphabetCard.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AlphabetCard.swift; sourceTree = "<group>"; };
 		CCBBDE3A2FD10D5400988641 /* GameViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GameViewModel.swift; sourceTree = "<group>"; };
 		CCBBDE3C2FD1106900988641 /* ToastModifier.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ToastModifier.swift; sourceTree = "<group>"; };
@@ -213,6 +215,7 @@
 				D113FD402FD15FB600B0E66F /* GameTimerManager.swift */,
 				EC8BF97D2FC677C700346926 /* MultipeerConnectivityManager.swift */,
 				EC8B0B912FD06BBD007681EC /* RoomCaptureManager.swift */,
+				8EF6C1872FD9BF2000347D90 /* ToastManager.swift */,
 			);
 			path = Manager;
 			sourceTree = "<group>";
@@ -446,6 +449,7 @@
 				EC8B0BA52FD06C33007681EC /* DictionaryChecker.swift in Sources */,
 				EC8B0BA62FD06C33007681EC /* HangulComposer.swift in Sources */,
 				CCBBDE392FD10CFA00988641 /* AlphabetCard.swift in Sources */,
+				8EF6C1882FD9BF2000347D90 /* ToastManager.swift in Sources */,
 				EC8B0BA72FD06C33007681EC /* HangulData.swift in Sources */,
 				CCBBDE3D2FD1106900988641 /* ToastModifier.swift in Sources */,
 				EC8B0BA82FD06C33007681EC /* SyllableParser.swift in Sources */,
