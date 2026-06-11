@@ -174,4 +174,10 @@ final class GameViewModel: ObservableObject {
         
         updateMyRank()
     }
+    
+    func returnBoardPiecesToDeck() {
+        alphabetCardManager.availablePieces.append(contentsOf: alphabetCardManager.boardPieces)
+        alphabetCardManager.boardPieces.removeAll()
+        alphabetCardManager.currentWord = ""
+    }
 }
