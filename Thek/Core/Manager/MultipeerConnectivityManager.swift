@@ -183,6 +183,16 @@ final class MultipeerConnectivityManager: NSObject, ObservableObject {
 
         send(message)
     }
+
+    func sendGameEnded() {
+        let message = GameSessionMessage(
+            type: .gameEnded,
+            peerID: senderID,
+            displayName: myDisplayName
+        )
+
+        send(message)
+    }
     
     // 현재 같은 게임방에 있는 Player 목록 보내기
     func sendRoomStateChanged(_ players: [RoomPlayerItem]) {

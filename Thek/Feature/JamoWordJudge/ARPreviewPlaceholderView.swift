@@ -6,9 +6,14 @@ import SwiftUI
 struct ARPreviewPlaceholderView: View {
     @State private var timerManager = GameTimerManager.shared
     @ObservedObject var gameViewModel: GameViewModel
+    let role: PlayerRole
     
-    init(gameViewModel: GameViewModel) {
+    init(
+        gameViewModel: GameViewModel,
+        role: PlayerRole
+    ) {
         self.gameViewModel = gameViewModel
+        self.role = role
     }
     
     private let columns = Array(
@@ -98,7 +103,8 @@ struct ARPreviewPlaceholderView: View {
         }
         .gameEndNavigation(
             timerManager: timerManager,
-            gameViewModel: gameViewModel
+            gameViewModel: gameViewModel,
+            role: role
         )
         .onDisappear {
             if !timerManager.isTimesUp {
@@ -122,6 +128,7 @@ struct ARPreviewPlaceholderView: View {
     ]
     
     return ARPreviewPlaceholderView(
-        gameViewModel: gameViewModel
+        gameViewModel: gameViewModel,
+        role: .host
     )
 }

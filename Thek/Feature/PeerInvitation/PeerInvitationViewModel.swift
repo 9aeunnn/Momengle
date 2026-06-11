@@ -337,7 +337,7 @@ final class PeerInvitationViewModel: ObservableObject {
             multipeerConnectivityManager.startAdvertising()
             shouldDismissRoom = true
 
-        case .objectPositions, .scoreUpdate, .worldMap, .boxRemoved:
+        case .gameEnded, .objectPositions, .scoreUpdate, .worldMap, .boxRemoved:
             break
         }
     }
