@@ -32,6 +32,7 @@ struct ARPlayingView: View {
 
     let role: PlayerRole
     let roomPlanModel: RoomPlanModel?
+    let scanWorldMapData: Data?
 
     private let multipeerManager = MultipeerConnectivityManager.shared
 
@@ -42,6 +43,7 @@ struct ARPlayingView: View {
             ARContainerView(
                 role: role,
                 roomPlanModel: roomPlanModel,
+                scanWorldMapData: scanWorldMapData,
                 cameraAnchor: $cameraAnchor,
                 onBoxTapped: { alphabet in
                     let selectedPiece = JamoPiece(text: alphabet)
@@ -170,6 +172,7 @@ struct ARPlayingView: View {
 struct ARContainerView: UIViewRepresentable {
     let role: PlayerRole
     let roomPlanModel: RoomPlanModel?
+    let scanWorldMapData: Data?
     @Binding var cameraAnchor: AnchorEntity?
     let onBoxTapped: (String) -> Void
     let onTooFar: () -> Void
@@ -180,6 +183,7 @@ struct ARContainerView: UIViewRepresentable {
         ARCoordinator(
             role: role,
             roomPlanModel: roomPlanModel,
+            scanWorldMapData: scanWorldMapData,
             onBoxTapped: onBoxTapped,
             onTooFar: onTooFar,
             onAnswerZoneTapped: onAnswerZoneTapped
@@ -208,27 +212,30 @@ final class ARCoordinator: NSObject {
     private var arView: ARView?
     private let role: PlayerRole
     private let roomPlanModel: RoomPlanModel?
+    private let scanWorldMapData: Data?
     private let onBoxTapped: (String) -> Void
     private let onTooFar: () -> Void
     private let multipeerManager = MultipeerConnectivityManager.shared
-    private var floor: Float? = nil // 바닥 생성
+    private var floor: Float? = nil
 
     // [6.4 Riolu] Guest용: relocalization 완료 전에 박스 위치가 먼저 도착했을 때 임시 저장
     private var pendingObjectPositions: ([BoxPositionData], AnswerZonePositionData)?
     // [6.4 Riolu] relocalization 완료 여부
     private var isRelocalized = false
-    
+
     private var onAnswerZoneTapped: () -> Void
 
     init(
         role: PlayerRole,
         roomPlanModel: RoomPlanModel?,
+        scanWorldMapData: Data?,
         onBoxTapped: @escaping (String) -> Void,
         onTooFar: @escaping () -> Void,
         onAnswerZoneTapped: @escaping () -> Void
     ) {
         self.role = role
         self.roomPlanModel = roomPlanModel
+        self.scanWorldMapData = scanWorldMapData
         self.onBoxTapped = onBoxTapped
         self.onTooFar = onTooFar
         self.onAnswerZoneTapped = onAnswerZoneTapped
@@ -237,12 +244,17 @@ final class ARCoordinator: NSObject {
     func setup(arView: ARView) {
         self.arView = arView
 
-        
-        // [6.4 Riolu] ARSession 설정
         let config = ARWorldTrackingConfiguration()
         config.planeDetection = [.horizontal]
         config.sceneReconstruction = .mesh
-        arView.environment.sceneUnderstanding.options = .occlusion //오클루젼 설정
+        arView.environment.sceneUnderstanding.options = .occlusion
+
+        // Host: 스캔 WorldMap을 초기 맵으로 주입 → 스캔 좌표계와 게임 좌표계 통일
+        if role == .host, let data = scanWorldMapData,
+           let worldMap = try? NSKeyedUnarchiver.unarchivedObject(ofClass: ARWorldMap.self, from: data) {
+            config.initialWorldMap = worldMap
+        }
+
         arView.session.run(config)
         arView.session.delegate = self
         // 탭 제스처 추가
@@ -327,28 +339,31 @@ final class ARCoordinator: NSObject {
     // Host가 모든 정보를 생성해서 Guest에게 공유하므로 양쪽이 동일한 박스를 가짐
     // roomPlanModel이 있으면 스캔된 방 크기 안에서만 생성, 없으면 기본값 사용
     private func generateScenePositions() -> (boxes: [BoxPositionData], answerZone: AnswerZonePositionData) {
-        let halfWidth = (roomPlanModel?.width ?? 9.0) / 2.0
-        let halfDepth = (roomPlanModel?.depth ?? 9.0) / 2.0
-        
+        let minX = roomPlanModel?.minX ?? -4.5
+        let maxX = roomPlanModel?.maxX ?? 4.5
+        let minZ = roomPlanModel?.minZ ?? -4.5
+        let maxZ = roomPlanModel?.maxZ ?? 4.5
+        let floorY = floor ?? 0
+
         let boxes = (0..<50).map { i in
             let isBlue = i < 25
             let alphabet = isBlue ? KoreanConsonant.randomConsonant() : KoreanVowel.randomVowel()
             return BoxPositionData(
                 id: i,
-                x: Float.random(in: -halfWidth...halfWidth),
-                y: Float.random(in: (floor ?? 0) - 0.5 ... (floor ?? 0) + 1.5),
-                z: Float.random(in: -halfDepth...halfDepth),
+                x: Float.random(in: minX...maxX),
+                y: Float.random(in: floorY...floorY + 1.5),
+                z: Float.random(in: minZ...maxZ),
                 alphabet: alphabet,
                 isBlue: isBlue
             )
         }
 
         let answerZone = AnswerZonePositionData(
-            x: Float.random(in:  -halfWidth...halfWidth),
-            y: Float.random(in:  -1.0...1.0),
-            z: Float.random(in:  -halfDepth...halfDepth),
+            x: Float.random(in: minX...maxX),
+            y: floorY,
+            z: Float.random(in: minZ...maxZ),
         )
-        
+
         return (boxes, answerZone)
     }
 
@@ -382,7 +397,7 @@ final class ARCoordinator: NSObject {
             let box = BoxComponent(
                 name: "box\(pos.id)",
                 size: size,
-                position: position,
+                position: .zero,
                 color: color,
                 alphabet: pos.alphabet,
                 boxTemplete: selectedTemplate
@@ -397,7 +412,7 @@ final class ARCoordinator: NSObject {
         let answerZone = answerZoneTemplate.clone(recursive: true)
         let bounds = answerZone.visualBounds(relativeTo: nil)
         let answerZonePosition = SIMD3<Float>(positions.1.x, positions.1.y, positions.1.z)
-        answerZone.position = answerZonePosition
+        answerZone.position = .zero
         answerZone.components.set(CollisionComponent(shapes: [.generateBox(size: bounds.extents)]))
         answerZone.components.set(InputTargetComponent())
         
