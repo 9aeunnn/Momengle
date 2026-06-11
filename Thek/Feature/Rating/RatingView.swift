@@ -72,6 +72,8 @@ struct RatingView: View {
                 Spacer()
 
                 Button(action: {
+                    GameTimerManager.shared.resetTimer()
+                    
                     NotificationCenter.default.post(
                         name: AppNotification.moveToMainView,
                         object: nil
