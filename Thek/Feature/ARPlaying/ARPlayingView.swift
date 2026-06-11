@@ -118,6 +118,7 @@ struct ARPlayingView: View {
                     }
                 }
             }
+        }
 
         .navigationDestination(isPresented: $isAnswerZonePresented) {
             ARPreviewPlaceholderView(gameViewModel: gameViewModel)
