@@ -24,6 +24,7 @@ struct TypingLoadingText: View {
 
         Text(shown + dots)
             .momengleFont(.h3)
+            .foregroundStyle(.black)
             .frame(minWidth: 120, alignment: .leading)
             .onAppear { startTyping() }
     }
