@@ -8,7 +8,7 @@
 import Foundation
 
 enum KoreanConsonant: String, CaseIterable {
-    case ㄱ, ㄲ, ㄴ, ㄷ, ㄸ, ㄹ, ㅁ, ㅂ, ㅃ, ㅅ, ㅆ, ㅇ, ㅈ, ㅉ, ㅊ, ㅋ, ㅌ, ㅍ, ㅎ
+    case ㄱ, ㄴ, ㄷ, ㄹ, ㅁ, ㅂ, ㅅ, ㅇ, ㅈ, ㅊ, ㅋ, ㅌ, ㅍ, ㅎ
     
     static func randomConsonant() -> String {
         return KoreanConsonant.allCases.randomElement()?.self.rawValue ?? ""
@@ -16,7 +16,7 @@ enum KoreanConsonant: String, CaseIterable {
 }
 
 enum KoreanVowel: String, CaseIterable {
-    case ㅏ, ㅐ, ㅑ, ㅒ, ㅓ, ㅔ, ㅕ, ㅖ, ㅗ, ㅘ, ㅙ, ㅚ, ㅛ, ㅜ, ㅝ, ㅞ, ㅟ, ㅠ, ㅡ, ㅢ, ㅣ
+    case ㅏ, ㅐ, ㅑ, ㅓ, ㅕ, ㅗ, ㅛ, ㅜ, ㅝ, ㅠ, ㅡ, ㅣ
     
     static func randomVowel() -> String {
         return KoreanVowel.allCases.randomElement()?.self.rawValue ?? ""
