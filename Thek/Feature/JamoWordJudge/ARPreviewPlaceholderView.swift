@@ -1,77 +1,10 @@
 import SwiftUI
-import RealityKit
-import ARKit
-import Combine
 
-// MARK: - AR 캡처 ViewModel
-final class ARCaptureViewModel: ObservableObject {
-    @Published var capturedImage: UIImage?
-    
-    weak var arView: ARView?
-    
-    func capture() {
-        guard let arView else { return }
-        
-        arView.snapshot(saveToHDR: false) { image in
-            DispatchQueue.main.async {
-                self.capturedImage = image
-            }
-        }
-    }
-    
-    func resetCapture() {
-        capturedImage = nil
-    }
-}
-
-// MARK: - JamoPieceView
-
-struct JamoPieceView: View {
-    let piece: JamoPiece
-    
-    var body: some View {
-        Text(piece.text)
-            .font(.dunggeunmo(size: 25))
-            .frame(width: 54, height: 54)
-            .background(Color.primary900)
-            .foregroundColor(.black)
-            .cornerRadius(12)
-            .shadow(radius: 3)
-            .overlay(
-                RoundedRectangle(cornerRadius: 12)
-                    .stroke(Color.black.opacity(0.2), lineWidth: 1)
-            )
-    }
-}
-
-// MARK: - SwiftUI에서 ARView 사용하기
-
-struct ARCameraView: UIViewRepresentable {
-    @ObservedObject var viewModel: ARCaptureViewModel
-    
-    func makeUIView(context: Context) -> ARView {
-        let arView = ARView(frame: .zero)
-        
-        let config = ARWorldTrackingConfiguration()
-        config.planeDetection = [.horizontal, .vertical]
-        
-        arView.session.run(config)
-        viewModel.arView = arView
-        
-        return arView
-    }
-    func updateUIView(_ uiView: ARView, context: Context) { }
-
-    static func dismantleUIView(_ uiView: ARView, coordinator: ()) {
-        uiView.session.pause()
-    }
-}
 
 // MARK: - AR Preview View
 
 struct ARPreviewPlaceholderView: View {
     @State private var timerManager = GameTimerManager.shared
-    @StateObject private var arViewModel = ARCaptureViewModel()
     @ObservedObject var gameViewModel: GameViewModel
     
     init(gameViewModel: GameViewModel) {
@@ -85,15 +18,6 @@ struct ARPreviewPlaceholderView: View {
     
     var body: some View {
         ZStack {
-            if let capturedImage = arViewModel.capturedImage {
-                Image(uiImage: capturedImage)
-                    .resizable()
-                    .scaledToFill()
-                    .ignoresSafeArea()
-            } else {
-                ARCameraView(viewModel: arViewModel)
-                    .ignoresSafeArea()
-            }
             
             Color.white.opacity(0.5)
             GameTopBarView(timerManager: timerManager, rank: gameViewModel.myRank, score: gameViewModel.alphabetCardManager.score)
