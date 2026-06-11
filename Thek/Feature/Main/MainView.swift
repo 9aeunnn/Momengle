@@ -43,6 +43,7 @@ struct MainView: View {
                                 }
                             }
                             .padding(.top, 66)
+                            .padding(.horizontal, 14)
                         
                         Spacer()
                         
