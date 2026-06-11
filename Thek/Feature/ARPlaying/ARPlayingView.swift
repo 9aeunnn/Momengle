@@ -114,11 +114,12 @@ struct ARPlayingView: View {
         }
         .gameEndNavigation(
             timerManager: timerManager,
-            gameViewModel: gameViewModel
+            gameViewModel: gameViewModel,
+            role: role
         )
 
         .navigationDestination(isPresented: $isAnswerZonePresented) {
-            ARPreviewPlaceholderView(gameViewModel: gameViewModel)
+            ARPreviewPlaceholderView(gameViewModel: gameViewModel, role: role)
 
         }
         .onChange(of: isAnswerZonePresented) { _, isPresented in

@@ -42,7 +42,7 @@ struct MainView: View {
                                     isBouncing = true
                                 }
                             }
-                            .padding(.top, 66)
+                            .padding(.top, 120)
                             .padding(.horizontal, 14)
                         
                         Spacer()
