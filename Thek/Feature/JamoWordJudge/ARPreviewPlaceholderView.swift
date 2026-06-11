@@ -61,6 +61,10 @@ struct ARCameraView: UIViewRepresentable {
         return arView
     }
     func updateUIView(_ uiView: ARView, context: Context) { }
+
+    static func dismantleUIView(_ uiView: ARView, coordinator: ()) {
+        uiView.session.pause()
+    }
 }
 
 // MARK: - AR Preview View

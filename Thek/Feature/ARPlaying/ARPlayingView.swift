@@ -124,6 +124,11 @@ struct ARPlayingView: View {
             ARPreviewPlaceholderView(gameViewModel: gameViewModel)
 
         }
+        .onChange(of: isAnswerZonePresented) { _, isPresented in
+            guard !isPresented else { return }
+
+            arCoordinator?.resumeSession()
+        }
     }
 
     // [6.4 Riolu] 수신 메시지 처리
@@ -257,6 +262,16 @@ final class ARCoordinator: NSObject {
         }
     }
 
+    func resumeSession() {
+        guard let arView else { return }
+
+        let config = ARWorldTrackingConfiguration()
+        config.planeDetection = [.horizontal]
+        config.sceneReconstruction = .mesh
+        arView.environment.sceneUnderstanding.options = .occlusion
+        arView.session.run(config)
+    }
+
     // [6.4 Riolu] Host: ARWorldMap 추출 → Multipeer로 전송 → 박스 위치 생성 및 전송
     private func extractAndShareWorldMap() {
         arView?.session.getCurrentWorldMap { [weak self] worldMap, error in
@@ -384,7 +399,7 @@ final class ARCoordinator: NSObject {
         }
         
         // 정답존 엔티티 배치
-        let answerZone = answerZoneTemplete.clone(recursive: true)
+        let answerZone = answerZoneTemplate.clone(recursive: true)
         let bounds = answerZone.visualBounds(relativeTo: nil)
         let answerZonePosition = SIMD3<Float>(positions.1.x, positions.1.y, positions.1.z)
         answerZone.position = answerZonePosition
