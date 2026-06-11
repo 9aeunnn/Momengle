@@ -32,6 +32,8 @@ final class MultipeerConnectivityManager: NSObject, ObservableObject {
     var mySenderID: String {
         senderID
     }
+
+    private(set) var myDisplayName: String = ""
     
     private(set) var myPeerID: MCPeerID
     
@@ -39,6 +41,7 @@ final class MultipeerConnectivityManager: NSObject, ObservableObject {
     
     override init() {
         myPeerID = MCPeerID(displayName: UIDevice.current.name)
+        myDisplayName = myPeerID.displayName
         
         self.session = MCSession(
             peer: myPeerID,
@@ -117,6 +120,10 @@ final class MultipeerConnectivityManager: NSObject, ObservableObject {
         connectedPeers.removeAll { $0.displayName == displayName }
     }
 
+    func updateMyDisplayName(_ displayName: String) {
+        myDisplayName = displayName
+    }
+
     func invitePeer(_ peerID: MCPeerID) {
         Log.debug("\(peerID.displayName)에게 초대 전송")
                 
@@ -149,7 +156,7 @@ final class MultipeerConnectivityManager: NSObject, ObservableObject {
         let message = GameSessionMessage(
             type: .readyChanged,
             peerID: senderID,
-            displayName: myPeerID.displayName,
+            displayName: myDisplayName,
             isReady: isReady
             )
         send(message)
@@ -160,7 +167,7 @@ final class MultipeerConnectivityManager: NSObject, ObservableObject {
         let message = GameSessionMessage(
             type: .gameStarted,
             peerID: senderID,
-            displayName: myPeerID.displayName,
+            displayName: myDisplayName,
             isReady: nil
         )
 
@@ -172,7 +179,7 @@ final class MultipeerConnectivityManager: NSObject, ObservableObject {
         let message = GameSessionMessage(
             type: .roomStateChanged,
             peerID: senderID,
-            displayName: myPeerID.displayName,
+            displayName: myDisplayName,
             isReady: nil,
             roomPlayers: players
         )
@@ -185,7 +192,7 @@ final class MultipeerConnectivityManager: NSObject, ObservableObject {
         let message = GameSessionMessage(
             type: .worldMap,
             peerID: senderID,
-            displayName: myPeerID.displayName,
+            displayName: myDisplayName,
             worldMapData: mapData
         )
         send(message)
@@ -196,7 +203,7 @@ final class MultipeerConnectivityManager: NSObject, ObservableObject {
         let message = GameSessionMessage(
             type: .objectPositions,
             peerID: senderID,
-            displayName: myPeerID.displayName,
+            displayName: myDisplayName,
             boxPositions: positions.0,
             answerZonePosition: positions.1,
         )
@@ -205,11 +212,15 @@ final class MultipeerConnectivityManager: NSObject, ObservableObject {
 
     // 세션 내의 네트워크 전송을 담당하는 함수
     private func send(_ message: GameSessionMessage) {
-         guard !session.connectedPeers.isEmpty else { return }
+        send(message, toPeers: session.connectedPeers)
+     }
+
+    private func send(_ message: GameSessionMessage, toPeers peers: [MCPeerID]) {
+         guard !peers.isEmpty else { return }
 
          do {
              let data = try JSONEncoder().encode(message)
-             try session.send(data, toPeers: session.connectedPeers, with: .reliable)
+             try session.send(data, toPeers: peers, with: .reliable)
          } catch {
              Log.debug("메시지 전송 실패: \(error.localizedDescription)")
          }
@@ -220,7 +231,7 @@ final class MultipeerConnectivityManager: NSObject, ObservableObject {
         let message = GameSessionMessage(
             type: .boxRemoved,
             peerID: senderID,
-            displayName: myPeerID.displayName,
+            displayName: myDisplayName,
             removedBoxName: name
         )
         send(message)
@@ -230,7 +241,7 @@ final class MultipeerConnectivityManager: NSObject, ObservableObject {
         let message = GameSessionMessage(
             type: .scoreUpdate,
             peerID: senderID,
-            displayName: myPeerID.displayName,
+            displayName: myDisplayName,
             score: score
         )
         send(message)
@@ -240,7 +251,7 @@ final class MultipeerConnectivityManager: NSObject, ObservableObject {
         let message = GameSessionMessage(
             type: .roomLeft,
             peerID: senderID,
-            displayName: myPeerID.displayName
+            displayName: myDisplayName
         )
         send(message)
     }
@@ -249,9 +260,19 @@ final class MultipeerConnectivityManager: NSObject, ObservableObject {
         let message = GameSessionMessage(
             type: .roomClosed,
             peerID: senderID,
-            displayName: myPeerID.displayName
+            displayName: myDisplayName
         )
         send(message)
+    }
+
+    func sendAssignedDisplayName(_ displayName: String, to peerID: MCPeerID) {
+        let message = GameSessionMessage(
+            type: .displayNameAssigned,
+            peerID: senderID,
+            displayName: myDisplayName,
+            assignedDisplayName: displayName
+        )
+        send(message, toPeers: [peerID])
     }
 }
 

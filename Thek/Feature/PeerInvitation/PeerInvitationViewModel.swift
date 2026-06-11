@@ -39,6 +39,7 @@ final class PeerInvitationViewModel: ObservableObject {
 
     private var invitedPeers: Set<MCPeerID> = []
     private var readyPeerIDs: Set<String> = []
+    private var assignedDisplayNameByPeer: [MCPeerID: String] = [:]
     private var hasLeftRoom = false
 
     private let multipeerConnectivityManager = MultipeerConnectivityManager.shared
@@ -69,8 +70,12 @@ final class PeerInvitationViewModel: ObservableObject {
                 
                 invitedPeers.remove(peer)
                 readyPeerIDs.remove(peer.displayName)
+                if let assignedDisplayName = assignedDisplayNameByPeer[peer] {
+                    readyPeerIDs.remove(assignedDisplayName)
+                }
                 
                 if role == .host {
+                    assignedDisplayNameByPeer.removeValue(forKey: peer)
                     multipeerConnectivityManager.removeConnectedPeer(
                         displayName: peer.displayName
                     )
@@ -172,21 +177,31 @@ final class PeerInvitationViewModel: ObservableObject {
     private func updateRoomPlayers(from peers: [MCPeerID]) {
         switch role {
         case .host:
+            let hostName = indexedDisplayName(
+                multipeerConnectivityManager.myPeerID.displayName,
+                index: 1
+            )
+            multipeerConnectivityManager.updateMyDisplayName(hostName)
+
             roomPlayers = [
                 RoomPlayerItem(
-                    id: myDisplayName,
-                    name: myDisplayName,
+                    id: multipeerConnectivityManager.mySenderID,
+                    name: hostName,
                     role: .host,
                     state: .host
                 )
-            ] + peers.map {
-                RoomPlayerItem(
-                    id: $0.displayName,
-                    name: $0.displayName,
+            ] + peers.enumerated().map { index, peer in
+                let displayName = indexedDisplayName(peer.displayName, index: index + 2)
+
+                return RoomPlayerItem(
+                    id: peer.displayName,
+                    name: displayName,
                     role: .guest,
-                    state: connectedPeerState(for: $0)
+                    state: connectedPeerState(displayName: displayName)
                 )
             }
+
+            sendAssignedDisplayNames(to: peers)
 
         case .guest:
             let hostPlayers = peers.map {
@@ -209,8 +224,26 @@ final class PeerInvitationViewModel: ObservableObject {
         }
     }
 
-    private func connectedPeerState(for peer: MCPeerID) -> PeerCardState {
-        readyPeerIDs.contains(peer.displayName) ? .ready : .waiting
+    private func connectedPeerState(displayName: String) -> PeerCardState {
+        readyPeerIDs.contains(displayName) ? .ready : .waiting
+    }
+
+    private func indexedDisplayName(_ displayName: String, index: Int) -> String {
+        "\(displayName) \(index)"
+    }
+
+    private func sendAssignedDisplayNames(to peers: [MCPeerID]) {
+        guard role == .host else { return }
+
+        for (index, peer) in peers.enumerated() {
+            let displayName = indexedDisplayName(peer.displayName, index: index + 2)
+            assignedDisplayNameByPeer[peer] = displayName
+            multipeerConnectivityManager.sendAssignedDisplayName(displayName, to: peer)
+        }
+    }
+
+    private func peer(forAssignedDisplayName displayName: String) -> MCPeerID? {
+        assignedDisplayNameByPeer.first { $0.value == displayName }?.key
     }
 
     private var localGuestState: PeerCardState {
@@ -218,7 +251,9 @@ final class PeerInvitationViewModel: ObservableObject {
     }
 
     private func updateLocalReadyState() {
-        guard let index = roomPlayers.firstIndex(where: { $0.id == myDisplayName }) else {
+        guard let index = roomPlayers.firstIndex(
+            where: { $0.id == myDisplayName || $0.name == myDisplayName }
+        ) else {
             updateRoomPlayers(from: multipeerConnectivityManager.connectedPeers)
             return
         }
@@ -232,8 +267,14 @@ final class PeerInvitationViewModel: ObservableObject {
     }
 
     private func removeReadyStateForDisconnectedPeers(_ peers: [MCPeerID]) {
-        let connectedPeerIDs = Set(peers.map(\.displayName))
-        readyPeerIDs = readyPeerIDs.intersection(connectedPeerIDs)
+        guard role == .host else { return }
+
+        let connectedDisplayNames = Set(
+            peers.enumerated().map { index, peer in
+                indexedDisplayName(peer.displayName, index: index + 2)
+            }
+        )
+        readyPeerIDs = readyPeerIDs.intersection(connectedDisplayNames)
     }
 
     private func handle(_ message: GameSessionMessage) {
@@ -271,11 +312,17 @@ final class PeerInvitationViewModel: ObservableObject {
             break
 
         case .roomLeft:
-            multipeerConnectivityManager.removeConnectedPeer(
-                displayName: message.displayName
-            )
+            if let peer = peer(forAssignedDisplayName: message.displayName) {
+                assignedDisplayNameByPeer.removeValue(forKey: peer)
+                multipeerConnectivityManager.removeConnectedPeer(
+                    displayName: peer.displayName
+                )
+            }
+
             readyPeerIDs.remove(message.displayName)
-            roomPlayers.removeAll { $0.id == message.displayName }
+            roomPlayers.removeAll {
+                $0.id == message.displayName || $0.name == message.displayName
+            }
             updateRoomPlayers(from: multipeerConnectivityManager.connectedPeers)
             sendRoomStateIfHost()
 
@@ -286,6 +333,15 @@ final class PeerInvitationViewModel: ObservableObject {
             multipeerConnectivityManager.disconnectSession()
             multipeerConnectivityManager.startAdvertising()
             shouldDismissRoom = true
+
+        case .displayNameAssigned:
+            guard role == .guest,
+                  let assignedDisplayName = message.assignedDisplayName else {
+                return
+            }
+
+            myDisplayName = assignedDisplayName
+            multipeerConnectivityManager.updateMyDisplayName(assignedDisplayName)
         }
     }
 

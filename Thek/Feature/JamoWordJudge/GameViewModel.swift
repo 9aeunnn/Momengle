@@ -26,7 +26,7 @@ final class GameViewModel: ObservableObject {
         let mySenderID = multipeerManager.mySenderID
         
         playerScores[mySenderID] = alphabetCardManager.score
-        playerNames[mySenderID] = multipeerManager.myPeerID.displayName
+        playerNames[mySenderID] = multipeerManager.myDisplayName
         
         updateMyRank()
     }
@@ -151,7 +151,7 @@ final class GameViewModel: ObservableObject {
         let mySenderID = multipeerManager.mySenderID
         
         playerScores[mySenderID] = currentScore
-        playerNames[mySenderID] = multipeerManager.myPeerID.displayName
+        playerNames[mySenderID] = multipeerManager.myDisplayName
         
         updateMyRank()
         
@@ -164,7 +164,7 @@ final class GameViewModel: ObservableObject {
         let mySenderID = multipeerManager.mySenderID
         
         playerScores[mySenderID] = currentScore
-        playerNames[mySenderID] = multipeerManager.myPeerID.displayName
+        playerNames[mySenderID] = multipeerManager.myDisplayName
         
         updateMyRank()
         
