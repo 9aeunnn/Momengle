@@ -13,7 +13,7 @@ struct PeerInvitationRequestAlert: ViewModifier {
     func body(content: Content) -> some View {
         content
             .alert(
-                "iPhone 17 Pro님이 게임방으로 초대했습니다.",
+                "\(waitingInvitationViewModel.invitationPeerName)님이 게임방으로 초대했습니다.",
                 isPresented: Binding(
                     get: {
                         waitingInvitationViewModel.isShowingInvitationAlert

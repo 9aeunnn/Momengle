@@ -19,6 +19,10 @@ final class WaitingInvitationViewModel: ObservableObject {
         incomingInvitationPeer != nil
     }
 
+    var invitationPeerName: String {
+        incomingInvitationPeer?.displayName ?? "상대방"
+    }
+
     init() {
         multipeerManager.$incomingInvitationPeer
             .receive(on: DispatchQueue.main)
