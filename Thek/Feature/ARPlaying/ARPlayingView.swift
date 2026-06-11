@@ -367,13 +367,8 @@ final class ARCoordinator: NSObject {
         let maxZ = roomPlanModel?.maxZ ?? 4.5
         let floorY = floor ?? 0
 
-<<<<<<< Updated upstream
         let boxes = (0..<100).map { i in
             let isBlue = i < 70
-=======
-        let boxes = (0..<200).map { i in
-            let isBlue = i < 120
->>>>>>> Stashed changes
             let alphabet = isBlue ? KoreanConsonant.randomConsonant() : KoreanVowel.randomVowel()
             return BoxPositionData(
                 id: i,
