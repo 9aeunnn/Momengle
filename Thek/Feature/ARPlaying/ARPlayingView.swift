@@ -356,10 +356,9 @@ final class ARCoordinator: NSObject {
 
         guard let arView else { return }
         
-        guard let consonantBoxTemplete = try? Entity.load(named: "AlphabetBox_consonant"),
-              let vowelBoxTemplete = try? Entity.load(named: "AlphabetBox_vowel"),
-              let answerZoneTemplete = try? Entity.load(named: "AnswerZone") else {
-            Log.debug("usdz 파일 로드 실패")
+        guard let consonantBoxTemplate = loadUSDZ(named: "AlphabetBox_consonant"),
+              let vowelBoxTemplate = loadUSDZ(named: "AlphabetBox_vowel"),
+              let answerZoneTemplate = loadUSDZ(named: "AnswerZone") else {
             return
         }
 
@@ -368,7 +367,7 @@ final class ARCoordinator: NSObject {
             let size: Float = 0.1
             let position = SIMD3<Float>(pos.x, pos.y, pos.z)
             let color: UIColor = pos.isBlue ? .blue : .red
-            let selectedTemplate = pos.isBlue ? consonantBoxTemplete : vowelBoxTemplete
+            let selectedTemplate = pos.isBlue ? consonantBoxTemplate : vowelBoxTemplate
 
             let box = BoxComponent(
                 name: "box\(pos.id)",
@@ -396,6 +395,20 @@ final class ARCoordinator: NSObject {
         answerZoneAnchor.addChild(answerZone)
         arView.scene.addAnchor(answerZoneAnchor)
         
+    }
+
+    private func loadUSDZ(named name: String) -> Entity? {
+        guard let url = Bundle.main.url(forResource: name, withExtension: "usdz") else {
+            Log.debug("\(name).usdz 번들 URL 찾기 실패")
+            return nil
+        }
+
+        do {
+            return try Entity.load(contentsOf: url)
+        } catch {
+            Log.debug("\(name).usdz 로드 실패: \(error.localizedDescription)")
+            return nil
+        }
     }
     
     func removeBoxEntity(_ name: String) {
