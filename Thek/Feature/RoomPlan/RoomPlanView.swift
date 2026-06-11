@@ -59,7 +59,8 @@ struct RoomPlanView: View {
         .navigationDestination(isPresented: $isMoveToPeerInvitation) {
             PeerInvitationView(
                 playerRole: .host,
-                roomPlanModel: roomPlanViewModel.roomPlanModel
+                roomPlanModel: roomPlanViewModel.roomPlanModel,
+                scanWorldMapData: roomPlanViewModel.scanWorldMapData
             )
         }
         .alert("안내", isPresented: $roomPlanViewModel.isErrorAlertPresented) {

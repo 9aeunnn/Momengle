@@ -8,13 +8,15 @@
 import Foundation
 import RoomPlan
 import Combine
+internal import ARKit
 
 final class RoomPlanViewModel: ObservableObject {
     @Published var isScanFinished = false
     @Published var roomPlanModel: RoomPlanModel?
+    @Published var scanWorldMapData: Data?
     @Published var errorMessage: String?
     @Published var isErrorAlertPresented = false
-    
+
     var roomCaptureView: RoomCaptureView?
     var capturedRoom: CapturedRoom?
     
@@ -40,11 +42,22 @@ final class RoomPlanViewModel: ObservableObject {
     func saveCapturedRoom(_ room: CapturedRoom) {
         capturedRoom = room
         roomPlanModel = CapturedRoomState.from(room)
-        
+
+        // 스캔에 쓴 ARSession WorldMap 추출 → 게임 세션 좌표계 통일에 사용
+        roomCaptureView?.captureSession.arSession.getCurrentWorldMap { [weak self] worldMap, error in
+            guard let worldMap else {
+                Log.debug("스캔 WorldMap 추출 실패: \(error?.localizedDescription ?? "unknown")")
+                return
+            }
+            if let data = try? NSKeyedArchiver.archivedData(withRootObject: worldMap, requiringSecureCoding: true) {
+                DispatchQueue.main.async { self?.scanWorldMapData = data }
+            }
+        }
+
         DispatchQueue.main.async {
             self.isScanFinished = true
         }
-        
+
         Log.debug("결과물: \(room)")
     }
     
