@@ -40,32 +40,34 @@ enum CapturedRoomState {
             )
         }
         
-        let width = calculateWidth(from: room)
-        let depth = calculateDepth(from: room)
+        let xPositions = room.walls.map { $0.transform.columns.3.x }
+        let zPositions = room.walls.map { $0.transform.columns.3.z }
+        let minX = xPositions.min() ?? 0
+        let maxX = xPositions.max() ?? 0
+        let minZ = zPositions.min() ?? 0
+        let maxZ = zPositions.max() ?? 0
+
+        let width = maxX - minX
+        let depth = maxZ - minZ
         let area = width * depth
         let perimeter = room.walls.reduce(0) { result, wall in
             result + wall.dimensions.x
         }
-        
+
         return RoomPlanModel(
             walls: walls,
             objects: objects,
             width: width,
             depth: depth,
             area: area,
-            perimeter: perimeter
+            perimeter: perimeter,
+            minX: minX,
+            maxX: maxX,
+            minZ: minZ,
+            maxZ: maxZ
         )
     }
     
-    private static func calculateWidth(from room: CapturedRoom) -> Float {
-        let xPositions = room.walls.map { $0.transform.columns.3.x }
-        return (xPositions.max() ?? 0) - (xPositions.min() ?? 0)
-    }
-    
-    private static func calculateDepth(from room: CapturedRoom) -> Float {
-        let zPositions = room.walls.map { $0.transform.columns.3.z }
-        return (zPositions.max() ?? 0) - (zPositions.min() ?? 0)
-    }
 }
 
 extension TransformModel {

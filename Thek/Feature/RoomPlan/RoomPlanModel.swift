@@ -19,6 +19,12 @@ struct RoomPlanModel {
     let depth: Float
     let area: Float
     let perimeter: Float
+
+    // AR 좌표계 기준 실제 방 범위 (벽 위치 min/max)
+    let minX: Float
+    let maxX: Float
+    let minZ: Float
+    let maxZ: Float
 }
 
 // RoomPlan이 인식한 벽 하나를 나타내는 모델
