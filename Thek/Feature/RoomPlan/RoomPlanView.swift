@@ -20,33 +20,47 @@ struct RoomPlanView: View {
                 .ignoresSafeArea()
             
             if roomPlanViewModel.isScanFinished {
-                Button {
-                    roomPlanViewModel.retrySession()
-                } label: {
-                    ActionButton(
-                        title: "다시하기",
-                        titleColor: .white,
-                        backgroundColor: .red200,
-                        innerBorderColor: .red100,
-                        outerBorderColor: .red200,
-                        pixelSize: 3,
-                    )
+                VStack(spacing: 12) {
+                    Button {
+                        isMoveToPeerInvitation = true
+                    } label: {
+                        ActionButton(
+                            title: "완료하기",
+                            titleColor: .white,
+                            backgroundColor: .green200,
+                            innerBorderColor: .green100,
+                            outerBorderColor: .green200,
+                            pixelSize: 3,
+                        )
+                    }
+                    .momengleFont(.h2)
+                    
+                    Button {
+                        roomPlanViewModel.retrySession()
+                    } label: {
+                        ActionButton(
+                            title: "다시하기",
+                            titleColor: .white,
+                            backgroundColor: .red200,
+                            innerBorderColor: .red100,
+                            outerBorderColor: .red200,
+                            pixelSize: 3,
+                        )
+                    }
+                    .momengleFont(.h2)
                 }
-                .momengleFont(.h2)
                 .frame(maxWidth: .infinity)
                 .padding(.horizontal, 35)
             }
         }
         .toolbar {
             ToolbarItem(placement: .topBarTrailing) {
-                Button {
-                    if roomPlanViewModel.isScanFinished {
-                        isMoveToPeerInvitation = true
-                    } else {
+                if !roomPlanViewModel.isScanFinished {
+                    Button {
                         roomPlanViewModel.stopSession()
+                    } label: {
+                        Text("다음")
                     }
-                } label: {
-                    Text(roomPlanViewModel.isScanFinished ? "완료" : "다음")
                 }
             }
         }
