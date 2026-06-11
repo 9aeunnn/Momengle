@@ -97,6 +97,7 @@ final class MultipeerConnectivityManager: NSObject, ObservableObject {
         isReady = false
         isGameStarted = false
         receivedMessage = nil
+        myDisplayName = myPeerID.displayName
     }
 
     func leaveRoomAndRestartAdvertising() {
@@ -159,6 +160,15 @@ final class MultipeerConnectivityManager: NSObject, ObservableObject {
             displayName: myDisplayName,
             isReady: isReady
             )
+        send(message)
+    }
+
+    func sendPlayerJoined() {
+        let message = GameSessionMessage(
+            type: .playerJoined,
+            peerID: senderID,
+            displayName: myDisplayName
+        )
         send(message)
     }
     
@@ -265,15 +275,6 @@ final class MultipeerConnectivityManager: NSObject, ObservableObject {
         send(message)
     }
 
-    func sendAssignedDisplayName(_ displayName: String, to peerID: MCPeerID) {
-        let message = GameSessionMessage(
-            type: .displayNameAssigned,
-            peerID: senderID,
-            displayName: myDisplayName,
-            assignedDisplayName: displayName
-        )
-        send(message, toPeers: [peerID])
-    }
 }
 
 // MARK: - MCSessionDelegate
