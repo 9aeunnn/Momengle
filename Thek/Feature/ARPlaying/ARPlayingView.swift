@@ -225,6 +225,15 @@ final class ARCoordinator: NSObject {
 
     private var onAnswerZoneTapped: () -> Void
 
+    // MARK: - 사전 로드 캐시
+    private var consonantTemplate: Entity?
+    private var vowelTemplate: Entity?
+    private var answerZoneTemplate: Entity?
+    private var consonantBounds: BoundingBox?
+    private var vowelBounds: BoundingBox?
+    // 박스 이름 → Entity 딕셔너리 (removeBoxEntity O(n) → O(1))
+    private var boxEntityMap: [String: Entity] = [:]
+
     init(
         role: PlayerRole,
         roomPlanModel: RoomPlanModel?,
@@ -261,12 +270,24 @@ final class ARCoordinator: NSObject {
         let tap = UITapGestureRecognizer(target: self, action: #selector(handleTap(_:)))
         arView.addGestureRecognizer(tap)
 
+        // USDZ 템플릿 사전 로드 (setup 시점에 한 번만)
+        preloadTemplates()
+
         // [6.4 Riolu] Host라면 ARSession이 충분히 초기화된 후 WorldMap 추출 및 박스 배치
         if role == .host {
             DispatchQueue.main.asyncAfter(deadline: .now() + 3.0) { [weak self] in
                 self?.extractAndShareWorldMap()
             }
         }
+    }
+
+    // USDZ 3종을 미리 로드하고 bounds도 한 번만 계산해 캐싱
+    private func preloadTemplates() {
+        consonantTemplate  = loadUSDZ(named: "AlphabetBox_consonant")
+        vowelTemplate      = loadUSDZ(named: "AlphabetBox_vowel")
+        answerZoneTemplate = loadUSDZ(named: "AnswerZone")
+        consonantBounds    = consonantTemplate?.visualBounds(relativeTo: nil)
+        vowelBounds        = vowelTemplate?.visualBounds(relativeTo: nil)
     }
 
     func resumeSession() {
@@ -335,7 +356,7 @@ final class ARCoordinator: NSObject {
         }
     }
 
-    // [6.4 Riolu] 박스 50개 랜덤 위치 + 알파벳 + 색상 생성 + 정답존 위치
+    // [6.4 Riolu] 박스 200개 랜덤 위치 + 알파벳 + 색상 생성 + 정답존 위치
     // Host가 모든 정보를 생성해서 Guest에게 공유하므로 양쪽이 동일한 박스를 가짐
     // roomPlanModel이 있으면 스캔된 방 크기 안에서만 생성, 없으면 기본값 사용
     private func generateScenePositions() -> (boxes: [BoxPositionData], answerZone: AnswerZonePositionData) {
@@ -345,8 +366,13 @@ final class ARCoordinator: NSObject {
         let maxZ = roomPlanModel?.maxZ ?? 4.5
         let floorY = floor ?? 0
 
+<<<<<<< Updated upstream
         let boxes = (0..<100).map { i in
             let isBlue = i < 70
+=======
+        let boxes = (0..<200).map { i in
+            let isBlue = i < 120
+>>>>>>> Stashed changes
             let alphabet = isBlue ? KoreanConsonant.randomConsonant() : KoreanVowel.randomVowel()
             return BoxPositionData(
                 id: i,
@@ -374,52 +400,85 @@ final class ARCoordinator: NSObject {
         // → 완료 전이면 저장해두고, 완료되면 그때 배치
         if role == .guest && !isRelocalized {
             pendingObjectPositions = positions
-            
             Log.debug("Relocalization 대기 중 - 박스&정답존 위치 임시 저장")
             return
         }
 
         guard let arView else { return }
-        
-        guard let consonantBoxTemplate = loadUSDZ(named: "AlphabetBox_consonant"),
-              let vowelBoxTemplate = loadUSDZ(named: "AlphabetBox_vowel"),
-              let answerZoneTemplate = loadUSDZ(named: "AnswerZone") else {
+        guard let consonantTpl  = consonantTemplate,
+              let vowelTpl      = vowelTemplate,
+              let answerZoneTpl = answerZoneTemplate else {
+            Log.debug("템플릿 사전 로드 실패 - placeObjects 중단")
             return
         }
 
-        // 상자 엔티티 50개 배치
-        for pos in positions.0 {
-            let size: Float = 0.1
-            let position = SIMD3<Float>(pos.x, pos.y, pos.z)
-            let color: UIColor = pos.isBlue ? .blue : .red
-            let selectedTemplate = pos.isBlue ? consonantBoxTemplate : vowelBoxTemplate
+        let cachedConsonantBounds = consonantBounds
+        let cachedVowelBounds     = vowelBounds
+        let boxData               = positions.0
+        let answerZoneData        = positions.1
 
-            let box = BoxComponent(
-                name: "box\(pos.id)",
-                size: size,
-                position: .zero,
-                color: color,
-                alphabet: pos.alphabet,
-                boxTemplete: selectedTemplate
-            ).makeBoxEntity()
+        // 백그라운드에서 Entity 생성 → 메인에서 50개씩 끊어 addAnchor
+        Task.detached(priority: .userInitiated) { [weak self] in
+            guard let self else { return }
 
-            let boxAnchor = AnchorEntity(world: position)
-            boxAnchor.addChild(box)
-            arView.scene.addAnchor(boxAnchor)
+            var anchors: [AnchorEntity] = []
+            anchors.reserveCapacity(boxData.count)
+
+            for pos in boxData {
+                let isBlue   = pos.isBlue
+                let tpl      = isBlue ? consonantTpl : vowelTpl
+                let bounds   = isBlue ? cachedConsonantBounds : cachedVowelBounds
+
+                let entity        = tpl.clone(recursive: true)
+                entity.name       = "box\(pos.id)"
+                entity.position   = .zero
+
+                if let b = bounds {
+                    entity.components.set(CollisionComponent(shapes: [.generateBox(size: b.extents)]))
+                }
+                entity.components.set(InputTargetComponent())
+                entity.components[BoxComponent.self] = BoxComponent(
+                    name: entity.name,
+                    size: 0.1,
+                    position: .zero,
+                    color: isBlue ? .blue : .red,
+                    alphabet: pos.alphabet,
+                    boxTemplete: nil
+                )
+
+                let anchor = AnchorEntity(world: SIMD3<Float>(pos.x, pos.y, pos.z))
+                anchor.addChild(entity)
+                anchors.append(anchor)
+            }
+
+            // 50개씩 청크로 나눠 메인 스레드에서 배치 (프리즈 방지)
+            for chunk in anchors.chunked(into: 50) {
+                await MainActor.run { [weak self] in
+                    guard let self, let arView = self.arView else { return }
+                    for anchor in chunk {
+                        if let box = anchor.children.first {
+                            self.boxEntityMap[box.name] = box
+                        }
+                        arView.scene.addAnchor(anchor)
+                    }
+                }
+                try? await Task.sleep(nanoseconds: 16_000_000) // ~1프레임 간격
+            }
+
+            // 정답존 배치
+            await MainActor.run { [weak self] in
+                guard let self, let arView = self.arView else { return }
+                let answerZone = answerZoneTpl.clone(recursive: true)
+                let bounds     = answerZone.visualBounds(relativeTo: nil)
+                answerZone.position = .zero
+                answerZone.components.set(CollisionComponent(shapes: [.generateBox(size: bounds.extents)]))
+                answerZone.components.set(InputTargetComponent())
+
+                let anchor = AnchorEntity(world: SIMD3<Float>(answerZoneData.x, answerZoneData.y, answerZoneData.z))
+                anchor.addChild(answerZone)
+                arView.scene.addAnchor(anchor)
+            }
         }
-        
-        // 정답존 엔티티 배치
-        let answerZone = answerZoneTemplate.clone(recursive: true)
-        let bounds = answerZone.visualBounds(relativeTo: nil)
-        let answerZonePosition = SIMD3<Float>(positions.1.x, positions.1.y, positions.1.z)
-        answerZone.position = .zero
-        answerZone.components.set(CollisionComponent(shapes: [.generateBox(size: bounds.extents)]))
-        answerZone.components.set(InputTargetComponent())
-        
-        let answerZoneAnchor = AnchorEntity(world: answerZonePosition)
-        answerZoneAnchor.addChild(answerZone)
-        arView.scene.addAnchor(answerZoneAnchor)
-        
     }
 
     private func loadUSDZ(named name: String) -> Entity? {
@@ -437,11 +496,9 @@ final class ARCoordinator: NSObject {
     }
     
     func removeBoxEntity(_ name: String) {
-        guard let arView else { return }
-        
-        let entity = arView.scene.findEntity(named: name)
-        entity?.removeFromParent()
-        
+        // 딕셔너리 O(1) 탐색으로 교체 (기존 findEntity O(n) 제거)
+        boxEntityMap[name]?.removeFromParent()
+        boxEntityMap.removeValue(forKey: name)
     }
 
     // [6.4 Riolu] 탭 제스처 처리 - 박스를 탭했을 때 거리 체크 후 수집
@@ -516,6 +573,15 @@ extension ARCoordinator: ARSessionDelegate {
             if floor == nil || y < floor! {
                 floor = y
             }
+        }
+    }
+}
+
+// MARK: - Array+Chunked
+private extension Array {
+    func chunked(into size: Int) -> [[Element]] {
+        stride(from: 0, to: count, by: size).map {
+            Array(self[$0..<Swift.min($0 + size, count)])
         }
     }
 }
