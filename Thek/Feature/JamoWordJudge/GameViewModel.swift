@@ -91,12 +91,20 @@ final class GameViewModel: ObservableObject {
         guard let word = WordBuilder.buildWord(from: jamos) else {
             alphabetCardManager.resultMessage = "글자가 완성되지 않았어요."
             alphabetCardManager.showResultMessage = true
+            
+            alphabetCardManager.availablePieces.append(contentsOf: alphabetCardManager.boardPieces)
+            alphabetCardManager.boardPieces.removeAll()
+            alphabetCardManager.currentWord = ""
             return
         }
         
         guard word.count >= 2 else {
             alphabetCardManager.resultMessage = "두 글자 이상만 제출할 수 있어요."
             alphabetCardManager.showResultMessage = true
+            
+            alphabetCardManager.availablePieces.append(contentsOf: alphabetCardManager.boardPieces)
+            alphabetCardManager.boardPieces.removeAll()
+            alphabetCardManager.currentWord = ""
             return
         }
         alphabetCardManager.currentWord = word
@@ -117,6 +125,10 @@ final class GameViewModel: ObservableObject {
         } else {
             alphabetCardManager.resultMessage = "땡! \(word)는 사전에 없어요."
             alphabetCardManager.showResultMessage = true
+            
+            alphabetCardManager.availablePieces.append(contentsOf: alphabetCardManager.boardPieces)
+            alphabetCardManager.boardPieces.removeAll()
+            alphabetCardManager.currentWord = ""
         }
     }
     
