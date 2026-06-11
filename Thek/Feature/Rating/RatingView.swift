@@ -11,6 +11,12 @@ struct RatingView: View {
     @Environment(\.dismiss) private var dismiss
     
     let players: [RatingPlayer]
+    let startAnimationDelay: Double
+    
+    init(players: [RatingPlayer], startAnimationDelay: Double = 0) {
+        self.players = players
+        self.startAnimationDelay = startAnimationDelay
+    }
     
     @State private var isCardVisible = false
     @State private var visiblePlayerIDs: Set<String> = []
@@ -71,7 +77,7 @@ struct RatingView: View {
                         object: nil
                     )
                 }, label: {
-                    Text("나가기")
+                    Text("메인 화면으로 나가기")
                         .foregroundStyle(.white)
                         .momengleFont(.h2)
                         .frame(maxWidth: .infinity, maxHeight: 61)
@@ -100,6 +106,10 @@ struct RatingView: View {
         // 애니메이션 초기 상태
         visiblePlayerIDs = []
         isCardVisible = false
+        
+        if startAnimationDelay > 0 {
+            try? await Task.sleep(for: .seconds(startAnimationDelay))
+        }
         
         // 순위표 카드 등장
         withAnimation(.spring(response: 0.45, dampingFraction: 0.75)) {

@@ -166,6 +166,10 @@ struct ARPreviewPlaceholderView: View {
             
             gameViewModel.alphabetCardManager.showResultMessage = false
         }
+        .gameEndNavigation(
+            timerManager: timerManager,
+            gameViewModel: gameViewModel
+        )
     }
 }
 
