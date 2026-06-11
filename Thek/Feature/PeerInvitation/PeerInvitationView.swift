@@ -9,9 +9,8 @@ import SwiftUI
 
 struct PeerInvitationView: View {
     @Environment(\.dismiss) private var dismiss
-    
+
     @StateObject private var peerInvitationViewModel: PeerInvitationViewModel
-    @State private var isMoveToARPlaying = false
 
     private let columns = [
         GridItem(.flexible()),
@@ -309,7 +308,6 @@ extension PeerInvitationView {
             guard peerInvitationViewModel.areAllGuestsReady else { return }
 
             peerInvitationViewModel.toggleGameStarted()
-            isMoveToARPlaying = true
         } label: {
             ActionButton(
                 title: "게임 시작",
@@ -321,9 +319,6 @@ extension PeerInvitationView {
             )
         }
         .disabled(!peerInvitationViewModel.areAllGuestsReady)
-        .navigationDestination(isPresented: $isMoveToARPlaying) {
-            ARPlayingView(role: playerRole, roomPlanModel: roomPlanModel, scanWorldMapData: scanWorldMapData)
-        }
     }
 
     private var guestReadyButton: some View {

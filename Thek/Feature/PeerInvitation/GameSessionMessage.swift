@@ -46,6 +46,7 @@ struct GameSessionMessage: Codable {
 
 //MARK: [6/4 Riolu] 작업내용 추가 박스의 위치를 공유하는 case추가
 enum GameSessionMessageType: String, Codable {
+    case playerJoined
     case readyChanged
     case gameStarted
     case roomStateChanged
