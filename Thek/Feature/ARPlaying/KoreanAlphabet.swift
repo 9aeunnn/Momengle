@@ -7,17 +7,16 @@
 
 import Foundation
 
-// MARK: 임의로 만든 자음모음 enum
 enum KoreanConsonant: String, CaseIterable {
-    case ㄱ, ㄴ, ㄷ, ㄹ, ㅁ, ㅂ, ㅅ, ㅇ, ㅈ, ㅊ, ㅋ, ㅌ, ㅍ, ㅎ
+    case ㄱ, ㄲ, ㄴ, ㄷ, ㄸ, ㄹ, ㅁ, ㅂ, ㅃ, ㅅ, ㅆ, ㅇ, ㅈ, ㅉ, ㅊ, ㅋ, ㅌ, ㅍ, ㅎ
     
     static func randomConsonant() -> String {
-        return KoreanConsonant.allCases.randomElement()?.rawValue ?? ""
+        return KoreanConsonant.allCases.randomElement()?.self.rawValue ?? ""
     }
 }
 
 enum KoreanVowel: String, CaseIterable {
-    case ㅏ, ㅑ, ㅓ, ㅕ, ㅗ, ㅛ, ㅜ, ㅠ, ㅡ, ㅣ
+    case ㅏ, ㅐ, ㅑ, ㅒ, ㅓ, ㅔ, ㅕ, ㅖ, ㅗ, ㅘ, ㅙ, ㅚ, ㅛ, ㅜ, ㅝ, ㅞ, ㅟ, ㅠ, ㅡ, ㅢ, ㅣ
     
     static func randomVowel() -> String {
         return KoreanVowel.allCases.randomElement()?.self.rawValue ?? ""
