@@ -19,7 +19,6 @@ struct ARPlayingView: View {
     @State private var currentSelectedPiece: JamoPiece?
     @State private var isStarted = false
     @State private var timerManager = GameTimerManager.shared
-    @State private var moveToRatingView = false
 
     // [6.4 Riolu] ARView에 직접 접근하기 위한 Coordinator
     @State private var arCoordinator: ARCoordinator?
@@ -84,14 +83,6 @@ struct ARPlayingView: View {
                     GettingCardEffectOverlay(piece: currentSelectedPiece)
                 }
             }
-            
-            if timerManager.isTimesUp {
-                EndView(moveToRatingView: $moveToRatingView)
-            }
-            
-            if moveToRatingView {
-                RatingView(players: gameViewModel.rankingPlayers)
-            }
         }
         .navigationBarBackButtonHidden(true)
 
@@ -119,6 +110,10 @@ struct ARPlayingView: View {
                 }
             }
         }
+        .gameEndNavigation(
+            timerManager: timerManager,
+            gameViewModel: gameViewModel
+        )
 
         .navigationDestination(isPresented: $isAnswerZonePresented) {
             ARPreviewPlaceholderView(gameViewModel: gameViewModel)

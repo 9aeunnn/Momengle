@@ -12,13 +12,17 @@ import Observation
 final class GameTimerManager {
     static let shared = GameTimerManager()
     
+    private let initialTime: Int = 180
     private var timeRemaining: Int = 180
     var isTimesUp: Bool = false
     
     private var timer: Timer?
     
     func startTimer() {
-        guard timer == nil else { return }
+        stopTimer()
+        
+        timeRemaining = initialTime
+        isTimesUp = false
         
         timer = Timer.scheduledTimer(withTimeInterval: 1.0, repeats: true) { [weak self] _ in // 1초마다 함수 반복
             guard let self = self else { return } // 메모리 누수 방지
@@ -39,6 +43,12 @@ final class GameTimerManager {
     func stopTimer() {
         timer?.invalidate()
         timer = nil
+    }
+    
+    func resetTimer() {
+        stopTimer()
+        timeRemaining = initialTime
+        isTimesUp = false
     }
     
     func formatTime() -> String {
