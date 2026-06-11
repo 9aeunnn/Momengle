@@ -157,6 +157,7 @@ struct RatingDetailView: View {
 
             Text(player.name)
                 .font(.dunggeunmo(size: 22))
+                .foregroundStyle(.black)
                 .bold()
             
             Spacer()
@@ -164,9 +165,21 @@ struct RatingDetailView: View {
 
             Text("\(player.score.formatted()) 점")
                 .font(.dunggeunmo(size: 18))
+                .foregroundStyle(.black)
                 .bold()
                 .padding(.trailing, 19)
         }
         .padding(.leading, 14)
     }
+}
+
+#Preview {
+    RatingDetailView(
+        player: RatingPlayer(
+            peerID: "100",
+            rank: 1,
+            name: "Player One",
+            score: 1111
+        )
+    )
 }
