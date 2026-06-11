@@ -53,6 +53,7 @@ extension WaitingInvitationView {
                 
                 TypingLoadingText(fullText: "게임방을 찾고 있습니다")
                     .padding(.leading, 12)
+                    .foregroundStyle(.black)
             }
             .padding(.horizontal, 4)
         }
