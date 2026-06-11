@@ -113,6 +113,7 @@ final class GameViewModel: ObservableObject {
             alphabetCardManager.showResultMessage = true
 
             alphabetCardManager.boardPieces.removeAll()
+            alphabetCardManager.currentWord = ""
         } else {
             alphabetCardManager.resultMessage = "땡! \(word)는 사전에 없어요."
             alphabetCardManager.showResultMessage = true
