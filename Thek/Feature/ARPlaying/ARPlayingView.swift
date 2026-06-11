@@ -102,7 +102,7 @@ struct ARPlayingView: View {
             }
             
             Task {
-                try? await Task.sleep(nanoseconds: 1_000_000_000) // 1초
+                try? await Task.sleep(nanoseconds: 500_000_000) // 0.5초
                 
                 await MainActor.run {
                     withAnimation {
@@ -451,17 +451,19 @@ final class ARCoordinator: NSObject {
         let location = gesture.location(in: arView)
         guard let entity = arView.entity(at: location) else { return }
         
+        // 카메라와 박스 사이의 거리 체크
+        guard let cameraTransform = arView.session.currentFrame?.camera.transform else { return }
+        
+        let cameraPosition = SIMD3<Float>(
+            cameraTransform.columns.3.x,
+            cameraTransform.columns.3.y,
+            cameraTransform.columns.3.z
+        )
+        
+        let entityPosition = entity.position(relativeTo: nil)
+        let distance = simd_distance(cameraPosition, entityPosition)
+        
         if let boxData = entity.components[BoxComponent.self] {
-            // 카메라와 박스 사이의 거리 체크
-            guard let cameraTransform = arView.session.currentFrame?.camera.transform else { return }
-            let cameraPosition = SIMD3<Float>(
-                cameraTransform.columns.3.x,
-                cameraTransform.columns.3.y,
-                cameraTransform.columns.3.z
-            )
-            let entityPosition = entity.position(relativeTo: nil)
-            let distance = simd_distance(cameraPosition, entityPosition)
-            
             if distance < 1 {
                 entity.removeFromParent()
                 onBoxTapped(boxData.alphabet)
@@ -470,7 +472,11 @@ final class ARCoordinator: NSObject {
                 onTooFar()
             }
         } else {
-            onAnswerZoneTapped()
+            if distance < 1 {
+                onAnswerZoneTapped()
+            } else {
+                ToastManager.shared.show("정답존이 너무 멀어요")
+            }
         }
     }
 }

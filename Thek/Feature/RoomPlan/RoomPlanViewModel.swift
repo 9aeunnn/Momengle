@@ -8,7 +8,7 @@
 import Foundation
 import RoomPlan
 import Combine
-internal import ARKit
+import ARKit
 
 final class RoomPlanViewModel: ObservableObject {
     @Published var isScanFinished = false
