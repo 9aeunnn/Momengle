@@ -18,11 +18,13 @@ struct ARPreviewPlaceholderView: View {
     
     var body: some View {
         ZStack {
-            
             Color.white.opacity(0.5)
+            
             GameTopBarView(timerManager: timerManager, rank: gameViewModel.myRank, score: gameViewModel.alphabetCardManager.score)
                 .offset(y: -360)
+            
             Spacer()
+            
             VStack {
                 Spacer()
                 ZStack {
@@ -98,6 +100,11 @@ struct ARPreviewPlaceholderView: View {
             timerManager: timerManager,
             gameViewModel: gameViewModel
         )
+        .onDisappear {
+            if !timerManager.isTimesUp {
+                gameViewModel.returnBoardPiecesToDeck()
+            }
+        }
     }
 }
 
