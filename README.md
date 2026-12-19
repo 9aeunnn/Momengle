@@ -1,6 +1,6 @@
 # Momengle
 
-![하늘섬 배경에 픽셀 글씨 ‘모맹글’, 분홍색 주사위, 노란 자모 카드가 있는 배너](docs/images/momengle-banner.jpg)
+![하늘섬에 빨간색과 초록색 블록, 픽셀 자모가 떠 있는 모맹글 배너](docs/images/momengle-banner.png)
 
 > 친구들과 같은 공간에서 AR로 자음과 모음 블록을 모으고, 한글 단어를 조합해 점수를 겨루는 iOS 게임입니다.
 
