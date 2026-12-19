@@ -1,6 +1,6 @@
 # Momengle
 
-![하늘섬과 자모 블록을 배경으로 Momengle 로고와 게임 소개 문구가 있는 배너](docs/images/momengle-banner.png)
+![하늘섬과 자모 블록을 배경으로 Momengle 로고와 게임 소개 문구가 있는 배너](docs/images/momengle-banner-logo.png)
 
 > 친구들과 같은 공간에서 AR로 자음과 모음 블록을 모으고, 한글 단어를 조합해 점수를 겨루는 iOS 게임입니다.
 
